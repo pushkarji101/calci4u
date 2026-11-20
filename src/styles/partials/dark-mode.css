@@ -1,0 +1,74 @@
+/* ============================================================
+   DARK MODE COMPONENT OVERRIDES
+   These override hardcoded Tailwind classes used in .astro files
+   that cannot receive dark: variants without refactor.
+   They are scoped to html.dark for zero light-mode impact.
+   Part of src/styles/global.css (imported after base.css).
+   ============================================================ */
+
+/* -- Page body & layout ------------------------------------ */
+html.dark body {
+  background-color: var(--c4u-bg);
+  color: var(--c4u-text);
+}
+
+/* -- Navigation -------------------------------------------- */
+html.dark header.c4u-header {
+  background-color: var(--c4u-nav-bg);
+  border-color: var(--c4u-nav-border);
+}
+
+/* -- Cards (CalculatorCard, CategoryCard) ------------------- */
+html.dark .c4u-card {
+  background-color: var(--c4u-bg-card);
+  border-color: var(--c4u-border);
+  color: var(--c4u-text);
+}
+html.dark .c4u-card:hover {
+  border-color: rgba(88,166,255,0.50);
+}
+
+/* -- Search bar -------------------------------------------- */
+html.dark .c4u-search-wrap {
+  background-color: var(--c4u-search-bg);
+  border-color: var(--c4u-border);
+}
+html.dark .c4u-search-dropdown {
+  background-color: var(--c4u-search-bg);
+  border-color: var(--c4u-border);
+}
+html.dark .c4u-search-hint {
+  background-color: var(--c4u-bg-muted);
+  color: var(--c4u-text-muted);
+}
+
+/* -- Form inputs ------------------------------------------- */
+html.dark .c4u-input,
+html.dark .c4u-select {
+  background-color: var(--c4u-input-bg);
+  border-color: var(--c4u-border);
+  color: var(--c4u-text);
+}
+html.dark .c4u-input:focus,
+html.dark .c4u-select:focus {
+  background-color: var(--c4u-input-focus);
+  border-color: #58a6ff;
+}
+
+/* -- Info/content panels ----------------------------------- */
+html.dark .c4u-panel {
+  background-color: var(--c4u-bg-card);
+  border-color: var(--c4u-border);
+}
+
+/* -- Footer ------------------------------------------------ */
+html.dark .c4u-footer {
+  background-color: var(--c4u-footer-bg,#0a0d12);
+  border-color: var(--c4u-footer-border,#1f2937);
+}
+
+/* -- Theme transition: prevent flash on elements that use
+      inline styles set by JS (BMI gauge, etc.) ------------- */
+html.dark-transitioning * {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease !important;
+}

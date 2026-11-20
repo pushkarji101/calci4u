@@ -1,0 +1,76 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs/Breadcrumbs.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Legal', url: '/legal/' },
+  { name: 'Disclaimer', url: '/legal/disclaimer/' }
+];
+---
+
+<MainLayout
+  title="Disclaimer – Calci4U Online Calculator Platform"
+  description="Read the Disclaimer for Calci4U's free online calculators, including limitations of liability and accuracy notices."
+  canonicalPath="/legal/disclaimer/"
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <header class="my-8 sm:my-10 text-center max-w-3xl mx-auto space-y-3">
+    <div class="inline-block px-3 py-1 rounded-[50px] text-[#0078d4] text-xs font-bold border" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
+      <span>Legal</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+      Disclaimer
+    </h1>
+    <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      Important information about the accuracy, limitations, and appropriate use of Calci4U's free online calculation tools.
+    </p>
+  </header>
+
+  <article class="max-w-3xl mx-auto space-y-6 text-[14px] sm:text-[15px] leading-relaxed mb-12">
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      Calci4U (calci4u.com) provides free online calculators for general informational and educational purposes only. Please read the following disclaimer carefully.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">1. Informational Purposes Only</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      The calculators and results on Calci4U are estimates based on standard mathematical formulas. They are not intended to replace professional advice or serve as the sole basis for financial, medical, legal, or tax decisions.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">2. No Professional Advice</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      Calci4U is not a financial advisor, lender, medical professional, accountant, or attorney. Results should not be construed as professional recommendations. Consult qualified professionals before making important decisions.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">3. Accuracy of Results</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      We use widely accepted formulas and strive for accuracy, but we do not guarantee that results are error-free, complete, or suitable for your specific situation. Real-world factors such as fees, taxes, insurance, and regional regulations may affect actual outcomes.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">4. No Warranty</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      The site and calculators are provided "as is" without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, or non-infringement.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">5. Limitation of Liability</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      Calci4U and its operators are not liable for any damages, losses, or expenses arising from your use of or reliance on the calculators, including indirect, incidental, or consequential damages, to the fullest extent permitted by law.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">6. External Links</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      The site may contain links to third-party websites. We do not control or endorse those sites and are not responsible for their content or practices.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">7. Changes</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      We may update this Disclaimer at any time. Your continued use of the site constitutes acceptance of the current version.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">8. Contact</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      Questions about this Disclaimer? Contact us at <a href="/support/contact-us/" class="text-[#0078d4] hover:underline">/support/contact-us/</a>.
+    </p>
+  </article>
+</MainLayout>

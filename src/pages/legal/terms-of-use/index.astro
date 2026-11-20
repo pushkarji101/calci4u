@@ -1,0 +1,71 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs/Breadcrumbs.astro';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Legal', url: '/legal/' },
+  { name: 'Terms of Use', url: '/legal/terms-of-use/' }
+];
+---
+
+<MainLayout
+  title="Terms of Use – Calci4U Online Calculator Platform"
+  description="Read the Terms of Use governing your use of Calci4U's free online calculator platform and services."
+  canonicalPath="/legal/terms-of-use/"
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <header class="my-8 sm:my-10 text-center max-w-3xl mx-auto space-y-3">
+    <div class="inline-block px-3 py-1 rounded-[50px] text-[#0078d4] text-xs font-bold border" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
+      <span>Legal</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+      Terms of Use
+    </h1>
+    <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      Last updated: November 2026. These terms govern your use of Calci4U (calci4u.com) and its free online calculation tools.
+    </p>
+  </header>
+
+  <article class="max-w-3xl mx-auto space-y-6 text-[14px] sm:text-[15px] leading-relaxed mb-12">
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      Please read these Terms of Use ("Terms") carefully before using the Calci4U website and services. By accessing or using calci4u.com, you agree to be bound by these Terms.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">1. Acceptance of Terms</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      By accessing or using Calci4U, you agree to these Terms and our <a href="/legal/privacy-policy/" class="text-[#0078d4] hover:underline">Privacy Policy</a>. If you do not agree, you may not use the site.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">2. Use of the Service</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      Calci4U provides free online calculators for informational purposes only. You may use the tools for personal, non-commercial calculations. You agree not to misuse the service, attempt to reverse-engineer it, or use it for unlawful purposes.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">3. In-Browser Privacy</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      All calculations are performed entirely within your web browser. No calculation data is transmitted to or stored on our servers. See our <a href="/legal/privacy-policy/" class="text-[#0078d4] hover:underline">Privacy Policy</a> for details.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">4. Accuracy & Limitations</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      While we strive for accuracy, Calci4U makes no warranties regarding the completeness or reliability of results. Calculators are not a substitute for professional financial, medical, or legal advice. Consult a qualified professional for important decisions.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">5. Limitation of Liability</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      To the fullest extent permitted by law, Calci4U and its operators are not liable for any indirect, incidental, or consequential damages arising from your use of the site or its calculators.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">6. Changes to These Terms</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      We may update these Terms from time to time. Continued use of the site after changes are posted constitutes acceptance of the revised Terms.
+    </p>
+
+    <h2 class="text-[18px] sm:text-[20px] font-bold mt-8 mb-3" style="color:var(--c4u-text,#0e1726)">7. Contact</h2>
+    <p class="text-gray-500" style="color:var(--c4u-text-muted,#616161)">
+      Questions about these Terms? Contact us at <a href="/support/contact-us/" class="text-[#0078d4] hover:underline">/support/contact-us/</a>.
+    </p>
+  </article>
+</MainLayout>

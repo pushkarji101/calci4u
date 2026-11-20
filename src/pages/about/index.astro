@@ -1,0 +1,248 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs.astro';
+import CategoryCard from '../../components/CategoryCard/CategoryCard.astro';
+import { categories } from '../../data/categories';
+import { calculators, getPopularCalculators } from '../../data/calculators';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'About Us', url: '/about/' }
+];
+
+const totalCalculators = calculators.length;
+const popularTools = getPopularCalculators().slice(0, 6);
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  'name': 'About Calci4U – Free Online Calculator Platform',
+  'url': 'https://calci4u.com/about/',
+  'description':
+    'Learn what Calci4U is, our mission, and how our free online calculators help students, professionals, and families calculate with confidence.',
+  'about': { '@id': 'https://calci4u.com/#organization' }
+};
+---
+
+<MainLayout
+  title="About Us – Free Online Calculators | Calci4U"
+  description="Learn about Calci4U, our mission, and our 55 free online calculators for finance, health, dates, math, business, education, conversions, and everyday life."
+  canonicalPath="/about/"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(aboutSchema)} />
+  </Fragment>
+
+  <Breadcrumbs items={breadcrumbs} />
+
+  <!-- Hero -->
+  <header class="my-8 sm:my-10 text-center max-w-3xl mx-auto space-y-3">
+    <div class="inline-block px-3 py-1 rounded-[50px] text-[#0078d4] text-xs font-bold border" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
+      <span>About Calci4U</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+      About Calci4U
+    </h1>
+    <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      Calci4U (calci4u.com) is a free online calculator platform built to make accurate, verified calculation simple for everyone — from students and homeowners to business owners and busy families.
+    </p>
+  </header>
+
+  <!-- Who we are / mission -->
+  <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 lg:p-8 shadow-sm mb-8 sm:mb-10 space-y-8" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <section class="space-y-3">
+      <h2 class="text-[20px] sm:text-[24px] font-bold" style="color:var(--c4u-text,#0e1726)">What Is Calci4U?</h2>
+      <p class="text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Calci4U is an all-in-one suite of <strong>{totalCalculators} free online calculators</strong> covering finance, health and fitness, age and date arithmetic, mathematics, business and taxation, education, unit conversions, and everyday life. Every tool is designed to answer a real, practical question in seconds: What will my loan EMI be? What is my BMI? How many days are left until a deadline? What is 18% of my restaurant bill?
+      </p>
+      <p class="text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Unlike ad-heavy calculator portals, Calci4U runs entirely inside your browser. There is nothing to install, no account to create, and no data sent to a server. You enter your numbers, get an instant result, and keep full control of your information.
+      </p>
+    </section>
+
+    <section class="space-y-3 border-t pt-8" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+      <h2 class="text-[20px] sm:text-[24px] font-bold" style="color:var(--c4u-text,#0e1726)">Our Purpose &amp; Mission</h2>
+      <p class="text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Our purpose is to remove the friction from everyday mathematics. We believe that a reliable, accurate answer should never depend on spreadsheet skills, an expensive app, or a paywall. Our mission is to give every person — regardless of technical background — fast access to calculation tools they can trust and understand.
+      </p>
+      <p class="text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        That mission shapes three commitments: publish the real formula behind every result, keep interfaces clean and jargon-free, and never charge for access. When a calculation matters — a home loan, a health goal, a school grade — you should be able to verify exactly how the answer was produced.
+      </p>
+    </section>
+
+    <section class="space-y-4 border-t pt-8" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+      <div>
+        <h2 class="text-[20px] sm:text-[24px] font-bold" style="color:var(--c4u-text,#0e1726)">How Calci4U Helps With Everyday Calculations</h2>
+        <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+          Each calculator combines instant computation with a plain-language explanation, so you get both the answer and the confidence to act on it.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 rounded-[8px] border space-y-1.5" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
+          <div class="flex items-center gap-2 font-bold text-[15px]" style="color:var(--c4u-text,#0e1726)">
+            <span aria-hidden="true">⚡</span> Instant results
+          </div>
+          <p class="text-[13px] sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            Values recalculate as you type, with no submit button, page reload, or waiting. Perfect for quick comparisons while shopping, budgeting, or planning.
+          </p>
+        </div>
+        <div class="p-4 rounded-[8px] border space-y-1.5" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
+          <div class="flex items-center gap-2 font-bold text-[15px]" style="color:var(--c4u-text,#0e1726)">
+            <span aria-hidden="true">🔒</span> Private by design
+          </div>
+          <p class="text-[13px] sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            Calculations run locally in your browser. Salary, loan, health, and biometric details never leave your device or reach our servers.
+          </p>
+        </div>
+        <div class="p-4 rounded-[8px] border space-y-1.5" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
+          <div class="flex items-center gap-2 font-bold text-[15px]" style="color:var(--c4u-text,#0e1726)">
+            <span aria-hidden="true">📐</span> Transparent formulas
+          </div>
+          <p class="text-[13px] sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            Every tool page shows the exact formula, variable definitions, a worked example, and honest limitations — so results can be checked and trusted.
+          </p>
+        </div>
+        <div class="p-4 rounded-[8px] border space-y-1.5" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
+          <div class="flex items-center gap-2 font-bold text-[15px]" style="color:var(--c4u-text,#0e1726)">
+            <span aria-hidden="true">📱</span> Works everywhere
+          </div>
+          <p class="text-[13px] sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            Mobile-first layouts, large touch targets, keyboard navigation, and light/dark themes make Calci4U comfortable on phones, tablets, and desktops.
+          </p>
+        </div>
+      </div>
+      <p class="text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Common everyday uses include planning a <a href="/calculators/emi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">home loan EMI</a>, forecasting <a href="/calculators/compound-interest-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">compound interest</a> growth, checking <a href="/calculators/bmi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">BMI</a> and <a href="/calculators/calorie-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">daily calorie needs</a>, converting <a href="/calculators/length-converter/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">units</a>, calculating exact <a href="/calculators/age-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">age</a>, splitting a <a href="/calculators/tip-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">restaurant bill</a>, and estimating a <a href="/calculators/fuel-cost-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">road trip fuel cost</a>.
+      </p>
+    </section>
+  </article>
+
+  <!-- Categories -->
+  <section class="my-8 sm:my-12" aria-labelledby="about-categories-heading">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10 space-y-2">
+      <span class="text-[12px] font-bold text-[#0078d4] dark:text-[#58a6ff] uppercase tracking-wider">Explore the Platform</span>
+      <h2 id="about-categories-heading" class="text-[22px] sm:text-[28px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        {totalCalculators} Calculators Across {categories.length} Categories
+      </h2>
+      <p class="text-[14px] sm:text-[15px]" style="color:var(--c4u-text-muted,#616161)">
+        Every category groups related tools together, so the right calculator is always one click away.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      {categories.map((category) => (
+        <CategoryCard category={category} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Commitments -->
+  <section class="c4u-panel rounded-[12px] border p-4 sm:p-6 lg:p-8 shadow-sm my-8 sm:my-12" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="about-commitments-heading">
+    <div class="text-center max-w-2xl mx-auto mb-8 space-y-2">
+      <span class="text-[12px] font-bold text-[#0078d4] dark:text-[#58a6ff] uppercase tracking-wider">What We Stand For</span>
+      <h2 id="about-commitments-heading" class="text-[22px] sm:text-[28px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        Our Commitments to You
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      <div class="p-5 rounded-[12px] border space-y-2" style="background-color:var(--c4u-tip-blue-bg,rgba(239,246,255,0.50));border-color:var(--c4u-tip-blue-border,#bfdbfe)">
+        <div class="flex items-center gap-2 font-bold text-[15px] sm:text-base" style="color:#0078d4">
+          <span aria-hidden="true">🎯</span> Accuracy
+        </div>
+        <p class="text-[13px] sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+          We use widely accepted standards — WHO body-mass categories, the Mifflin-St Jeor metabolic equation, standard banking amortization, and official academic grading conventions — and we publish the formula, example, and limitations beside every result.
+        </p>
+      </div>
+      <div class="p-5 rounded-[12px] border space-y-2" style="background-color:var(--c4u-tip-green-bg,rgba(236,253,245,0.50));border-color:var(--c4u-tip-green-border,#a7f3d0)">
+        <div class="flex items-center gap-2 font-bold text-[15px] sm:text-base" style="color:var(--c4u-step-green,#059669)">
+          <span aria-hidden="true">✨</span> Simplicity
+        </div>
+        <p class="text-[13px] sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+          No clutter, no forced sign-ups, no confusing options. Each tool asks only for what it needs, explains the output in plain language, and works on the first visit.
+        </p>
+      </div>
+      <div class="p-5 rounded-[12px] border space-y-2" style="background-color:var(--c4u-tip-purple-bg,rgba(245,243,255,0.50));border-color:var(--c4u-tip-purple-border,#ddd6fe)">
+        <div class="flex items-center gap-2 font-bold text-[15px] sm:text-base" style="color:#7c3aed">
+          <span aria-hidden="true">♿</span> Accessibility
+        </div>
+        <p class="text-[13px] sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+          Calci4U targets WCAG 2.2 AA with semantic structure, visible focus states, keyboard-friendly controls, high-contrast text, and touch targets sized for real fingers.
+        </p>
+      </div>
+      <div class="p-5 rounded-[12px] border space-y-2" style="background-color:var(--c4u-info-box,rgba(239,246,255,0.40));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+        <div class="flex items-center gap-2 font-bold text-[15px] sm:text-base" style="color:var(--c4u-text,#0e1726)">
+          <span aria-hidden="true">🎁</span> Free Access
+        </div>
+        <p class="text-[13px] sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+          Every calculator is 100% free with unlimited use. There are no subscriptions, paywalls, advertisements, or feature locks — and no account is ever required.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular tools -->
+  <section class="my-8 sm:my-12" aria-labelledby="about-popular-heading">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-6 sm:mb-8">
+      <div class="min-w-0">
+        <h2 id="about-popular-heading" class="text-[20px] sm:text-[24px] font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+          <span aria-hidden="true">🔥</span> Most Popular Calculators
+        </h2>
+        <p class="text-[14px] sm:text-[15px] mt-1.5" style="color:var(--c4u-text-muted,#616161)">
+          Start with the tools thousands of people rely on every day.
+        </p>
+      </div>
+      <a href="/calculators/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:text-[#0067b8] transition-colors flex items-center gap-1 shrink-0">
+        <span>View all {totalCalculators} tools</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+      {popularTools.map((calc) => (
+        <a
+          href={`/calculators/${calc.slug}/`}
+          class="c4u-card rounded-[12px] border p-4 sm:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group relative block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+          style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
+        >
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 flex-shrink-0 rounded-[8px] flex items-center justify-center text-lg" style="background-color:var(--c4u-brand-light,#eff6fc);color:var(--c4u-brand,#0078d4)" aria-hidden="true">
+              {categories.find(c => c.id === calc.categoryId)?.icon ?? '🧮'}
+            </div>
+            <div>
+              <h3 class="text-[15px] sm:text-[16px] font-bold leading-snug group-hover:text-[#0078d4] transition-colors" style="color:var(--c4u-text,#0e1726)">{calc.title}</h3>
+              <p class="text-[11px] font-semibold text-[#0078d4] mt-0.5">{calc.categoryName.replace(' Calculators', '')}</p>
+            </div>
+          </div>
+          <p class="text-[13px] leading-relaxed mt-3 flex-1" style="color:var(--c4u-text-muted,#616161)">{calc.shortDescription}</p>
+          <div class="mt-4 pt-3 border-t flex items-center justify-between text-[13px] font-semibold text-[#0078d4]" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+            <span>Open Calculator</span>
+            <span aria-hidden="true">&rarr;</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="my-8 sm:my-12 rounded-[12px] border p-6 sm:p-10 text-center space-y-4" style="background:linear-gradient(135deg,var(--c4u-step-bg,#eff6fc),var(--c4u-bg-card,#ffffff));border-color:var(--c4u-border,#e2e8f0)">
+    <h2 class="text-[22px] sm:text-[28px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+      Ready to Calculate Anything?
+    </h2>
+    <p class="text-[14px] sm:text-[15px] max-w-2xl mx-auto leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      Browse the complete directory, or search for the exact tool you need. It is free, private, and instant — no sign-up required.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+      <a
+        href="/calculators/"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 text-[14px] font-semibold text-white bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] rounded-[8px] shadow-sm transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+      >
+        Browse All Calculators
+      </a>
+      <a
+        href="/support/help-center/"
+        class="inline-flex items-center justify-center min-h-[44px] px-6 py-2.5 text-[14px] font-semibold text-[#0078d4] border rounded-[8px] transition-colors hover:bg-[#f0f7ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+        style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:#0078d4"
+      >
+        Visit Help Center
+      </a>
+    </div>
+  </section>
+</MainLayout>

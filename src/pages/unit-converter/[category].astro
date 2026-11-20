@@ -1,0 +1,212 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ/FAQ.astro';
+import Icon from '../../components/Icon/Icon.astro';
+import UnitConverterForm from '../../components/UnitConverterForm/UnitConverterForm.astro';
+import UnitConverterResult from '../../components/UnitConverterResult/UnitConverterResult.astro';
+import { convertUnit, formatNumber } from '../../utils/unit-converter/converter';
+import { unitCategories, getUnitCategory, getAllConversionRoutes, getUnit } from '../../data/units/units';
+import type { ConversionResult } from '../../utils/unit-converter/converter';
+
+export function getStaticPaths() {
+  return unitCategories.map((cat) => ({
+    params: { category: cat.key },
+    props: {
+      categoryKey: cat.key,
+      lastmod: '2026-11-17'
+    }
+  }));
+}
+
+interface Props {
+  categoryKey: string;
+  lastmod: string;
+}
+
+const { categoryKey, lastmod } = Astro.props;
+
+export { lastmod };
+
+const category = getUnitCategory(categoryKey);
+if (!category) {
+  throw new Error(`Unknown unit converter category: ${categoryKey}`);
+}
+
+const fromDefault = category.units[0];
+const toDefault = category.units[1] ?? category.units[0];
+
+// Server-side initial result for search-engine crawlability & initial paint
+const initialResult: ConversionResult = convertUnit(10, fromDefault, toDefault);
+
+const categoryRoutes = getAllConversionRoutes().filter((r) => r.categoryKey === categoryKey);
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Unit Converter', url: '/unit-converter/' },
+  { name: category.name, url: `/unit-converter/${categoryKey}/` }
+];
+
+const categoryIconMap: Record<string, string> = {
+  length: 'ruler',
+  weight: 'scale',
+  temperature: 'thermometer',
+  'data-storage': 'database',
+  speed: 'gauge',
+  area: 'box',
+  volume: 'droplet',
+  time: 'clock'
+};
+
+const iconName = categoryIconMap[categoryKey] || 'calculator';
+const isTemperature = categoryKey === 'temperature';
+---
+
+<MainLayout
+  title={`${category.name} – Free Online Unit Conversion | Calci4U`}
+  description={`${category.description} Convert between ${category.units.map((u) => u.label).join(', ')} instantly with high precision.`}
+  canonicalPath={`/unit-converter/${categoryKey}/`}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <!-- Category Page Header -->
+  <header class="pt-6 pb-6 sm:py-8 space-y-3">
+    <div class="flex items-center gap-2">
+      <div
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border"
+        style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70);color:var(--c4u-step-text,#0078d4)"
+      >
+        <Icon name={iconName} size={14} className="text-[#0078d4] dark:text-[#58a6ff]" />
+        <span>{category.shortTitle} Converter</span>
+      </div>
+      <span class="text-xs font-semibold px-2.5 py-1 rounded-full border" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text-muted,#616161)">
+        {category.units.length} Units Available
+      </span>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+      {category.name}
+    </h1>
+
+    <p class="text-sm sm:text-base leading-relaxed max-w-3xl" style="color:var(--c4u-text-muted,#616161)">
+      {category.description} Select source and target units below, enter any quantity, and get instantaneous, high-precision results with step-by-step mathematical working.
+    </p>
+  </header>
+
+  <!-- Interactive Converter Grid -->
+  <section
+    data-unit-converter
+    data-category={categoryKey}
+    data-from={fromDefault.key}
+    data-to={toDefault.key}
+    class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 my-6 sm:my-8"
+    aria-label={`${category.name} Tool`}
+  >
+    <div class="h-full">
+      <UnitConverterForm
+        categoryKey={categoryKey}
+        units={category.units}
+        fromKey={fromDefault.key}
+        toKey={toDefault.key}
+        defaultValue={10}
+      />
+    </div>
+
+    <div class="h-full">
+      <UnitConverterResult
+        categoryKey={categoryKey}
+        result={initialResult}
+        toSymbol={toDefault.symbol}
+      />
+    </div>
+  </section>
+
+  <!-- Formula & Working Explanation -->
+  <section class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="flex items-center gap-2.5 mb-3">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)">
+        <Icon name="repeat" size={16} className="text-[#0078d4] dark:text-[#58a6ff]" />
+      </div>
+      <div>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">
+          Conversion Formula & Mathematical Mechanics
+        </h2>
+        <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">
+          {isTemperature ? 'Thermodynamic offset formulas' : 'Direct linear ratio scaling'}
+        </span>
+      </div>
+    </div>
+
+    <div class="p-4 rounded-[8px] font-mono text-sm sm:text-base font-semibold overflow-x-auto border my-3" style="background-color:var(--c4u-formula-bg,#f1f5f9);border-color:var(--c4u-formula-border,#e2e8f0);color:var(--c4u-formula-text,#0078d4)">
+      <span id="formula-display">{initialResult.formula}</span>
+    </div>
+
+    <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      {isTemperature
+        ? 'Because temperature scales employ distinct reference zero points (such as the absolute zero of the Kelvin scale and the freezing point of water for Celsius), conversions combine linear multipliers with exact numerical offsets.'
+        : `All ${category.shortTitle.toLowerCase()} measurements are normalized through international standard base units (such as meters, kilograms, or bytes) using exact conversion constants to guarantee absolute mathematical precision.`}
+    </p>
+  </section>
+
+  <!-- Popular Conversions in this Category -->
+  {categoryRoutes.length > 0 && (
+    <section class="my-10 sm:my-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Pre-Calculated Pairs</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+            Popular {category.shortTitle} Conversions
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm" style="color:var(--c4u-text-muted,#616161)">
+          Jump directly to dedicated calculation pages with full conversion tables.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        {categoryRoutes.map((route) => {
+          const fromUnit = getUnit(categoryKey, route.fromKey);
+          const toUnit = getUnit(categoryKey, route.toKey);
+          if (!fromUnit || !toUnit) return null;
+          const res = convertUnit(1, fromUnit, toUnit);
+          return (
+            <a
+              href={`/unit-converter/${categoryKey}/${route.slug}/`}
+              class="block rounded-[12px] border p-4 sm:p-5 c4u-panel text-left transition-all duration-200 hover:shadow-md hover:border-[#0078d4]/60 dark:hover:border-[#58a6ff]/60 hover:-translate-y-0.5 group"
+              style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)"
+            >
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold" style="color:var(--c4u-text-muted,#616161)">
+                  {fromUnit.label} &rarr; {toUnit.label}
+                </span>
+                <span class="text-xs font-bold text-[#0078d4] dark:text-[#58a6ff] group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span>
+              </div>
+              <div class="flex items-baseline gap-1.5 font-mono">
+                <span class="text-lg font-extrabold" style="color:var(--c4u-text,#0e1726)">
+                  1 {fromUnit.symbol}
+                </span>
+                <span class="text-xs font-semibold" style="color:var(--c4u-text-muted,#616161)">=</span>
+                <span class="text-lg font-extrabold text-[#0078d4] dark:text-[#58a6ff]">
+                  {formatNumber(res.result)} {toUnit.symbol}
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ Component -->
+  <FAQ faqs={category.faqs} heading="Frequently Asked Questions" id="unit-converter-faq" />
+</MainLayout>
+
+<script>
+  import { initUnitConverter } from '../../client/unit-converter';
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('[data-unit-converter]') as HTMLElement | null;
+    if (container) {
+      initUnitConverter(container);
+    }
+  });
+</script>

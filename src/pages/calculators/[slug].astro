@@ -1,0 +1,54 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import CalculatorForm from '../../components/CalculatorForm/CalculatorForm.astro';
+import ResultCard from '../../components/ResultCard/ResultCard.astro';
+import { calculators, type Calculator } from '../../data/calculators';
+import { executeCalculator } from '../../utils/calculations';
+
+export function getStaticPaths() {
+  return calculators.map((calc) => ({
+    params: { slug: calc.slug },
+    props: {
+      calculator: calc,
+      lastmod: calc.isRecentlyAdded ? '2026-11-15' : '2026-10-01'
+    }
+  }));
+}
+
+interface Props {
+  calculator: Calculator;
+  lastmod: string;
+}
+
+const { calculator, lastmod } = Astro.props;
+
+export { lastmod };
+
+// Build default input values for server-side initial result (Google crawlability)
+const defaultValues: Record<string, any> = {};
+calculator.inputs.forEach((input) => {
+  defaultValues[input.name] = input.defaultValue;
+});
+
+const initialResult = executeCalculator(calculator.slug, defaultValues);
+---
+
+<CalculatorLayout calculator={calculator}>
+  <div slot="calculator-form" class="h-full" data-calculator data-slug={calculator.slug} data-calc-id={calculator.id}>
+    <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} />
+  </div>
+
+  <div slot="calculator-result" class="h-full">
+    <ResultCard calculatorId={calculator.id} initialResult={initialResult} />
+  </div>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../client/calculator';
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('[data-calculator]') as HTMLElement | null;
+    if (container) {
+      initCalculator(container);
+    }
+  });
+</script>

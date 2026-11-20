@@ -1,0 +1,98 @@
+/* ============================================================
+   THEME SWITCHER — segmented Light/Dark pill (navbar, top-right)
+   The active segment is driven purely by CSS from `html.dark`
+   (set pre-paint by the flash-prevention script), so the correct
+   side is highlighted on first render with zero flash and no JS.
+   Markup lives in Header.astro; behavior in its inline script.
+   Part of src/styles/global.css (imported after dark-mode.css).
+   ============================================================ */
+.c4u-theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  width: 126px;                 /* 2 segments of 58px + padding/border */
+  height: 40px;
+  padding: 4px;
+  border: 1px solid var(--c4u-border, #e2e8f0);
+  border-radius: 9999px;
+  background-color: var(--c4u-bg-muted, #f1f5f9);
+  box-shadow: inset 0 1px 2px rgba(14, 23, 38, 0.06);
+}
+
+/* Sliding indicator behind the active segment */
+.c4u-theme-thumb {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 9999px;
+  background-color: var(--c4u-theme-thumb, #ffffff);
+  box-shadow:
+    0 1px 3px rgba(14, 23, 38, 0.14),
+    0 0 0 1px rgba(14, 23, 38, 0.05);
+  transform: translateX(0);
+  transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+html.dark .c4u-theme-thumb {
+  transform: translateX(100%);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(230, 237, 243, 0.09);
+}
+
+.c4u-theme-seg {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0px;
+  min-width: 0;
+  min-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--c4u-text-muted, #616161);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+
+/* Active segment text/icon (CSS-state driven, flash-free) */
+html:not(.dark) .c4u-theme-seg-light { color: var(--c4u-theme-active-text, #0067b8); }
+html.dark .c4u-theme-seg-dark        { color: var(--c4u-theme-active-text, #79c0ff); }
+
+/* Hover only on the inactive segment */
+.c4u-theme-seg[aria-pressed="false"]:hover {
+  background-color: rgba(14, 23, 38, 0.05);
+}
+html.dark .c4u-theme-seg[aria-pressed="false"]:hover {
+  background-color: rgba(230, 237, 243, 0.07);
+}
+
+.c4u-theme-seg-label {
+  white-space: nowrap;
+}
+
+/* Compact icon-only variant on narrow screens, so the control fits
+   the navbar alongside the brand and the mobile menu button. */
+@media (max-width: 399px) {
+  .c4u-theme-switch { width: 74px; }
+  .c4u-theme-seg-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c4u-theme-thumb,
+  .c4u-theme-seg { transition: none; }
+}

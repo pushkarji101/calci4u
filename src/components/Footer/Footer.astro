@@ -1,0 +1,205 @@
+---
+const currentYear = new Date().getFullYear();
+
+const categories = [
+  {
+    icon: '💰',
+    name: 'Finance & Money',
+    links: [
+      { label: 'EMI Calculator', href: '/calculators/emi-calculator/' },
+      { label: 'Loan Calculator', href: '/calculators/loan-calculator/' },
+      { label: 'Mortgage Calculator', href: '/calculators/mortgage-calculator/' },
+      { label: 'Compound Interest', href: '/calculators/compound-interest-calculator/' },
+      { label: 'Simple Interest', href: '/calculators/simple-interest-calculator/' },
+      { label: 'Salary Calculator', href: '/calculators/salary-calculator/' },
+      { label: 'Retirement Calculator', href: '/calculators/retirement-calculator/' },
+    ],
+  },
+  {
+    icon: '📅',
+    name: 'Age & Date',
+    links: [
+      { label: 'Age Calculator', href: '/calculators/age-calculator/' },
+      { label: 'Date Difference', href: '/calculators/date-difference-calculator/' },
+      { label: 'Working Days', href: '/calculators/working-days-calculator/' },
+    ],
+  },
+  {
+    icon: '🏃',
+    name: 'Health & Fitness',
+    links: [
+      { label: 'BMI Calculator', href: '/calculators/bmi-calculator/' },
+      { label: 'BMR Calculator', href: '/calculators/bmr-calculator/' },
+      { label: 'Calorie Calculator', href: '/calculators/calorie-calculator/' },
+      { label: 'Ideal Weight', href: '/calculators/ideal-weight-calculator/' },
+      { label: 'Water Intake', href: '/calculators/water-intake-calculator/' },
+    ],
+  },
+  {
+    icon: '📈',
+    name: 'Business & Tax',
+    links: [
+      { label: 'Profit Margin', href: '/calculators/profit-margin-calculator/' },
+      { label: 'GST / Tax Calculator', href: '/calculators/gst-calculator/' },
+      { label: 'ROI Calculator', href: '/calculators/roi-calculator/' },
+      { label: 'Break-Even Calculator', href: '/calculators/break-even-calculator/' },
+      { label: 'Discount Calculator', href: '/calculators/discount-calculator/' },
+    ],
+  },
+  {
+    icon: '📐',
+    name: 'Mathematics',
+    links: [
+      { label: 'Percentage Calculator', href: '/calculators/percentage-calculator/' },
+      { label: 'Average Calculator', href: '/calculators/average-calculator/' },
+      { label: 'Ratio Calculator', href: '/calculators/ratio-calculator/' },
+      { label: 'Square Root', href: '/calculators/square-root-calculator/' },
+    ],
+  },
+  {
+    icon: '🎓',
+    name: 'Education',
+    links: [
+      { label: 'Marks Percentage', href: '/calculators/marks-percentage-calculator/' },
+      { label: 'CGPA Calculator', href: '/calculators/cgpa-calculator/' },
+      { label: 'Exam Score Calculator', href: '/calculators/exam-score-calculator/' },
+      { label: 'Grade Calculator', href: '/calculators/grade-calculator/' },
+    ],
+  },
+  {
+    icon: '🔄',
+    name: 'Conversions',
+    links: [
+      { label: 'Length Converter', href: '/calculators/length-converter/' },
+      { label: 'Weight Converter', href: '/calculators/weight-converter/' },
+      { label: 'Temperature', href: '/calculators/temperature-converter/' },
+      { label: 'Data Storage', href: '/calculators/data-storage-converter/' },
+      { label: 'Universal Unit Converter', href: '/unit-converter/' }
+    ],
+  },
+  {
+    icon: '☕',
+    name: 'Everyday Life',
+    links: [
+      { label: 'Tip Calculator', href: '/calculators/tip-calculator/' },
+      { label: 'Split Bill', href: '/calculators/split-bill-calculator/' },
+      { label: 'Fuel Cost Calculator', href: '/calculators/fuel-cost-calculator/' },
+      { label: 'Electricity Bill', href: '/calculators/electricity-bill-calculator/' },
+    ],
+  },
+];
+
+const secondaryNav = [
+  {
+    title: 'Resources',
+    links: [
+      { label: 'All Calculators', href: '/calculators/' },
+      { label: 'All Categories', href: '/categories/' },
+      { label: 'Unit Converter', href: '/unit-converter/' },
+      { label: 'Sitemap', href: '/sitemap/' },
+    ],
+  },
+  {
+    title: 'Help & Support',
+    links: [
+      { label: 'Help Center', href: '/support/help-center/' },
+      { label: 'Requests & Suggestions', href: '/support/requests-suggestions/' },
+      { label: 'Contact Us', href: '/support/contact-us/' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Terms of Use', href: '/legal/terms-of-use/' },
+      { label: 'Privacy Policy', href: '/legal/privacy-policy/' },
+      { label: 'Disclaimer', href: '/legal/disclaimer/' },
+    ],
+  },
+];
+---
+
+<footer class="c4u-footer c4u-cv" style="background-color:var(--c4u-footer-bg,#0a0d12);border-color:var(--c4u-footer-border,#1f2937)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Brand: logo, tagline, badges -->
+    <div class="border-b border-white/5 pb-12 sm:pb-16 mb-12 sm:mb-16" style="border-color:var(--c4u-footer-border,#1f2937)">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6 sm:gap-10 lg:gap-14">
+        <div class="space-y-4 sm:space-y-5 max-w-sm">
+          <a href="/" class="flex items-center gap-2.5">
+            <img src="/favicon.svg" alt="Calci4U logo" class="w-9 h-9 rounded-[8px]" width="36" height="36" />
+            <span class="text-sm sm:text-base font-bold text-white tracking-tight">Calci<span class="text-[#0078d4] dark:text-[#58a6ff]">4U</span></span>
+          </a>
+          <p class="text-xs sm:text-sm text-gray-400 leading-relaxed" style="color:var(--c4u-footer-text,#cbd5e1)">
+            <strong>Calculate Anything. Made Simple.</strong> Free, private, instant online calculators for finance, health, math, and everyday decisions.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 sm:gap-4 justify-start sm:justify-end">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 text-gray-300 text-[11px] sm:text-xs border border-white/5" style="border-color:var(--c4u-footer-border,#1f2937);color:var(--c4u-footer-text,#cbd5e1)">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span> 100% In-Browser Privacy
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 text-gray-300 text-[11px] sm:text-xs border border-white/5" style="border-color:var(--c4u-footer-border,#1f2937);color:var(--c4u-footer-text,#cbd5e1)">
+            <span aria-hidden="true">♿</span> WCAG 2.2 AA Compliant
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main grid: calculator categories + secondary link sections -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 pt-8 pb-10 sm:pb-12">
+      <nav aria-label="Calculator categories" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {categories.map((cat) => (
+          <section class="space-y-2.5 sm:space-y-3">
+            <h3 class="text-xs sm:text-sm font-semibold tracking-wider uppercase" style="color:var(--c4u-footer-heading,#f3f4f6)">
+              <span aria-hidden="true">{cat.icon}</span> {cat.name}
+            </h3>
+            <ul class="space-y-1.5 sm:space-y-2">
+              {cat.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-sm text-gray-300 hover:text-[var(--c4u-footer-link-hover,#0078d4)] transition-colors duration-200"
+                    style="color:var(--c4u-footer-text,#cbd5e1)"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
+
+      <nav aria-label="Secondary navigation" class="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
+        {secondaryNav.map((group) => (
+          <section class="space-y-2.5 sm:space-y-3">
+            <h3 class="text-xs sm:text-sm font-semibold tracking-wider uppercase" style="color:var(--c4u-footer-text-muted,#9ca3af)">
+              {group.title}
+            </h3>
+            <ul class="space-y-1.5 sm:space-y-2">
+              {group.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="text-sm text-gray-300 hover:text-[var(--c4u-footer-link-hover,#0078d4)] transition-colors duration-200"
+                    style="color:var(--c4u-footer-text,#cbd5e1)"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
+    </div>
+
+    <!-- Bottom bar: clean copyright only -->
+    <div class="border-t border-white/5 pt-8 sm:pt-10 pb-8 sm:pb-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 sm:gap-4" style="border-color:var(--c4u-footer-border,#1f2937)">
+      <p class="text-xs text-gray-500" style="color:var(--c4u-footer-text-muted,#6b7280)">
+        &copy; {currentYear} Calci4U (calci4u.com). All rights reserved.
+      </p>
+    </div>
+
+  </div>
+</footer>

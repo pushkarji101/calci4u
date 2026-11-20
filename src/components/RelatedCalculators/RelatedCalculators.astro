@@ -1,0 +1,39 @@
+---
+import CalculatorCard from '../CalculatorCard/CalculatorCard.astro';
+import { getCalculatorBySlug, type Calculator } from '../../data/calculators';
+
+interface Props {
+  relatedSlugs: string[];
+}
+
+const { relatedSlugs } = Astro.props;
+
+const relatedTools = relatedSlugs
+  .map(slug => getCalculatorBySlug(slug))
+  .filter((c): c is Calculator => c !== undefined);
+---
+
+{relatedTools.length > 0 && (
+  <section class="mt-14" aria-labelledby="related-calculators-title">
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h2 id="related-calculators-title" class="text-xl font-bold text-[#0e1726]">
+          Related Calculators
+        </h2>
+        <p class="text-xs text-[#616161] mt-1">
+          Explore complementary tools and calculations in this domain.
+        </p>
+      </div>
+      <a href="/calculators/" class="text-xs font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline">
+        All Calculators <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {relatedTools.map(tool => (
+        <CalculatorCard calculator={tool} />
+      ))}
+    </div>
+  </section>
+)}
+

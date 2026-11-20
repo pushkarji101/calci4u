@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="gradPreciousMetals" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b45309;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#7c2d12;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#gradPreciousMetals)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="rgba(0,0,0,0.15)"/>
+  <text x="600" y="320" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">🪙 Precious Metals</text>
+  <text x="600" y="420" font-family="Arial, sans-serif" font-size="32" fill="#fdf3e3" text-anchor="middle">Calci4U Free Online Gold &amp; Silver Calculators</text>
+  <text x="600" y="560" font-family="Arial, sans-serif" font-size="24" fill="#f5d7ae" text-anchor="middle">Gold • Silver • Gold Rate • Gold Loan</text>
+  <text x="600" y="610" font-family="Arial, sans-serif" font-size="18" fill="#e8c79a" text-anchor="middle">calci4u.com</text>
+</svg>

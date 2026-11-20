@@ -1,0 +1,56 @@
+---
+import Icon from '../Icon/Icon.astro';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `https://calci4u.com${item.url}`,
+  })),
+};
+---
+
+<nav aria-label="Breadcrumb" class="py-3 sm:py-4">
+  <ol class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm text-ink-500">
+    {
+      items.map((item, index) => {
+        const isLast = index === items.length - 1;
+        return (
+          <li class="flex items-center gap-1.5">
+            {index > 0 && (
+              <Icon name="chevron-right" size={14} className="text-ink-300" />
+            )}
+            {isLast ? (
+              <span class="font-medium text-ink-900" aria-current="page">
+                {item.name}
+              </span>
+            ) : (
+              <a
+                href={item.url}
+                class="rounded-sm transition-colors duration-200 hover:text-brand-600"
+              >
+                {item.name}
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</nav>

@@ -1,0 +1,238 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import CalculatorCard from '../../components/CalculatorCard/CalculatorCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ/FAQ.astro';
+import { categories, type Category } from '../../data/categories';
+import { getCalculatorsByCategory } from '../../data/calculators';
+
+export function getStaticPaths() {
+  const paths = categories.map((cat) => ({
+    params: { category: cat.slug },
+    props: { category: cat }
+  }));
+
+  // Support common keyword aliases (e.g., /health, /conversion)
+  const healthCat = categories.find(c => c.id === 'health-fitness');
+  if (healthCat) {
+    paths.push({
+      params: { category: 'health' },
+      props: { category: healthCat }
+    });
+  }
+
+  const convCat = categories.find(c => c.id === 'conversions');
+  if (convCat) {
+    paths.push({
+      params: { category: 'conversion' },
+      props: { category: convCat }
+    });
+  }
+
+  return paths;
+}
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const categoryTools = getCalculatorsByCategory(category.id);
+
+// Related category map for internal linking and topical relevance
+const relatedCategories: Record<string, { slug: string; name: string; reason: string }[]> = {
+  finance: [
+    { slug: 'business', name: 'Business Calculators', reason: 'Profit margins, ROI, and tax tools for business owners' },
+    { slug: 'everyday-life', name: 'Everyday Life Calculators', reason: 'Fuel cost, tip, and bill split tools for daily spending' },
+  ],
+  'age-date': [
+    { slug: 'health-fitness', name: 'Health & Fitness Calculators', reason: 'Age-based health metrics like BMI and ideal weight' },
+    { slug: 'mathematics', name: 'Mathematics Calculators', reason: 'Date arithmetic and duration calculations' },
+  ],
+  'health-fitness': [
+    { slug: 'age-date', name: 'Age & Date Calculators', reason: 'Age-dependent health metrics and lifecycle planning' },
+    { slug: 'everyday-life', name: 'Everyday Life Calculators', reason: 'Water intake and fuel cost for active lifestyles' },
+  ],
+  mathematics: [
+    { slug: 'business', name: 'Business Calculators', reason: 'Percentages, ratios, and statistics for business analysis' },
+    { slug: 'education', name: 'Education Calculators', reason: 'Grade, percentage, and GPA calculations for students' },
+  ],
+  business: [
+    { slug: 'finance', name: 'Finance & Money Calculators', reason: 'Loan, EMI, and investment tools for business funding' },
+    { slug: 'mathematics', name: 'Mathematics Calculators', reason: 'Margin, markup, and percentage math foundations' },
+  ],
+  education: [
+    { slug: 'mathematics', name: 'Mathematics Calculators', reason: 'Percentage, average, and fraction fundamentals for grades' },
+    { slug: 'finance', name: 'Finance & Money Calculators', reason: 'Salary and investment planning for education funding' },
+  ],
+  conversions: [
+    { slug: 'mathematics', name: 'Mathematics Calculators', reason: 'Unit conversion math and ratios' },
+    { slug: 'health-fitness', name: 'Health & Fitness Calculators', reason: 'Weight and temperature conversions for health tracking' },
+  ],
+  'everyday-life': [
+    { slug: 'finance', name: 'Finance & Money Calculators', reason: 'Budgeting tools for daily expenses and fuel costs' },
+    { slug: 'business', name: 'Business Calculators', reason: 'Discount and tip calculations for retail and services' },
+  ],
+  'precious-metals': [
+    { slug: 'finance', name: 'Finance & Money Calculators', reason: 'Savings, provident fund and retirement planning tools' },
+    { slug: 'business', name: 'Business Calculators', reason: 'Margin, GST and pricing tools for jewellers and retailers' },
+  ],
+  'competitive-exams': [
+    { slug: 'education', name: 'Education Calculators', reason: 'Marks percentage, GPA and grade tools for students' },
+    { slug: 'mathematics', name: 'Mathematics Calculators', reason: 'Percentage and ratio foundations for score analysis' },
+  ],
+};
+
+const related = relatedCategories[category.id] || [];
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Categories', url: '/categories/' },
+  { name: category.name, url: `/categories/${category.slug}/` }
+];
+
+// Structured data for Category Collection
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": category.name,
+  "description": category.metaDescription,
+  "url": `https://calci4u.com/categories/${category.slug}/`,
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": `${category.name} Tools`,
+    "numberOfItems": categoryTools.length,
+    "itemListElement": categoryTools.map((calc, idx) => ({
+      "@type": "ListItem",
+      "position": idx + 1,
+      "name": calc.title,
+      "url": `https://calci4u.com/calculators/${calc.slug}/`,
+      "description": calc.shortDescription
+    }))
+  }
+};
+---
+
+<MainLayout
+  title={category.metaTitle}
+  description={category.metaDescription}
+  canonicalPath={`/categories/${category.slug}/`}
+  ogImage={category.ogImage}
+  ogType="website"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
+  </Fragment>
+
+  <Breadcrumbs items={breadcrumbs} />
+
+  <!-- 1. Category Hero Header -->
+  <header class="my-6 sm:my-8 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-4">
+      <div 
+        class="w-14 h-14 rounded-[12px] text-3xl flex items-center justify-center shadow-xs"
+        style={`background-color: ${category.color}18;`}
+        aria-hidden="true"
+      >
+        <span>{category.icon}</span>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-[#0078d4] uppercase tracking-wider">Category Hub</span>
+          <span class="text-xs" aria-hidden="true" style="color:var(--c4u-text-faint,#9ca3af)">•</span>
+          <span class="text-xs font-semibold" style="color:var(--c4u-text-muted,#616161)">{categoryTools.length} Precision Tools</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5" style="color:var(--c4u-text,#0e1726)">
+          {category.name}
+        </h1>
+      </div>
+    </div>
+
+    <!-- Multi-paragraph Detailed SEO Intro -->
+    <div class="space-y-3 text-xs sm:text-sm max-w-4xl leading-relaxed mt-4 pt-4 border-t" style="color:var(--c4u-text-muted,#616161);border-color:var(--c4u-border-muted,#f1f5f9)">
+      {category.detailedIntro.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </header>
+
+  <!-- 2. Available Tools Grid -->
+  <section class="my-6 sm:my-10" aria-label={`Available ${category.name}`}>
+    <div class="flex items-center justify-between mb-4 sm:mb-6 flex-col sm:flex-row gap-3">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--c4u-text,#0e1726)">
+          Available {category.shortTitle} Calculators ({categoryTools.length})
+        </h2>
+        <p class="text-xs mt-1" style="color:var(--c4u-text-muted,#616161)">
+          Select any calculation tool below to compute instant, formula-backed results in your browser.
+        </p>
+      </div>
+      <a href="/calculators/" class="text-xs font-bold text-[#0078d4] hover:underline">
+        Browse Complete Directory &rarr;
+      </a>
+    </div>
+
+    {categoryTools.length > 0 ? (
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        {categoryTools.map((calc) => (
+          <CalculatorCard calculator={calc} />
+        ))}
+      </div>
+    ) : (
+      <div class="p-6 sm:p-8 text-center rounded-[12px] border text-xs sm:text-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text-muted,#616161)">
+        Additional calculators for this category are currently being curated and will be published shortly.
+      </div>
+    )}
+  </section>
+
+  <!-- 3. Selection Guide & Best Practices -->
+  <section class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm my-6 sm:my-10 space-y-5 sm:space-y-6" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div>
+      <span class="text-xs font-bold text-[#0078d4] uppercase tracking-wider">User Guide</span>
+      <h2 class="text-lg sm:text-xl font-bold mt-1" style="color:var(--c4u-text,#0e1726)">
+        How to Choose the Right {category.shortTitle} Tool
+      </h2>
+      <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        {category.importanceGuide}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
+      {category.selectionTips.map((tip) => (
+        <div class="flex items-start gap-2 p-3 sm:p-3.5 rounded-[8px] border text-xs sm:text-sm" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text-dark,#262626)">
+          <span class="text-[#0078d4] font-bold" aria-hidden="true">💡</span>
+          <span class="leading-relaxed">{tip}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. Category FAQ -->
+  <FAQ faqs={category.faqs} heading={`${category.shortTitle} Frequently Asked Questions`} id={`${category.slug}-faq`} />
+
+  <!-- 5. Related Categories for Internal Linking & Topical Relevance -->
+  {related.length > 0 && (
+    <section class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm my-6 sm:my-10 space-y-4" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div>
+        <span class="text-xs font-bold text-[#0078d4] uppercase tracking-wider">Related Hubs</span>
+        <h2 class="text-lg sm:text-xl font-bold mt-1" style="color:var(--c4u-text,#0e1726)">
+          Explore Related {category.shortTitle} Categories
+        </h2>
+        <p class="text-xs sm:text-sm mt-2 leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+          Complementary calculation domains that pair well with {category.name}.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
+        {related.map((rel) => (
+          <a href={`/categories/${rel.slug}/`} class="flex items-center gap-2 p-3 sm:p-3.5 rounded-[8px] border text-xs sm:text-sm" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text-dark,#262626);text-decoration:none">
+            <span class="text-[#0078d4] font-bold" aria-hidden="true">🔗</span>
+            <div>
+              <div class="font-semibold text-sm" style="color:var(--c4u-text,#0e1726)">{rel.name}</div>
+              <div class="text-[11px]" style="color:var(--c4u-text-muted,#616161)">{rel.reason}</div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</MainLayout>

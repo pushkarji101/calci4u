@@ -1,0 +1,116 @@
+---
+import CopyButton from '../CopyButton/CopyButton.astro';
+import { formatNumber } from '../../utils/unit-converter/converter';
+import type { ConversionResult } from '../../utils/unit-converter/converter';
+
+interface Props {
+  categoryKey: string;
+  result: ConversionResult;
+  toSymbol: string;
+}
+
+const { categoryKey, result, toSymbol } = Astro.props;
+---
+
+<div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm flex flex-col justify-between h-full" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+  <div>
+    <!-- Panel Header -->
+    <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+      <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+        <span class="w-6 h-6 rounded-full text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-extrabold" style="background-color:var(--c4u-step-green-bg,#ecfdf5)">
+          2
+        </span>
+        <span>Conversion Result</span>
+      </h2>
+      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)">
+        Live Result
+      </span>
+    </div>
+
+    <div id={`result-container-${categoryKey}`} class="space-y-4" aria-live="polite">
+      <!-- Primary result hero block -->
+      <div
+        id="primary-result-block"
+        class="p-4 sm:p-6 rounded-[12px] border text-center transition-all duration-200 relative overflow-hidden"
+        style="background:linear-gradient(135deg,var(--c4u-info-box,rgba(239,246,255,0.70)),var(--c4u-bg-card,#fff));border-color:var(--c4u-info-border,rgba(191,219,254,0.70));color:var(--c4u-text,#0e1726)"
+      >
+        <!-- Original vs Target Context -->
+        <div class="flex items-center justify-center gap-2 mb-2 text-xs font-semibold" style="color:var(--c4u-text-muted,#616161)">
+          <span id="original-value-tag" class="px-2 py-0.5 rounded bg-white/70 dark:bg-black/30 border border-black/5 dark:border-white/10 font-mono">
+            {formatNumber(result.fromValue)} {result.fromSymbol || result.fromUnit}
+          </span>
+          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">&rarr;</span>
+          <span id="primary-metric-label" class="text-[12px] font-bold" style="color:var(--c4u-text,#0e1726)">
+            {result.toUnit}
+          </span>
+        </div>
+
+        <!-- Big Converted Number -->
+        <div class="my-2 flex flex-wrap items-baseline justify-center gap-2">
+          <output
+            class="text-4xl sm:text-5xl font-extrabold text-[#0078d4] dark:text-[#58a6ff] font-mono tracking-tight select-all leading-none"
+            id="primary-output"
+            aria-labelledby="primary-metric-label"
+          >
+            {formatNumber(result.result)}
+          </output>
+          <span
+            id="destination-symbol-display"
+            class="text-xl sm:text-2xl font-bold font-mono tracking-tight"
+            style="color:var(--c4u-text-dark,#262626)"
+          >
+            {result.toSymbol || toSymbol}
+          </span>
+        </div>
+
+        <p class="text-[11px] font-medium mt-1" style="color:var(--c4u-text-muted,#616161)">
+          Calculated with international standard conversion factor
+        </p>
+      </div>
+
+      <!-- Breakdown Details -->
+      <div class="rounded-[8px] border p-3 sm:p-4 space-y-2 text-xs" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#e2e8f0)">
+        <span class="text-[10px] font-bold uppercase tracking-wider block" style="color:var(--c4u-text-faint,#71717a)">
+          Conversion Summary:
+        </span>
+        <div class="space-y-1.5" id="breakdown-list">
+          {result.breakdown.map((b) => (
+            <div class="flex justify-between items-center py-1 border-b last:border-b-0 text-xs" style="border-color:var(--c4u-border,#e2e8f0)">
+              <span style="color:var(--c4u-text-muted,#616161)">{b.label}:</span>
+              <span class={b.highlight ? 'font-bold text-[#0078d4] dark:text-[#58a6ff] font-mono text-sm' : 'font-bold font-mono'} style={b.highlight ? '' : 'color:var(--c4u-text-dark,#0e1726)'}>
+                {b.value}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Step-by-Step Breakdown -->
+      <div class="pt-2" id="calculation-steps-container">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-faint,#71717a)">
+            Step-by-Step Calculation:
+          </span>
+        </div>
+        <ol
+          class="list-decimal list-inside space-y-1.5 text-xs p-3 sm:p-4 rounded-[8px] border font-mono"
+          id="calculation-steps-list"
+          style="background-color:var(--c4u-result-step-bg,#f8fafc);border-color:var(--c4u-border-muted,#e2e8f0);color:var(--c4u-text,#0e1726)"
+        >
+          {result.steps.map((s) => (
+            <li class="leading-relaxed">{s}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Button & Actions -->
+  <div class="mt-5 pt-4 border-t flex flex-col sm:flex-row items-center gap-2 sm:gap-3" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <CopyButton
+      text={`${formatNumber(result.fromValue)} ${result.fromSymbol || result.fromUnit} = ${formatNumber(result.result)} ${result.toSymbol || result.toUnit}`}
+      label="Copy Result"
+      id={`copy-btn-${categoryKey}`}
+    />
+  </div>
+</div>

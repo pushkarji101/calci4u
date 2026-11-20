@@ -1,0 +1,206 @@
+/* ============================================================
+   MOBILE-FIRST FOUNDATIONAL CSS
+   Touch targets, iOS zoom prevention, safe areas, overflow control
+   Part of src/styles/global.css (imported last).
+   ============================================================ */
+
+/* Prevent horizontal scrolling and layout shift */
+html {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+body {
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+/* Safe area insets for notched devices (iPhone etc.) */
+body {
+  padding-left: max(env(safe-area-inset-left), 16px);
+  padding-right: max(env(safe-area-inset-right), 16px);
+  padding-top: max(env(safe-area-inset-top), 0);
+  padding-bottom: max(env(safe-area-inset-bottom), 0);
+}
+
+/* iOS: prevent zoom on input focus (font-size >= 16px) */
+input, select, textarea {
+  font-size: 16px;
+}
+
+/* Touch-friendly minimum tap targets */
+button, a[role="button"], [role="button"],
+input[type="button"], input[type="submit"],
+.c4u-input, .c4u-select, select {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure links and buttons have adequate touch spacing */
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Form inputs: full width, generous touch height on mobile */
+.c4u-input, .c4u-select, input, select, textarea {
+  min-height: 48px;
+}
+
+/* Labels and helper text readability on small screens */
+label {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* Prevent long unbreakable content from overflowing */
+h1, h2, h3, h4, h5, h6, p, span, div, td, th, output {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  max-width: 100%;
+}
+
+/* Images and media: never overflow their containers */
+img, video, canvas, svg, iframe, object {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Focus-visible enhancement for touch/keyboard users */
+*:focus-visible {
+  outline: 2px solid #0078d4;
+  outline-offset: 2px;
+  outline-radius: 4px;
+}
+
+/* Mobile typography: slightly tighter leading for compact screens */
+@media (max-width: 640px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    line-height: 1.55;
+  }
+
+  /* Compact section padding on mobile */
+  section, article, header, footer {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* Hero heading scale down on mobile */
+  h1 {
+    font-size: 28px !important;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 22px !important;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-size: 18px !important;
+  }
+
+  /* Touch-friendly buttons on mobile */
+  button, .c4u-btn, [role="button"] {
+    min-height: 48px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Calculator cards: compact on mobile */
+  .c4u-card {
+    padding: 16px;
+    border-radius: 12px;
+  }
+
+  /* Search bar: full width on mobile */
+  .c4u-search-wrap {
+    border-radius: 12px;
+  }
+
+  /* Prevent fixed/header overlap on mobile scroll */
+  header.c4u-header {
+    padding-left: max(env(safe-area-inset-left), 16px);
+    padding-right: max(env(safe-area-inset-right), 16px);
+  }
+
+  /* Results stack vertically on mobile */
+  .result-card, .c4u-panel {
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  /* BMI scale labels readable on mobile */
+  #bmi-scale, #bmi-marker {
+    font-size: 10px;
+  }
+
+  /* Stack calculator form and result on mobile (handled by grid-cols-1) */
+  /* Ensure no horizontal scroll from inline code/formula blocks */
+  pre, code, [style*="overflow-x-auto"], .font-mono {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+}
+
+/* Tablet: balanced scaling */
+@media (min-width: 641px) and (max-width: 1023px) {
+  html {
+    font-size: 15px;
+  }
+
+  .c4u-input, .c4u-select, input, select, textarea {
+    min-height: 46px;
+  }
+}
+
+/* Desktop: full size */
+@media (min-width: 1024px) {
+  html {
+    font-size: 14px;
+  }
+
+  .c4u-input, .c4u-select, input, select, textarea {
+    min-height: 44px;
+  }
+}
+
+/* Hide scrollbar for horizontal scroll containers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================
+   RENDERING PERFORMANCE: skip off-screen layout/style/paint
+   Apply to BELOW-THE-FOLD page sections only (never the hero/LCP
+   container). Content is NOT hidden: it stays in the DOM and
+   renders normally as it scrolls into view; the browser simply
+   skips layout, style and paint work for subtrees that are
+   currently off-screen, which shrinks the blocking full-document
+   layout that delays first paint (LCP element render delay).
+   `contain-intrinsic-size` reserves an approximate height while
+   skipped so the scrollbar stays sane; the `auto` keyword makes
+   modern browsers reuse the last-rendered size afterwards, so
+   heights self-correct with no layout shift.
+   ============================================================ */
+.c4u-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;       /* fallback for engines without the `auto` keyword */
+  contain-intrinsic-size: auto 800px;  /* modern engines: remember real size after first render */
+}
+
+/* ============================================================
+   END OF FILE
+   ============================================================ */

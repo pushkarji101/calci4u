@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://calci4u.com/sitemap-index.xml
+

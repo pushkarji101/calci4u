@@ -1,0 +1,140 @@
+---
+import Header from '../components/Header/Header.astro';
+import Footer from '../components/Footer/Footer.astro';
+import { site } from '../data/site';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /**
+   * Canonical path (trailing slash added automatically).
+   * Pass `null` on error pages such as 404 to omit canonical/OG/Twitter URL tags.
+   */
+  canonicalPath?: string | null;
+  ogType?: string;
+  ogImage?: string;
+  robots?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = '',
+  ogType = 'website',
+  ogImage = 'https://calci4u.com/og-image.svg',
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+} = Astro.props;
+
+const hasCanonical = canonicalPath !== null && canonicalPath !== undefined;
+
+// Ensure trailing slash consistency for canonical URLs
+const normalizedPath = !hasCanonical || canonicalPath === '' || canonicalPath === '/'
+  ? '/'
+  : (canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`);
+
+const canonicalUrl = `https://calci4u.com${normalizedPath}`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://calci4u.com/#organization',
+  'name': 'Calci4U',
+  'url': 'https://calci4u.com',
+  'logo': 'https://calci4u.com/favicon.svg',
+  'description': 'Calci4U is a comprehensive free online calculator platform offering 70 precision tools across finance, health, dates, mathematics, business, precious metals and competitive exams.'
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Calci4u" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0078d4" />
+    <meta name="author" content="Calci4U" />
+    <meta name="robots" content={robots} />
+    <meta name="google-site-verification" content={site.googleSiteVerification} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    {hasCanonical && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content={ogType} />
+    {hasCanonical && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="Calci4U" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Calci4U – Free Online Calculator Platform" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    {hasCanonical && <meta name="twitter:url" content={canonicalUrl} />}
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Calci4U – Free Online Calculator Platform" />
+
+    <!-- Organization Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+
+    <!--
+      DARK MODE: Flash-prevention script.
+      Runs synchronously before ANY paint — sets the class on <html> so the
+      very first render already has the correct palette. Must be inline and
+      before any <link rel="stylesheet"> or body content.
+    -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('c4u-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (!saved && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!--
+      INVERT COLORS: Flash-prevention script.
+      Runs synchronously before any paint so the page never flashes
+      normal colors when the user has color inversion saved as "on".
+    -->
+    <script is:inline>
+      (function () {
+        try {
+          if (localStorage.getItem('c4u-invert') === 'on') {
+            document.documentElement.classList.add('invert');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen flex flex-col antialiased max-w-full" style="background-color:var(--c4u-bg,#f8fafc);color:var(--c4u-text,#0e1726)">
+    <Header currentPath={normalizedPath} />
+    
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
+

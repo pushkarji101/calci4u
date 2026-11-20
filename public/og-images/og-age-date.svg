@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="gradAge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0284c7;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#015a85;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#gradAge)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="rgba(0,0,0,0.15)"/>
+  <text x="600" y="320" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">📅 Age &amp; Date</text>
+  <text x="600" y="420" font-family="Arial, sans-serif" font-size="32" fill="#e8f4fd" text-anchor="middle">Calci4U Free Online Age &amp; Date Calculators</text>
+  <text x="600" y="560" font-family="Arial, sans-serif" font-size="24" fill="#b8d8f0" text-anchor="middle">Age • Date Difference • Working Days • Age Difference</text>
+  <text x="600" y="610" font-family="Arial, sans-serif" font-size="18" fill="#8fb8e0" text-anchor="middle">calci4u.com</text>
+</svg>

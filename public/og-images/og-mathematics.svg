@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="gradMath" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#5b21b6;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#gradMath)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="rgba(0,0,0,0.15)"/>
+  <text x="600" y="320" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="2">📐 Mathematics</text>
+  <text x="600" y="420" font-family="Arial, sans-serif" font-size="32" fill="#f0e6ff" text-anchor="middle">Calci4U Free Online Mathematics Calculators</text>
+  <text x="600" y="560" font-family="Arial, sans-serif" font-size="24" fill="#d8b4f8" text-anchor="middle">Percentage • Average • Fraction • Ratio • Square Root</text>
+  <text x="600" y="610" font-family="Arial, sans-serif" font-size="18" fill="#b89cf0" text-anchor="middle">calci4u.com</text>
+</svg>

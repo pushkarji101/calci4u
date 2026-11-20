@@ -1,0 +1,115 @@
+---
+import { BMI_CATEGORIES, BMI_SCALE_MIN, BMI_SCALE_MAX } from '../../utils/bmi';
+
+const scaleSpan = BMI_SCALE_MAX - BMI_SCALE_MIN;
+const percentOf = (value: number) => ((value - BMI_SCALE_MIN) / scaleSpan) * 100;
+
+const segments = BMI_CATEGORIES.map((category) => ({
+  label: category.label,
+  color: category.color,
+  widthPercent:
+    percentOf(category.max ?? BMI_SCALE_MAX) - percentOf(Math.max(category.min, BMI_SCALE_MIN))
+}));
+
+const boundaries = BMI_CATEGORIES
+  .map((category) => category.max)
+  .filter((value): value is number => value !== null);
+const tickValues = [BMI_SCALE_MIN, ...boundaries, BMI_SCALE_MAX];
+---
+
+{/*
+  BMI Health Status Indicator.
+  Static skeleton rendered on the server; every dynamic value (status badge,
+  marker position, explanation) is updated by the calculation script in
+  `src/pages/calculators/[slug].astro`.
+*/}
+<div id="bmi-indicator" class="space-y-3 sm:space-y-4" aria-label="BMI Health Status Indicator">
+  <!-- Status badge -->
+  <div class="flex justify-center">
+    <span
+      id="bmi-status-badge"
+      class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[50px] border text-[10px] sm:text-xs font-bold transition-colors duration-200"
+      style="background-color: #f1f5f9; border-color: #cbd5e1;"
+    >
+      <span id="bmi-status-dot" class="w-2 h-2 rounded-full shrink-0" style="background-color: #94a3b8;"></span>
+      <span id="bmi-category-text" style="color: #616161;">Awaiting Calculation</span>
+    </span>
+  </div>
+
+  <!-- Horizontal BMI scale with marker -->
+  <div class="relative px-1 pt-6 sm:pt-8">
+    <div class="relative">
+      <div
+        id="bmi-marker"
+        aria-hidden="true"
+        class="absolute z-10 flex flex-col items-center"
+        style="left: 40%; top: -24px; transform: translateX(-50%); opacity: 0; transition: left 200ms ease-out, opacity 200ms ease-out;"
+      >
+        <span
+          id="bmi-marker-chip"
+          class="mb-1 px-1.5 py-0.5 rounded-[4px] text-[9px] sm:text-[10px] font-bold leading-none text-white shadow-sm whitespace-nowrap transition-colors duration-200"
+          style="background-color: #94a3b8;"
+        >--</span>
+        <span
+          data-caret
+          class="block w-0 h-0 border-l-[4px] sm:border-l-[5px] border-r-[4px] sm:border-r-[5px] border-t-[5px] sm:border-t-[6px] border-l-transparent border-r-transparent transition-colors duration-200"
+          style="border-top-color: #94a3b8;"
+        ></span>
+      </div>
+
+      <div
+        id="bmi-scale"
+        role="img"
+        aria-label="BMI scale from 12 to 40. Enter your weight and height to see your position."
+        class="relative h-2.5 sm:h-3 rounded-[50px] overflow-hidden flex"
+      >
+        {segments.map((segment) => (
+          <div
+            class="h-full"
+            style={`width: ${segment.widthPercent.toFixed(1)}%; background-color: ${segment.color};`}
+          />
+        ))}
+      </div>
+    </div>
+
+    <!-- Scale boundary labels -->
+    <div class="relative h-4 mt-1 text-[9px] sm:text-[10px] font-medium text-[#616161]" aria-hidden="true">
+      {tickValues.map((tick, index) => {
+        const alignClass =
+          index === 0 ? '' : index === tickValues.length - 1 ? '-translate-x-full' : '-translate-x-1/2';
+        return (
+          <span class={`absolute ${alignClass}`} style={`left: ${percentOf(tick).toFixed(1)}%;`}>
+            {tick}
+          </span>
+        );
+      })}
+    </div>
+
+    <!-- Category legend -->
+    <ul class="mt-2 flex flex-wrap justify-center gap-x-3 sm:gap-x-4 gap-y-1 text-[9px] sm:text-[11px] font-semibold list-none p-0">
+      {BMI_CATEGORIES.map((category) => (
+        <li class="flex items-center gap-1.5" style={`color: ${category.textColor};`}>
+          <span class="w-2 h-2 rounded-full shrink-0" style={`background-color: ${category.color};`}></span>
+          {category.label} ({category.rangeLabel})
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Result explanation -->
+  <div
+    id="bmi-advice-box"
+    class="rounded-[8px] border p-2.5 sm:p-3 text-[10px] sm:text-xs leading-relaxed transition-colors duration-200"
+    style="background-color: #f8fafc; border-color: #e2e8f0; color: #616161;"
+  >
+    <span id="bmi-advice-tag" class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-wider mb-1">Screening Result</span>
+    <p id="bmi-advice-text" class="m-0">Enter your weight (kg) and height (cm) to see your BMI health status.</p>
+  </div>
+
+  <!-- Medical disclaimer -->
+  <p class="text-[10px] sm:text-[11px] text-[#616161] leading-relaxed m-0">
+    <strong class="font-semibold text-[#262626]">Important:</strong>
+    BMI is a screening indicator, not a medical diagnosis. It does not directly measure body fat or account
+    for muscle mass, age, sex, or ethnicity. Consult a qualified healthcare professional for personalised advice.
+  </p>
+</div>

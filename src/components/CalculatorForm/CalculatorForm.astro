@@ -1,0 +1,93 @@
+---
+import type { CalculatorInput } from '../../data/calculators';
+
+interface Props {
+  calculatorId: string;
+  inputs: CalculatorInput[];
+}
+
+const { calculatorId, inputs } = Astro.props;
+---
+
+<div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+  <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+      <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">1</span>
+      <span>Input Parameters</span>
+    </h2>
+    <span class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">All fields validated</span>
+  </div>
+
+  <form id={`form-${calculatorId}`} class="space-y-3 sm:space-y-4" novalidate>
+    {inputs.map((input) => (
+      <div>
+        <div class="flex justify-between items-center mb-1">
+          <label for={`input-${input.name}`} class="text-xs sm:text-sm font-semibold leading-none" style="color:var(--c4u-text-dark,#262626)">
+            {input.label}
+          </label>
+          {input.unit && (
+            <span class="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-[4px]" style="color:var(--c4u-text-muted,#616161);background-color:var(--c4u-bg-muted,#f1f5f9)">
+              {input.unit}
+            </span>
+          )}
+        </div>
+
+        {input.type === 'select' ? (
+          <select
+            id={`input-${input.name}`}
+            name={input.name}
+            class="c4u-select w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200 cursor-pointer"
+            style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+          >
+            {input.options?.map((opt) => (
+              <option value={opt.value} selected={String(opt.value) === String(input.defaultValue)}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <div class="relative">
+            <input
+              type={input.type}
+              id={`input-${input.name}`}
+              name={input.name}
+              value={input.defaultValue}
+              min={input.min}
+              max={input.max}
+              step={input.step}
+              class="c4u-input w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200"
+              style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+              aria-describedby={input.helpText ? `help-${input.name}` : undefined}
+            />
+          </div>
+        )}
+
+        {input.helpText && (
+          <p id={`help-${input.name}`} class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">
+            {input.helpText}
+          </p>
+        )}
+      </div>
+    ))}
+
+    <!-- Form Action Buttons -->
+    <div class="pt-4 sm:pt-5 border-t flex flex-col sm:flex-row items-center gap-3 sm:gap-3" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+      <button
+        type="submit"
+        id="calc-submit-btn"
+        class="w-full sm:w-auto flex-1 min-h-[48px] px-5 py-3 sm:py-2.5 bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] text-white text-sm font-bold rounded-[8px] shadow-sm transition-all duration-200 flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+      >
+        <span>Calculate</span>
+      </button>
+
+      <button
+        type="button"
+        id="calc-reset-btn"
+        class="w-full sm:w-auto min-h-[48px] px-4 py-3 sm:py-2.5 text-sm font-semibold rounded-[8px] transition-colors duration-200 focus-visible:outline-2"
+        style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)"
+      >
+        Reset
+      </button>
+    </div>
+  </form>
+</div>

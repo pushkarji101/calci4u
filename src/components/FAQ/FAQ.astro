@@ -1,0 +1,53 @@
+---
+import type { FAQItem } from '../../data/calculators/types';
+import Icon from '../Icon/Icon.astro';
+
+interface Props {
+  faqs: FAQItem[];
+  heading?: string;
+  id?: string;
+  /** Opt-in rendering optimization for below-the-fold usage: skips
+   *  layout/style/paint of the subtree while it is off-screen.
+   *  Content still renders normally when scrolled into view. */
+  cv?: boolean;
+}
+
+const { faqs, heading = 'Frequently Asked Questions', id = 'faq', cv = false } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<section class:list={['mt-10 sm:mt-12 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm', { 'c4u-cv': cv }]} aria-labelledby={`${id}-heading`} style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+  <h2 id={`${id}-heading`} class="text-[20px] sm:text-[22px] font-bold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+    {heading}
+  </h2>
+
+  <div class="mt-5 divide-y border-t" style="border-color:var(--c4u-border-muted,#f1f5f9);--tw-divide-color:var(--c4u-border-muted,#f1f5f9)">
+    {
+      faqs.map((faq, index) => (
+          <details class="group py-3 sm:py-4" open={index === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[8px] text-[15px] sm:text-[16px] font-semibold transition-colors hover:text-[#0078d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] [&::-webkit-details-marker]:hidden" style="color:var(--c4u-text,#0e1726)">
+            <span>{faq.question}</span>
+            <Icon name="chevron-down" size={18} className="shrink-0 transition-transform duration-200 group-open:rotate-180" style="color:var(--c4u-text-muted,#616161)" />
+          </summary>
+          <p class="mt-2 sm:mt-3 pr-8 text-xs sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            {faq.answer}
+          </p>
+        </details>
+      ))
+    }
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>

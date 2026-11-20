@@ -1,0 +1,518 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs.astro';
+import Icon from '../../components/Icon/Icon.astro';
+import UnitConverterForm from '../../components/UnitConverterForm/UnitConverterForm.astro';
+import UnitConverterResult from '../../components/UnitConverterResult/UnitConverterResult.astro';
+import { convertUnit, formatNumber } from '../../utils/unit-converter/converter';
+import { unitCategories, getUnit } from '../../data/units/units';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Unit Converter', url: '/unit-converter/' }
+];
+
+const categoryIconMap: Record<string, string> = {
+  length: 'ruler',
+  weight: 'scale',
+  temperature: 'thermometer',
+  'data-storage': 'database',
+  speed: 'gauge',
+  area: 'box',
+  volume: 'droplet',
+  time: 'clock'
+};
+
+// Initial default for the live preview widget (Length: KM to Miles)
+const previewCategory = unitCategories[0];
+const previewFrom = previewCategory.units[0]; // Kilometer
+const previewTo = previewCategory.units[6];   // Mile
+const initialPreviewResult = convertUnit(10, previewFrom, previewTo);
+
+// Popular Conversions with pre-calculated real values and direct SEO routes
+const popularConversions = [
+  {
+    categoryKey: 'length',
+    categoryName: 'Length',
+    fromKey: 'kilometer',
+    toKey: 'mile',
+    slug: 'kilometer-to-mile',
+    val: 1
+  },
+  {
+    categoryKey: 'length',
+    categoryName: 'Length',
+    fromKey: 'mile',
+    toKey: 'kilometer',
+    slug: 'mile-to-kilometer',
+    val: 1
+  },
+  {
+    categoryKey: 'weight',
+    categoryName: 'Weight',
+    fromKey: 'kilogram',
+    toKey: 'pound',
+    slug: 'kilogram-to-pound',
+    val: 1
+  },
+  {
+    categoryKey: 'weight',
+    categoryName: 'Weight',
+    fromKey: 'pound',
+    toKey: 'kilogram',
+    slug: 'pound-to-kilogram',
+    val: 1
+  },
+  {
+    categoryKey: 'temperature',
+    categoryName: 'Temperature',
+    fromKey: 'celsius',
+    toKey: 'fahrenheit',
+    slug: 'celsius-to-fahrenheit',
+    val: 100
+  },
+  {
+    categoryKey: 'temperature',
+    categoryName: 'Temperature',
+    fromKey: 'fahrenheit',
+    toKey: 'celsius',
+    slug: 'fahrenheit-to-celsius',
+    val: 32
+  },
+  {
+    categoryKey: 'data-storage',
+    categoryName: 'Data Storage',
+    fromKey: 'gigabyte',
+    toKey: 'megabyte',
+    slug: 'gigabyte-to-megabyte',
+    val: 1
+  },
+  {
+    categoryKey: 'data-storage',
+    categoryName: 'Data Storage',
+    fromKey: 'terabyte',
+    toKey: 'gigabyte',
+    slug: 'terabyte-to-gigabyte',
+    val: 1
+  },
+  {
+    categoryKey: 'speed',
+    categoryName: 'Speed',
+    fromKey: 'kilometer-per-hour',
+    toKey: 'mile-per-hour',
+    slug: 'kilometer-per-hour-to-mile-per-hour',
+    val: 100
+  },
+  {
+    categoryKey: 'volume',
+    categoryName: 'Volume',
+    fromKey: 'liter',
+    toKey: 'gallon-us',
+    slug: 'liter-to-gallon-us',
+    val: 1
+  },
+  {
+    categoryKey: 'area',
+    categoryName: 'Area',
+    fromKey: 'square-meter',
+    toKey: 'square-foot',
+    slug: 'square-meter-to-square-foot',
+    val: 1
+  },
+  {
+    categoryKey: 'time',
+    categoryName: 'Time',
+    fromKey: 'hour',
+    toKey: 'minute',
+    slug: 'hour-to-minute',
+    val: 1
+  }
+];
+
+const computedPopular = popularConversions.map((p) => {
+  const fromU = getUnit(p.categoryKey, p.fromKey);
+  const toU = getUnit(p.categoryKey, p.toKey);
+  const res = fromU && toU ? convertUnit(p.val, fromU, toU) : null;
+  return {
+    ...p,
+    fromUnit: fromU,
+    toUnit: toU,
+    result: res
+  };
+});
+---
+
+<MainLayout
+  title="Universal Unit Converter – Convert Length, Weight, Temperature & More | Calci4U"
+  description="Free online universal unit converter. Convert length, weight, temperature, data storage, speed, area, volume, and time units instantly with high precision."
+  canonicalPath="/unit-converter/"
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <!-- Hero Section -->
+  <header class="pt-6 pb-8 sm:py-10 text-center max-w-3xl mx-auto space-y-4">
+    <div
+      class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors"
+      style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70);color:var(--c4u-step-text,#0078d4)"
+    >
+      <Icon name="repeat" size={14} className="text-[#0078d4] dark:text-[#58a6ff]" />
+        <span>Universal Unit Converter • 8 Categories • 52 Conversion Pairs</span>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+      Convert Any Unit with High Precision
+    </h1>
+
+    <p class="text-sm sm:text-base leading-relaxed max-w-2xl mx-auto" style="color:var(--c4u-text-muted,#616161)">
+      Instant conversions between metric, imperial, and digital units. Real-time calculations with step-by-step mathematical working across length, weight, temperature, data, and more.
+    </p>
+  </header>
+
+  <!-- Interactive Quick-Preview Converter Widget -->
+  <section class="my-6 sm:my-8 max-w-5xl mx-auto" aria-label="Interactive Quick Converter">
+    <div class="rounded-[16px] border p-4 sm:p-7 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Interactive Live Preview</span>
+          <h2 class="text-lg sm:text-xl font-bold" style="color:var(--c4u-text,#0e1726)">
+            Quick Conversion Tool
+          </h2>
+        </div>
+
+        <!-- Category Picker Tabs -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none" id="preview-category-tabs">
+          {unitCategories.map((cat, idx) => (
+            <button
+              type="button"
+              data-cat-key={cat.key}
+              class={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer border ${
+                idx === 0
+                  ? 'bg-[#0078d4] text-white border-[#0078d4] dark:bg-[#1358a5] dark:border-[#1358a5]'
+                  : 'hover:border-[#0078d4]/50'
+              }`}
+              style={idx !== 0 ? 'background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)' : ''}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="mr-1" aria-hidden="true">{cat.icon}</span>
+              {cat.shortTitle}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Quick Converter Grid -->
+      <div
+        id="homepage-converter-container"
+        data-unit-converter
+        data-category={previewCategory.key}
+        data-from={previewFrom.key}
+        data-to={previewTo.key}
+        class="grid grid-cols-1 lg:grid-cols-2 gap-6"
+      >
+        <div class="h-full">
+          <UnitConverterForm
+            categoryKey={previewCategory.key}
+            units={previewCategory.units}
+            fromKey={previewFrom.key}
+            toKey={previewTo.key}
+            defaultValue={10}
+          />
+        </div>
+
+        <div class="h-full">
+          <UnitConverterResult
+            categoryKey={previewCategory.key}
+            result={initialPreviewResult}
+            toSymbol={previewTo.symbol}
+          />
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t flex flex-col sm:flex-row items-center justify-between gap-2" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+        <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">
+          Need all units and conversion tables for this category?
+        </span>
+        <a
+          id="preview-full-link"
+          href={`/unit-converter/${previewCategory.key}/`}
+          class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline"
+        >
+          <span>Open Full Length Converter</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Conversions -->
+  <section class="my-12 sm:my-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Most Frequently Used</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+          Popular Conversions
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm" style="color:var(--c4u-text-muted,#616161)">
+        Direct access to everyday conversions with verified formulas.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {computedPopular.map((item) => {
+        if (!item.fromUnit || !item.toUnit || !item.result) return null;
+        return (
+          <a
+            href={`/unit-converter/${item.categoryKey}/${item.slug}/`}
+            class="c4u-panel rounded-[12px] border p-4 sm:p-5 flex flex-col justify-between transition-all duration-200 hover:shadow-md hover:border-[#0078d4]/60 dark:hover:border-[#58a6ff]/60 hover:-translate-y-0.5 group"
+            style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span
+                  class="text-[11px] font-bold px-2 py-0.5 rounded-[50px] border"
+                  style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70);color:var(--c4u-step-text,#0078d4)"
+                >
+                  {item.categoryName}
+                </span>
+                <span class="text-xs font-bold text-[#0078d4] dark:text-[#58a6ff] group-hover:translate-x-1 transition-transform" aria-hidden="true">
+                  &rarr;
+                </span>
+              </div>
+              <h3 class="text-sm font-bold mt-1" style="color:var(--c4u-text,#0e1726)">
+                {item.fromUnit.label} to {item.toUnit.label}
+              </h3>
+            </div>
+
+            <div class="mt-4 pt-3 border-t" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+              <div class="flex items-baseline gap-1.5 font-mono">
+                <span class="text-lg font-extrabold" style="color:var(--c4u-text,#0e1726)">
+                  {item.val} {item.fromUnit.symbol}
+                </span>
+                <span class="text-xs font-semibold" style="color:var(--c4u-text-muted,#616161)">=</span>
+                <span class="text-lg font-extrabold text-[#0078d4] dark:text-[#58a6ff]">
+                  {formatNumber(item.result.result)} {item.toUnit.symbol}
+                </span>
+              </div>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Converter Categories Grid -->
+  <section class="my-12 sm:my-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">All Categories</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+          Explore All 8 Conversion Categories
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm" style="color:var(--c4u-text-muted,#616161)">
+        Standardized units calibrated to international standards.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {unitCategories.map((cat) => {
+        const unitCount = cat.units.length;
+        const iconName = categoryIconMap[cat.key] || 'calculator';
+        return (
+          <a
+            href={`/unit-converter/${cat.key}/`}
+            class="c4u-panel rounded-[12px] border p-5 sm:p-6 flex flex-col justify-between h-full transition-all duration-200 group hover:shadow-md hover:border-[#0078d4]/60 dark:hover:border-[#58a6ff]/60 hover:-translate-y-0.5"
+            style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div
+                  class="w-11 h-11 rounded-[10px] flex items-center justify-center transition-transform group-hover:scale-105"
+                  style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)"
+                >
+                  <Icon name={iconName} size={22} className="text-[#0078d4] dark:text-[#58a6ff]" />
+                </div>
+                <span
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-full border"
+                  style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text-muted,#616161)"
+                >
+                  {unitCount} units
+                </span>
+              </div>
+
+              <h3 class="text-lg font-bold tracking-tight mb-2 group-hover:text-[#0078d4] dark:group-hover:text-[#58a6ff] transition-colors" style="color:var(--c4u-text,#0e1726)">
+                {cat.name}
+              </h3>
+
+              <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+                {cat.description}
+              </p>
+            </div>
+
+            <div class="pt-4 mt-5 border-t flex items-center justify-between text-xs font-bold text-[#0078d4] dark:text-[#58a6ff]" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+              <span>Explore Converter</span>
+              <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Supported Units Quick Reference -->
+  <section class="my-12 sm:my-16 rounded-[14px] border p-5 sm:p-8 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6 sm:mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Complete Catalog</span>
+        <h2 class="text-xl sm:text-2xl font-bold" style="color:var(--c4u-text,#0e1726)">
+          Supported Units at a Glance
+        </h2>
+      </div>
+      <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">
+        All units adhere to NIST and BIPM definitions
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+      {unitCategories.map((cat) => (
+        <div
+          class="rounded-[10px] border p-4 flex flex-col justify-between"
+          style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#e2e8f0)"
+        >
+          <div>
+            <div class="flex items-center justify-between pb-2 mb-3 border-b" style="border-color:var(--c4u-border,#e2e8f0)">
+              <h3 class="text-xs sm:text-sm font-bold flex items-center gap-1.5" style="color:var(--c4u-text,#0e1726)">
+                <span aria-hidden="true">{cat.icon}</span>
+                <span>{cat.shortTitle}</span>
+              </h3>
+              <span class="text-[10px] font-bold text-[#0078d4] dark:text-[#58a6ff]">{cat.units.length} units</span>
+            </div>
+
+            <!-- Compact Unit Chips -->
+            <div class="flex flex-wrap gap-1.5">
+              {cat.units.map((u) => (
+                <span
+                  class="inline-block text-[11px] font-medium px-2 py-0.5 rounded-[5px] border font-mono"
+                  style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)"
+                  title={u.label}
+                >
+                  <span class="font-bold">{u.symbol}</span>
+                  <span class="text-[10px] opacity-75 hidden sm:inline ml-0.5">({u.label})</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="pt-3 mt-3 border-t text-right" style="border-color:var(--c4u-border,#e2e8f0)">
+            <a
+              href={`/unit-converter/${cat.key}/`}
+              class="text-[11px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Convert {cat.shortTitle}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section class="my-12 sm:my-16">
+    <div class="mb-6 sm:mb-8 text-center max-w-2xl mx-auto">
+      <span class="text-xs font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Knowledge Base</span>
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mt-1" style="color:var(--c4u-text,#0e1726)">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      {unitCategories.flatMap((cat) =>
+        cat.faqs.map((faq) => (
+          <details
+            class="c4u-panel rounded-[10px] border p-4 group transition-colors"
+            style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
+          >
+            <summary class="cursor-pointer list-none text-xs sm:text-sm font-semibold flex items-center justify-between gap-2" style="color:var(--c4u-text,#0e1726)">
+              <span>{faq.question}</span>
+              <span class="text-[#0078d4] dark:text-[#58a6ff] transition-transform group-open:rotate-180 text-xs" aria-hidden="true">&#9662;</span>
+            </summary>
+            <p class="mt-2.5 pt-2.5 border-t text-xs leading-relaxed" style="border-color:var(--c4u-border-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)">
+              {faq.answer}
+            </p>
+          </details>
+        ))
+      )}
+    </div>
+  </section>
+</MainLayout>
+
+<!-- Unit converter client wiring & category switcher for preview -->
+<script>
+  import { initUnitConverter } from '../../client/unit-converter';
+  import { unitCategories } from '../../data/units/units';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('#homepage-converter-container') as HTMLElement | null;
+    const tabsContainer = document.querySelector('#preview-category-tabs') as HTMLElement | null;
+    const fullLink = document.querySelector('#preview-full-link') as HTMLAnchorElement | null;
+
+    if (container) {
+      initUnitConverter(container);
+    }
+
+    if (tabsContainer && container) {
+      const tabs = tabsContainer.querySelectorAll<HTMLButtonElement>('[data-cat-key]');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const catKey = tab.dataset.catKey;
+          if (!catKey) return;
+
+          const cat = unitCategories.find((c) => c.key === catKey);
+          if (!cat) return;
+
+          // Update tab styles
+          tabs.forEach((t) => {
+            t.classList.remove('bg-[#0078d4]', 'text-white', 'border-[#0078d4]', 'dark:bg-[#1358a5]', 'dark:border-[#1358a5]');
+            t.setAttribute('style', 'background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)');
+            t.setAttribute('aria-pressed', 'false');
+          });
+
+          tab.classList.add('bg-[#0078d4]', 'text-white', 'border-[#0078d4]', 'dark:bg-[#1358a5]', 'dark:border-[#1358a5]');
+          tab.removeAttribute('style');
+          tab.setAttribute('aria-pressed', 'true');
+
+          // Update full link
+          if (fullLink) {
+            fullLink.href = `/unit-converter/${cat.key}/`;
+            fullLink.innerHTML = `<span>Open Full ${cat.name}</span> <span aria-hidden="true">&rarr;</span>`;
+          }
+
+          // Update container attributes
+          container.dataset.category = cat.key;
+          container.dataset.from = cat.units[0].key;
+          container.dataset.to = (cat.units[1] ?? cat.units[0]).key;
+
+          // Repopulate selects
+          const fromSelect = container.querySelector('[name="fromUnit"]') as HTMLSelectElement | null;
+          const toSelect = container.querySelector('[name="toUnit"]') as HTMLSelectElement | null;
+
+          if (fromSelect && toSelect) {
+            const optionsHtml = cat.units
+              .map((u) => `<option value="${u.key}">${u.label} (${u.symbol})</option>`)
+              .join('');
+            fromSelect.innerHTML = optionsHtml;
+            toSelect.innerHTML = optionsHtml;
+            fromSelect.value = cat.units[0].key;
+            toSelect.value = (cat.units[1] ?? cat.units[0]).key;
+          }
+
+          // Re-init / re-trigger calculation
+          initUnitConverter(container);
+        });
+      });
+    }
+  });
+</script>

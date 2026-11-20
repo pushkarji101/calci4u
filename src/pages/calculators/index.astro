@@ -1,0 +1,107 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs/Breadcrumbs.astro';
+import SearchBar from '../../components/SearchBar/SearchBar.astro';
+import CalculatorCard from '../../components/CalculatorCard/CalculatorCard.astro';
+import CategoryCard from '../../components/CategoryCard/CategoryCard.astro';
+import { calculators } from '../../data/calculators';
+import { categories } from '../../data/categories';
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'All Calculators', url: '/calculators/' }
+];
+---
+
+<MainLayout
+  title="All Online Calculators Directory – Complete Catalog | Calci4U"
+  description={`Browse our complete directory of ${calculators.length} free online calculators for finance, health, age, dates, business, mathematics, education, conversions, precious metals, competitive exams, and everyday life.`}
+  canonicalPath="/calculators/"
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <!-- Hero Section -->
+  <section class="my-8 sm:my-10 text-center" aria-labelledby="calculators-directory-heading">
+    <div class="inline-flex flex-wrap justify-center items-center gap-2 max-w-full px-4 py-2 rounded-[50px] text-[#0078d4] dark:text-[#58a6ff] text-[13px] font-bold border mb-7 shadow-xs" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
+      <span class="w-2 h-2 rounded-full bg-[#0078d4] animate-pulse" aria-hidden="true"></span>
+      <span>All Calculators</span>
+      <span class="text-blue-300" aria-hidden="true">•</span>
+      <span style="color:var(--c4u-text,#0e1726)">{calculators.length} Free Precision Online Calculators</span>
+    </div>
+
+    <h1 id="calculators-directory-heading" class="text-[32px] sm:text-[44px] lg:text-[52px] font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.12]" style="color:var(--c4u-text,#0e1726)">
+      All Online Calculators Directory
+    </h1>
+
+    <p class="mt-5 text-[16px] sm:text-[17px] max-w-2xl mx-auto leading-[1.7]" style="color:var(--c4u-text-muted,#616161)">
+      Explore our full catalog of {calculators.length} calculators. Every tool includes instant mathematical calculation, formula explanations, and step-by-step guidance. All calculations run entirely in your browser — fast, private, and accurate.
+    </p>
+
+    <!-- Prominent Search Bar -->
+    <div class="mt-9 sm:mt-10 max-w-2xl mx-auto">
+      <SearchBar size="large" />
+    </div>
+  </section>
+
+  <!-- Category Filter Quick Nav -->
+  <div class="my-6 sm:my-8 overflow-x-auto pb-2 scrollbar-hide" role="navigation" aria-label="Category filter">
+    <div class="flex flex-wrap justify-center gap-2 sm:justify-start sm:no-wrap min-w-max">
+      <a 
+        href="/calculators/" 
+        class="px-3.5 py-1.5 text-xs font-bold rounded-[50px] bg-[#0078d4] text-white shadow-xs whitespace-nowrap"
+      >
+        All ({calculators.length})
+      </a>
+      {categories.map(cat => {
+        const count = calculators.filter(c => c.categoryId === cat.id).length;
+        return (
+          <a 
+            href={`/categories/${cat.slug}/`} 
+            class="px-3.5 py-1.5 text-xs font-semibold rounded-[50px] border transition-colors hover:text-[#0078d4] whitespace-nowrap"
+            style="background-color:var(--c4u-filter-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)"
+          >
+            {cat.shortTitle} ({count})
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <!-- Calculators Grid -->
+  <section id="all-calculators-grid" class="my-6 sm:my-8 c4u-cv" aria-labelledby="all-calculators-heading">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-6 sm:mb-8">
+      <div class="min-w-0">
+        <h2 id="all-calculators-heading" class="text-[20px] sm:text-[24px] font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+          <span aria-hidden="true">🧮</span> Complete Calculator Catalog
+        </h2>
+        <p class="text-[14px] sm:text-[15px] mt-1.5" style="color:var(--c4u-text-muted,#616161)">
+          Every free online calculation tool on Calci4U, organized for instant access.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      {calculators.map((calc) => (
+        <CalculatorCard calculator={calc} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Browse by Category -->
+  <section class="py-10 sm:py-12 c4u-cv" aria-labelledby="browse-categories-heading">
+    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+      <h2 id="browse-categories-heading" class="text-[22px] sm:text-[28px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        Browse All Calculator Categories
+      </h2>
+      <p class="text-[14px] sm:text-[15px] mt-2.5" style="color:var(--c4u-text-muted,#616161)">
+        Organized into {categories.length} dedicated categories designed to address your exact personal, professional, and academic calculation needs.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      {categories.map((category) => (
+        <CategoryCard category={category} />
+      ))}
+    </div>
+  </section>
+</MainLayout>

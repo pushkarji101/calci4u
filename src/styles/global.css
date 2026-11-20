@@ -1,0 +1,23 @@
+/* ============================================================
+   GLOBAL STYLES — single entry point
+   Imported once by src/layouts/MainLayout.astro.
+
+   Build output stays ONE stylesheet: Vite/Tailwind resolve the
+   @imports below into a single bundled file, in this exact order,
+   which preserves the original rule order and cascade behavior.
+
+   Order matters (all @imports must precede any other rules):
+     1. tailwindcss  — Tailwind v4 entry (preflight, theme, utilities)
+     2. tokens       — @theme design tokens + light/dark --c4u-* tokens
+     3. base         — body, focus-visible, smooth scroll, scrollbars
+     4. dark-mode    — html.dark component overrides
+     5. theme-switcher — navbar Light/Dark pill
+     6. mobile       — mobile-first foundations, media queries, .c4u-cv
+   ============================================================ */
+
+@import "tailwindcss";
+@import "./partials/tokens.css";
+@import "./partials/base.css";
+@import "./partials/dark-mode.css";
+@import "./partials/theme-switcher.css";
+@import "./partials/mobile.css";

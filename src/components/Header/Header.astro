@@ -1,0 +1,246 @@
+---
+import { calculators } from '../../data/calculators';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home', active: currentPath === '/' },
+  { href: '/calculators/', label: 'All Calculators', active: currentPath.startsWith('/calculators') },
+  { href: '/categories/', label: 'Categories', active: currentPath.startsWith('/categories') },
+  { href: '/unit-converter/', label: 'Unit Converter', active: currentPath.startsWith('/unit-converter') }
+];
+---
+
+<header class="c4u-header sticky top-0 z-50 backdrop-blur-md border-b shadow-[0_1px_2px_rgba(14,23,38,0.04)]" style="background-color:var(--c4u-nav-bg,rgba(255,255,255,0.90));border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))">
+  <!-- 3-column grid keeps the nav truly centered between logo and CTA -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-4">
+      <!-- Brand Logo -->
+      <a
+        href="/"
+        class="flex items-center gap-2.5 group justify-self-start col-start-1 rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#0078d4]"
+        aria-label="Calci4U Home - Calculate Anything. Made Simple."
+      >
+        <img src="/favicon.svg" alt="Calci4U logo" class="w-9 h-9 rounded-[8px] shadow-sm" width="36" height="36" />
+        <div class="flex flex-col">
+          <span class="text-xl font-bold tracking-tight leading-none" style="color:var(--c4u-text,#0e1726)">
+            Calci<span class="text-[#0078d4]">4U</span>
+          </span>
+          <span class="text-[10px] font-medium tracking-wide uppercase mt-0.5 hidden sm:block" style="color:var(--c4u-text-muted,#616161)">
+            Calculate Anything. Made Simple.
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation (centered) -->
+      <nav class="hidden md:flex items-center justify-center gap-1.5 col-start-2" aria-label="Main Navigation">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class={`px-3.5 py-2 text-[15px] rounded-[8px] transition-colors duration-200 ${
+              link.active
+                ? 'bg-blue-50 text-[#0078d4] dark:text-[#58a6ff] font-semibold dark-nav-active'
+                : 'font-medium dark-nav-link'
+            }`}
+            style={link.active
+              ? 'background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)'
+              : 'color:var(--c4u-text-muted,#616161)'}
+            aria-current={link.active ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="justify-self-end col-start-3 flex items-center gap-2">
+        <a
+          href="/calculators/"
+          class="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 py-2.5 text-[14px] font-semibold text-white bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] rounded-[8px] shadow-sm hover:shadow-md hover:-translate-y-px active:translate-y-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+        >
+          <span>Explore {calculators.length}+ Tools</span>
+        </a>
+
+        <!-- Theme switcher: segmented Light/Dark pill -->
+        <div
+          id="theme-switch"
+          class="c4u-theme-switch"
+          role="group"
+          aria-label="Color theme"
+        >
+          <span class="c4u-theme-thumb" aria-hidden="true"></span>
+          <button
+            type="button"
+            id="theme-seg-light"
+            class="c4u-theme-seg c4u-theme-seg-light"
+            aria-label="Light theme"
+            aria-pressed="true"
+            title="Light theme"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 7a5 5 0 110 10A5 5 0 0112 7z" />
+            </svg>
+            <span class="c4u-theme-seg-label">Light</span>
+          </button>
+          <button
+            type="button"
+            id="theme-seg-dark"
+            class="c4u-theme-seg c4u-theme-seg-dark"
+            aria-label="Dark theme"
+            aria-pressed="false"
+            title="Dark theme"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span class="c4u-theme-seg-label">Dark</span>
+          </button>
+        </div>
+
+        <!-- Mobile menu toggle -->
+        <button
+          type="button"
+          id="nav-mobile-toggle"
+          class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#0078d4]"
+          style="color:var(--c4u-text,#0e1726)"
+          aria-expanded="false"
+          aria-controls="mobile-nav-menu"
+          aria-label="Open navigation menu"
+        >
+          <svg id="nav-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="nav-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Panel -->
+  <div id="mobile-nav-menu" class="md:hidden hidden absolute top-full inset-x-0 border-b shadow-[0_8px_24px_rgba(14,23,38,0.08)]" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-1" aria-label="Mobile Navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={`block px-3.5 py-2.5 text-[15px] rounded-[8px] transition-colors duration-200 ${
+            link.active
+              ? 'bg-blue-50 text-[#0078d4] font-semibold'
+              : 'font-medium'
+          }`}
+          style={link.active
+            ? 'background-color:var(--c4u-step-bg,#eff6fc);color:#0078d4'
+            : 'color:var(--c4u-text-muted,#616161)'}
+          aria-current={link.active ? 'page' : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a
+        href="/calculators/"
+        class="block mt-2 px-4 py-3 text-center text-[14px] font-semibold text-white bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+      >
+        Explore {calculators.length}+ Tools
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    /* ---- Mobile nav toggle ---- */
+    const toggle = document.getElementById('nav-mobile-toggle');
+    const menu = document.getElementById('mobile-nav-menu');
+    const iconOpen = document.getElementById('nav-icon-open');
+    const iconClose = document.getElementById('nav-icon-close');
+    if (!toggle || !menu) return;
+
+    function setOpen(open) {
+      menu.classList.toggle('hidden', !open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      if (iconOpen) iconOpen.classList.toggle('hidden', open);
+      if (iconClose) iconClose.classList.toggle('hidden', !open);
+    }
+
+    toggle.addEventListener('click', () => {
+      setOpen(menu.classList.contains('hidden'));
+    });
+
+    menu.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    if (typeof desktopQuery.addEventListener === 'function') {
+      desktopQuery.addEventListener('change', (e) => {
+        if (e.matches) setOpen(false);
+      });
+    }
+
+    /* ---- Theme switcher (segmented Light/Dark pill) ---- */
+    const html = document.documentElement;
+    const themeSwitch = document.getElementById('theme-switch');
+    const segLight = document.getElementById('theme-seg-light');
+    const segDark  = document.getElementById('theme-seg-dark');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let themeTransitionTimer = null;
+
+    function applyTheme(dark) {
+      html.classList.toggle('dark', dark);
+      try { localStorage.setItem('c4u-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      if (segLight) segLight.setAttribute('aria-pressed', String(!dark));
+      if (segDark)  segDark.setAttribute('aria-pressed', String(dark));
+    }
+
+    /* User-initiated switch: briefly enable the global
+       `dark-transitioning` class so every element (including ones
+       styled via inline CSS variables) fades to the new palette. */
+    function switchTheme(dark) {
+      if (html.classList.contains('dark') === dark) return;
+      if (!reduceMotion.matches) {
+        html.classList.add('dark-transitioning');
+        clearTimeout(themeTransitionTimer);
+        themeTransitionTimer = setTimeout(() => html.classList.remove('dark-transitioning'), 400);
+      }
+      applyTheme(dark);
+    }
+
+    /* Sync the segmented control to the current state on page load */
+    applyTheme(html.classList.contains('dark'));
+
+    if (segLight) segLight.addEventListener('click', () => switchTheme(false));
+    if (segDark)  segDark.addEventListener('click', () => switchTheme(true));
+
+    /* Arrow keys move focus and switch, like a native segmented control */
+    if (themeSwitch) {
+      themeSwitch.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        const toDark = e.key === 'ArrowRight';
+        const target = toDark ? segDark : segLight;
+        if (target) target.focus();
+        switchTheme(toDark);
+      });
+    }
+
+    /* React to OS preference changes when no saved preference */
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      try {
+        if (!localStorage.getItem('c4u-theme')) applyTheme(e.matches);
+      } catch (err) {}
+    });
+  })();
+</script>

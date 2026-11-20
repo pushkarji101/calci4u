@@ -1,0 +1,252 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs/Breadcrumbs.astro';
+import FAQ from '../../../components/FAQ/FAQ.astro';
+import Icon from '../../../components/Icon/Icon.astro';
+import UnitConverterForm from '../../../components/UnitConverterForm/UnitConverterForm.astro';
+import UnitConverterResult from '../../../components/UnitConverterResult/UnitConverterResult.astro';
+import { convertUnit, formatNumber } from '../../../utils/unit-converter/converter';
+import {
+  getUnitCategory,
+  getUnit,
+  getAllConversionRoutes
+} from '../../../data/units/units';
+import type { ConversionResult } from '../../../utils/unit-converter/converter';
+
+export function getStaticPaths() {
+  return getAllConversionRoutes().map((route) => ({
+    params: { category: route.categoryKey, conversion: route.slug },
+    props: {
+      categoryKey: route.categoryKey,
+      conversionSlug: route.slug,
+      fromKey: route.fromKey,
+      toKey: route.toKey,
+      lastmod: '2026-11-17'
+    }
+  }));
+}
+
+interface Props {
+  categoryKey: string;
+  conversionSlug: string;
+  fromKey: string;
+  toKey: string;
+  lastmod: string;
+}
+
+const { categoryKey, conversionSlug, fromKey, toKey, lastmod } = Astro.props;
+
+export { lastmod };
+
+const category = getUnitCategory(categoryKey);
+if (!category) {
+  throw new Error(`Unknown unit converter category: ${categoryKey}`);
+}
+
+const fromUnit = getUnit(categoryKey, fromKey);
+const toUnit = getUnit(categoryKey, toKey);
+if (!fromUnit || !toUnit) {
+  throw new Error(`Unknown units for conversion ${conversionSlug}`);
+}
+
+const defaultValue = 1;
+const initialResult: ConversionResult = convertUnit(defaultValue, fromUnit, toUnit);
+
+// Reverse conversion for quick swap link
+const reverseSlug = `${toKey}-to-${fromKey}`;
+const hasReverseRoute = getAllConversionRoutes().some(
+  (r) => r.categoryKey === categoryKey && r.slug === reverseSlug
+);
+
+// Quick reference table sample values
+const sampleValues = [1, 5, 10, 20, 50, 100, 500, 1000];
+const referenceTable = sampleValues.map((val) => ({
+  val,
+  res: convertUnit(val, fromUnit, toUnit)
+}));
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Unit Converter', url: '/unit-converter/' },
+  { name: category.name, url: `/unit-converter/${categoryKey}/` },
+  { name: `${fromUnit.label} to ${toUnit.label}`, url: `/unit-converter/${categoryKey}/${conversionSlug}/` }
+];
+
+const isTemperature = fromUnit.isTemperature || toUnit.isTemperature;
+
+const categoryIconMap: Record<string, string> = {
+  length: 'ruler',
+  weight: 'scale',
+  temperature: 'thermometer',
+  'data-storage': 'database',
+  speed: 'gauge',
+  area: 'box',
+  volume: 'droplet',
+  time: 'clock'
+};
+
+const iconName = categoryIconMap[categoryKey] || 'calculator';
+---
+
+<MainLayout
+  title={`${fromUnit.label} to ${toUnit.label} Converter – Free Online | Calci4U`}
+  description={`Convert ${fromUnit.label} (${fromUnit.symbol}) to ${toUnit.label} (${toUnit.symbol}) instantly. High-precision unit conversion with step-by-step working.`}
+  canonicalPath={`/unit-converter/${categoryKey}/${conversionSlug}/`}
+>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <!-- Page Header -->
+  <header class="pt-6 pb-6 sm:py-8 space-y-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href={`/unit-converter/${categoryKey}/`}
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border transition-colors hover:border-[#0078d4]"
+        style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70);color:var(--c4u-step-text,#0078d4)"
+      >
+        <Icon name={iconName} size={14} className="text-[#0078d4] dark:text-[#58a6ff]" />
+        <span>{category.shortTitle}</span>
+      </a>
+
+      {hasReverseRoute && (
+        <a
+          href={`/unit-converter/${categoryKey}/${reverseSlug}/`}
+          class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold border transition-colors hover:border-[#0078d4]"
+          style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)"
+        >
+          <Icon name="repeat" size={12} className="text-[#0078d4] dark:text-[#58a6ff]" />
+          <span>Switch: {toUnit.symbol} &rarr; {fromUnit.symbol}</span>
+        </a>
+      )}
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+      {fromUnit.label} to {toUnit.label} Converter
+    </h1>
+
+    <p class="text-sm sm:text-base leading-relaxed max-w-3xl" style="color:var(--c4u-text-muted,#616161)">
+      Convert {fromUnit.label} ({fromUnit.symbol}) into {toUnit.label} ({toUnit.symbol}) with high numerical accuracy. Enter any value below for live conversion, mathematical formula, and step-by-step breakdown.
+    </p>
+  </header>
+
+  <!-- Interactive Converter Grid -->
+  <section
+    data-unit-converter
+    data-category={categoryKey}
+    data-from={fromKey}
+    data-to={toKey}
+    class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 my-6 sm:my-8"
+    aria-label={`${fromUnit.label} to ${toUnit.label} Converter`}
+  >
+    <div class="h-full">
+      <UnitConverterForm
+        categoryKey={categoryKey}
+        units={category.units}
+        fromKey={fromKey}
+        toKey={toKey}
+        defaultValue={defaultValue}
+      />
+    </div>
+
+    <div class="h-full">
+      <UnitConverterResult
+        categoryKey={categoryKey}
+        result={initialResult}
+        toSymbol={toUnit.symbol}
+      />
+    </div>
+  </section>
+
+  <!-- Formula & Working Mechanics -->
+  <section class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="flex items-center gap-2.5 mb-4">
+      <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)">
+        <Icon name="repeat" size={16} className="text-[#0078d4] dark:text-[#58a6ff]" />
+      </div>
+      <div>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">
+          {fromUnit.label} to {toUnit.label} Conversion Formula
+        </h2>
+        <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">
+          Exact mathematical relationship
+        </span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-4 rounded-[8px] border" style="background-color:var(--c4u-formula-bg,#f1f5f9);border-color:var(--c4u-formula-border,#e2e8f0)">
+        <span class="text-[11px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">
+          Conversion Rule
+        </span>
+        <div class="font-mono text-sm sm:text-base font-semibold overflow-x-auto text-[#0078d4] dark:text-[#58a6ff]" id="formula-display">
+          {initialResult.formula}
+        </div>
+      </div>
+
+      <div class="p-4 rounded-[8px] border" style="background-color:var(--c4u-info-box,rgba(239,246,255,0.40));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+        <span class="text-[11px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">
+          Sample Calculation (1 {fromUnit.symbol})
+        </span>
+        <div class="font-mono text-sm sm:text-base font-semibold overflow-x-auto" style="color:var(--c4u-text,#0e1726)">
+          1 {fromUnit.symbol} = {formatNumber(initialResult.result)} {toUnit.symbol}
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-4 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      {isTemperature
+        ? 'Temperature conversions account for different freezing and boiling benchmarks across systems, combining proportional scaling with a standardized offset.'
+        : `To convert from ${fromUnit.label} to ${toUnit.label}, multiply your value by the exact conversion factor (${formatNumber(fromUnit.baseFactor / toUnit.baseFactor)}).`}
+    </p>
+  </section>
+
+  <!-- Quick Reference Table -->
+  <section class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Quick Reference</span>
+        <h2 class="text-lg sm:text-xl font-bold" style="color:var(--c4u-text,#0e1726)">
+          {fromUnit.label} to {toUnit.label} Conversion Table
+        </h2>
+      </div>
+      <span class="text-xs font-mono" style="color:var(--c4u-text-muted,#616161)">
+        1 {fromUnit.symbol} = {formatNumber(initialResult.result)} {toUnit.symbol}
+      </span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs sm:text-sm border-collapse">
+        <thead>
+          <tr class="border-b" style="border-color:var(--c4u-border,#e2e8f0);background-color:var(--c4u-bg-muted,#f1f5f9)">
+            <th class="py-2.5 px-3 font-bold" style="color:var(--c4u-text,#0e1726)">{fromUnit.label} ({fromUnit.symbol})</th>
+            <th class="py-2.5 px-3 font-bold" style="color:var(--c4u-text,#0e1726)">{toUnit.label} ({toUnit.symbol})</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y font-mono" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+          {referenceTable.map((row) => (
+            <tr class="hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
+              <td class="py-2 px-3 font-semibold" style="color:var(--c4u-text,#0e1726)">
+                {formatNumber(row.val)} {fromUnit.symbol}
+              </td>
+              <td class="py-2 px-3 font-bold text-[#0078d4] dark:text-[#58a6ff]">
+                {formatNumber(row.res.result)} {toUnit.symbol}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ Component -->
+  <FAQ faqs={category.faqs} heading="Frequently Asked Questions" id="conversion-faq" />
+</MainLayout>
+
+<script>
+  import { initUnitConverter } from '../../../client/unit-converter';
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('[data-unit-converter]') as HTMLElement | null;
+    if (container) {
+      initUnitConverter(container);
+    }
+  });
+</script>
