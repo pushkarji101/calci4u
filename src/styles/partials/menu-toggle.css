@@ -1,0 +1,142 @@
+/* ============================================================
+   MENU TOGGLE — pill-shaped nav menu button (mobile header)
+   Sits to the right of the Light/Dark theme switcher and
+   mirrors its aesthetic: subtle border, muted pill background,
+   inset soft shadow, and smooth hover/active/focus transitions.
+   A single text icon (☰ closed / ✕ open) is shown, driven by the
+   `aria-expanded` attribute (JS in Header.astro).
+   Markup lives in Header.astro; behavior in its inline script.
+   Part of src/styles/global.css (imported after theme-switcher.css).
+   ============================================================ */
+
+.c4u-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--c4u-border, #e2e8f0);
+  border-radius: 9999px;
+  background-color: var(--c4u-bg-muted, #f1f5f9);
+  box-shadow: inset 0 1px 2px rgba(14, 23, 38, 0.06);
+  color: var(--c4u-text, #0e1726);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease,
+    transform 100ms ease;
+}
+
+.c4u-menu-label {
+  white-space: nowrap;
+}
+
+/* Single indicator: ☰ closed / ✕ open */
+.c4u-menu-icon-open {
+  display: none;
+}
+
+.c4u-menu-toggle[aria-expanded="true"] .c4u-menu-icon-open {
+  display: inline;
+}
+
+.c4u-menu-toggle[aria-expanded="true"] .c4u-menu-icon-closed {
+  display: none;
+}
+
+.c4u-menu-toggle:hover {
+  background-color: var(--c4u-pill-hover, #eff6fc);
+  border-color: rgba(14, 23, 38, 0.35);
+}
+
+.c4u-menu-toggle:active {
+  transform: translateY(1px);
+  background-color: rgba(0, 120, 212, 0.08);
+  border-color: rgba(14, 23, 38, 0.35);
+}
+
+.c4u-menu-toggle:focus-visible {
+  outline: 2px solid var(--c4u-theme-active-text, #0067b8);
+  outline-offset: 2px;
+}
+
+/* Open state: pill highlights */
+.c4u-menu-toggle[aria-expanded="true"] {
+  background-color: var(--c4u-step-bg, #eff6fc);
+  border-color: var(--c4u-step-text, #0078d4);
+  color: var(--c4u-step-text, #0078d4);
+  box-shadow:
+    0 0 0 4px rgba(0, 120, 212, 0.10),
+    inset 0 1px 2px rgba(14, 23, 38, 0.06);
+}
+
+/* Mobile menu panel: slide-down/fade when toggled */
+.c4u-nav-panel {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.c4u-nav-panel.c4u-nav-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Very narrow screens: fall back to icon-only pill (like the
+   compact theme switcher), keeping the label in aria-label. */
+@media (max-width: 419px) {
+  .c4u-menu-toggle {
+    padding: 0;
+    min-width: 44px;
+    gap: 0;
+  }
+  .c4u-menu-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c4u-menu-toggle,
+  .c4u-menu-toggle *,
+  .c4u-nav-panel {
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   DARK MODE OVERRIDES — scoped to html.dark
+   ============================================================ */
+html.dark .c4u-menu-toggle {
+  border-color: var(--c4u-border, #30363d);
+  background-color: var(--c4u-bg-muted, #1c2128);
+  color: var(--c4u-text, #e6edf3);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+html.dark .c4u-menu-toggle:hover {
+  background-color: rgba(230, 237, 243, 0.08);
+  border-color: var(--c4u-border, #30363d);
+}
+html.dark .c4u-menu-toggle:active {
+  transform: translateY(1px);
+  background-color: rgba(88, 166, 255, 0.15);
+}
+html.dark .c4u-menu-toggle:focus-visible {
+  outline-color: #58a6ff;
+}
+html.dark .c4u-menu-toggle[aria-expanded="true"] {
+  background-color: var(--c4u-step-bg, #132030);
+  border-color: var(--c4u-step-text, #58a6ff);
+  color: var(--c4u-step-text, #58a6ff);
+  box-shadow:
+    0 0 0 4px rgba(88, 166, 255, 0.15),
+    inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}

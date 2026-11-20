@@ -101,29 +101,27 @@ const navLinks = [
           </button>
         </div>
 
-        <!-- Mobile menu toggle -->
+        <!-- Mobile menu toggle: pill button matching the theme switcher -->
         <button
           type="button"
           id="nav-mobile-toggle"
-          class="md:hidden inline-flex items-center justify-center w-[44px] h-[44px] rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#0078d4]"
-          style="color:var(--c4u-text,#0e1726)"
+          class="c4u-menu-toggle md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
           aria-expanded="false"
           aria-controls="mobile-nav-menu"
           aria-label="Open navigation menu"
         >
-          <svg id="nav-icon-open" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
-          </svg>
-          <svg id="nav-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
-          </svg>
+          <span class="c4u-menu-icon" aria-hidden="true">
+            <span class="c4u-menu-icon-closed">☰</span>
+            <span class="c4u-menu-icon-open">✕</span>
+          </span>
+          <span class="c4u-menu-label">Menu</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- Mobile Navigation Panel -->
-  <div id="mobile-nav-menu" class="md:hidden hidden absolute top-full inset-x-0 border-b shadow-[0_8px_24px_rgba(14,23,38,0.08)]" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))">
+  <div id="mobile-nav-menu" class="c4u-nav-panel md:hidden hidden absolute top-full inset-x-0 border-b shadow-[0_8px_24px_rgba(14,23,38,0.08)]" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-1" aria-label="Mobile Navigation">
       {navLinks.map((link) => (
         <a
@@ -156,16 +154,20 @@ const navLinks = [
     /* ---- Mobile nav toggle ---- */
     const toggle = document.getElementById('nav-mobile-toggle');
     const menu = document.getElementById('mobile-nav-menu');
-    const iconOpen = document.getElementById('nav-icon-open');
-    const iconClose = document.getElementById('nav-icon-close');
     if (!toggle || !menu) return;
 
     function setOpen(open) {
-      menu.classList.toggle('hidden', !open);
+      if (open) {
+        menu.classList.remove('hidden');
+        /* Force reflow so the entrance transition plays */
+        void menu.offsetHeight;
+        menu.classList.add('c4u-nav-open');
+      } else {
+        menu.classList.remove('c4u-nav-open');
+        setTimeout(() => menu.classList.add('hidden'), 180);
+      }
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      if (iconOpen) iconOpen.classList.toggle('hidden', open);
-      if (iconClose) iconClose.classList.toggle('hidden', !open);
     }
 
     toggle.addEventListener('click', () => {

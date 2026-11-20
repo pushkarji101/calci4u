@@ -20,4 +20,5 @@
 @import "./partials/base.css";
 @import "./partials/dark-mode.css";
 @import "./partials/theme-switcher.css";
+@import "./partials/menu-toggle.css";
 @import "./partials/mobile.css";
