@@ -10,7 +10,7 @@ export * from './everyday';
 import { calculateEMI, calculateCompoundInterest, calculateSimpleInterest, calculateMortgage, calculateSalary, calculateInvestment, calculateSIP, calculateFD, calculateRD, calculateIncomeTax, calculateEPF, calculatePF, calculateGratuity, calculatePPF, calculateNPS, calculateGoldJewellery, calculateSilverJewellery, calculateGoldLoan, calculateGoldRate, calculateCurrencyConvert, calculateCAGR, calculateRuleOf72, calculateHomeAffordability, calculateCreditCardPayoff } from './finance';
 import { calculateBMI, calculateBMR, calculateTDEE, calculateIdealWeight, calculateWaterIntake, calculateMaintenanceCalories, calculateBodyFat, calculateTargetHeartRate, calculatePregnancyDueDate } from './health';
 import { calculateAge, calculateDaysBetweenDates, calculateWorkingDays, calculateAgeDifference, calculateExperience, calculateBirthdayInfo, calculateDateAddSubtract, type ExperiencePeriod } from './age-date';
-import { calculateWhatPercentageIs, calculateAverage, simplifyRatio, calculateSquareRoot, calculatePercentageIncrease, calculateFraction, evaluateExpression, calculateProbability, calculateGCDMulti, calculateLCMMulti, calculateStatistics, calculateQuadratic, calculateArea, calculateExponent } from './math';
+import { calculateWhatPercentageIs, calculateAverage, simplifyRatio, calculateSquareRoot, calculatePercentageIncrease, calculateFraction, evaluateExpression, calculateProbability, calculateGCDMulti, calculateLCMMulti, calculateStatistics, calculateQuadratic, calculateArea, calculateExponent, calculatePercentageDecrease, calculatePercentChange, calculatePercentDifference, calculateReversePercentage, calculatePercentageOfNumber } from './math';
 import { calculateProfitMargin, calculateTax, calculateROI, calculateBreakEven, calculateDiscount, calculateInvoice, calculatePaybackPeriod } from './business';
 import { calculateMarksPercentage, calculateCGPAToPercentage, calculateTargetExamScore, calculateGPAFromEntries, calculateExamScore, calculateAdvancedExamScore, calculateUPSCPrelims } from './education';
 import { convertLength, convertWeight, convertTemperature, convertDataStorage } from './conversions';
@@ -594,6 +594,166 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
         ],
         steps: [
           `Percentage Change = (${current} − ${original}) ÷ |${original}| × 100 = ${res.percentageChange.toFixed(2)}% (${res.type}).`
+        ]
+      };
+    }
+
+    case 'percentage-decrease-calculator': {
+      const original = parseNum(values.originalValue, 200);
+      const current = parseNum(values.newValue, 150);
+      const res = calculatePercentageDecrease(original, current);
+      if (!res.valid) {
+        return {
+          primaryLabel: 'Percentage Decrease',
+          primaryResult: 'Undefined',
+          breakdown: [{ label: 'Reason', value: 'Original value cannot be zero', highlight: true }],
+          steps: ['Percentage decrease is undefined when the original value is zero.']
+        };
+      }
+      const direction = res.type === 'decrease'
+        ? `${Math.abs(res.percentageDecrease).toFixed(2)}% decrease`
+        : res.type === 'increase'
+          ? `${Math.abs(res.percentageDecrease).toFixed(2)}% increase`
+          : '0% (no change)';
+      return {
+        primaryLabel: 'Percentage Decrease',
+        primaryResult: direction,
+        breakdown: [
+          { label: 'Original Value', value: `${original}` },
+          { label: 'New Value', value: `${current}` },
+          { label: 'Decrease Amount (Original − New)', value: `${res.difference}`, highlight: true },
+          { label: 'Direction', value: res.type.charAt(0).toUpperCase() + res.type.slice(1) }
+        ],
+        steps: [
+          `Formula: ((Original − New) ÷ Original) × 100`,
+          `= ((${original} − ${current}) ÷ ${Math.abs(original)}) × 100 = ${res.percentageDecrease.toFixed(2)}%`,
+          res.type === 'decrease'
+            ? `The value fell by ${Math.abs(res.percentageDecrease).toFixed(2)}%.`
+            : res.type === 'increase'
+              ? `The value rose by ${Math.abs(res.percentageDecrease).toFixed(2)}% (a negative decrease).`
+              : 'There is no change between the two values.'
+        ]
+      };
+    }
+
+    case 'percent-change-calculator': {
+      const original = parseNum(values.originalValue, 200);
+      const current = parseNum(values.newValue, 250);
+      const res = calculatePercentChange(original, current);
+      if (!res.valid) {
+        return {
+          primaryLabel: 'Percent Change',
+          primaryResult: 'Undefined',
+          breakdown: [{ label: 'Reason', value: 'Original value cannot be zero', highlight: true }],
+          steps: ['Percent change is undefined when the original value is zero.']
+        };
+      }
+      const signed = `${res.percentageChange > 0 ? '+' : ''}${res.percentageChange.toFixed(2)}%`;
+      return {
+        primaryLabel: 'Percent Change',
+        primaryResult: signed,
+        breakdown: [
+          { label: 'Original Value', value: `${original}` },
+          { label: 'New Value', value: `${current}` },
+          { label: 'Difference (New − Original)', value: `${res.difference}`, highlight: true },
+          { label: 'Direction', value: res.type === 'no change' ? 'No change' : res.type.charAt(0).toUpperCase() + res.type.slice(1) }
+        ],
+        steps: [
+          `Formula: ((New − Original) ÷ |Original|) × 100`,
+          `= ((${current} − ${original}) ÷ ${Math.abs(original)}) × 100 = ${signed}`,
+          res.type === 'increase'
+            ? 'A positive result means a percentage increase.'
+            : res.type === 'decrease'
+              ? 'A negative result means a percentage decrease.'
+              : 'There is no change between the two values.'
+        ]
+      };
+    }
+
+    case 'percent-difference-calculator': {
+      const valueA = parseNum(values.valueA, 120);
+      const valueB = parseNum(values.valueB, 150);
+      const res = calculatePercentDifference(valueA, valueB);
+      if (!res.valid) {
+        return {
+          primaryLabel: 'Percent Difference',
+          primaryResult: 'Undefined',
+          breakdown: [{ label: 'Reason', value: 'Both values cannot be zero', highlight: true }],
+          steps: ['Percentage difference is undefined when both values are zero.']
+        };
+      }
+      return {
+        primaryLabel: 'Percent Difference',
+        primaryResult: `${res.percentageDifference.toFixed(2)}%`,
+        breakdown: [
+          { label: 'Value A', value: `${valueA}` },
+          { label: 'Value B', value: `${valueB}` },
+          { label: 'Absolute Difference |A − B|', value: `${res.difference}`, highlight: true },
+          { label: 'Average of the Two Values', value: `${res.average}` }
+        ],
+        steps: [
+          `Formula: (|A − B| ÷ ((|A| + |B|) ÷ 2)) × 100`,
+          `= (${res.difference} ÷ ${res.average}) × 100 = ${res.percentageDifference.toFixed(2)}%`
+        ]
+      };
+    }
+
+    case 'reverse-percentage-calculator': {
+      const mode = (values.mode || 'original-increase') as string;
+      const knownValue = parseNum(values.knownValue, 125);
+      const percentage = parseNum(values.percentage, 25);
+      const res = calculateReversePercentage(mode as any, knownValue, percentage);
+      const modeLabels: Record<string, string> = {
+        'original-increase': 'Original Before Increase',
+        'original-decrease': 'Original Before Decrease',
+        'original-discount': 'Original Price Before Discount',
+        'whole-from-part': 'Whole From Part & Percentage'
+      };
+      const label = modeLabels[mode] || 'Original Value';
+      if (!res.valid) {
+        return {
+          primaryLabel: label,
+          primaryResult: 'Undefined',
+          breakdown: [{ label: 'Reason', value: res.error || 'Check your inputs', highlight: true }],
+          steps: [res.error || 'Enter a valid percentage and value.']
+        };
+      }
+      let stepLine = '';
+      if (mode === 'original-increase') {
+        stepLine = `Original = Final ÷ (1 + ${percentage}/100) = ${knownValue} ÷ ${(1 + percentage / 100).toFixed(4)} = ${res.result}`;
+      } else if (mode === 'original-decrease' || mode === 'original-discount') {
+        stepLine = `Original = Final ÷ (1 − ${percentage}/100) = ${knownValue} ÷ ${(1 - percentage / 100).toFixed(4)} = ${res.result}`;
+      } else {
+        stepLine = `Whole = Part × 100 ÷ Percentage = ${knownValue} × 100 ÷ ${percentage} = ${res.result}`;
+      }
+      return {
+        primaryLabel: label,
+        primaryResult: `${res.result}`,
+        breakdown: [
+          { label: 'Calculation Type', value: modeLabels[mode] || mode },
+          { label: mode === 'whole-from-part' ? 'Known Part' : 'Final Value', value: `${knownValue}` },
+          { label: 'Percentage', value: `${percentage}%` },
+          { label: 'Result', value: `${res.result}`, highlight: true }
+        ],
+        steps: [stepLine]
+      };
+    }
+
+    case 'percentage-of-a-number-calculator': {
+      const percentage = parseNum(values.percentage, 15);
+      const numberValue = parseNum(values.number, 200);
+      const res = calculatePercentageOfNumber(percentage, numberValue);
+      return {
+        primaryLabel: `${percentage}% of ${numberValue}`,
+        primaryResult: `${res}`,
+        breakdown: [
+          { label: 'Percentage', value: `${percentage}%` },
+          { label: 'Number', value: `${numberValue}` },
+          { label: 'Result', value: `${res}`, highlight: true }
+        ],
+        steps: [
+          `Formula: (Percentage ÷ 100) × Number`,
+          `= (${percentage} ÷ 100) × ${numberValue} = ${res}`
         ]
       };
     }

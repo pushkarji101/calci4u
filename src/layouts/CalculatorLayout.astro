@@ -54,7 +54,7 @@ const webAppSchema = {
 
 <MainLayout
   title={title || `${calculator.title} Online – Calculate Instantly | Calci4U`}
-  description={description || `${calculator.shortDescription} Includes step-by-step formula, concrete example calculation, and frequently asked questions.`}
+  description={description || calculator.seoDescription || `${calculator.shortDescription} Includes step-by-step formula, concrete example calculation, and frequently asked questions.`}
   canonicalPath={`/calculators/${calculator.slug}/`}
   ogImage={ogImage}
   ogType="website"
@@ -141,6 +141,44 @@ const webAppSchema = {
       </p>
     </div>
   </section>
+
+  <!-- Optional: How It Works & Common Use Cases -->
+  {(calculator.howItWorks || (calculator.useCases && calculator.useCases.length > 0)) && (
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 my-8 sm:my-10" aria-label="How This Calculator Works">
+      {calculator.howItWorks && (
+        <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-lg" aria-hidden="true">⚙️</span>
+            <h2 class="text-base font-bold" style="color:var(--c4u-text,#0e1726)">
+              How This Calculator Works
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            {calculator.howItWorks}
+          </p>
+        </div>
+      )}
+
+      {calculator.useCases && calculator.useCases.length > 0 && (
+        <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-lg" aria-hidden="true">🎯</span>
+            <h2 class="text-base font-bold" style="color:var(--c4u-text,#0e1726)">
+              Common Use Cases
+            </h2>
+          </div>
+          <ul class="space-y-2">
+            {calculator.useCases.map((useCase) => (
+              <li class="flex items-start gap-2 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color:var(--c4u-step-text,#0078d4)" aria-hidden="true"></span>
+                <span>{useCase}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )}
 
   <!-- 11. SEO-friendly FAQs -->
   <FAQ faqs={calculator.faqs} />

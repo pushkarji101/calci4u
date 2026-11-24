@@ -100,12 +100,22 @@
 .c4u-nav-drawer {
   transform: translateX(100%);
   transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  overflow-y: auto;
+  overflow: hidden;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
 
+/* Open state: lay out as a full-height flex column so the nav area
+   (flex-1) fills the drawer and scrolls independently of the header row. */
 .c4u-nav-drawer.c4u-drawer-open {
   transform: translateX(0);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Allow the flex child (nav) to shrink below its content so it scrolls */
+.c4u-nav-drawer > nav {
+  min-height: 0;
 }
 
 /* Close button hover effect */

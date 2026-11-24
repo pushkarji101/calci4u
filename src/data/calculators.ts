@@ -34,6 +34,12 @@ export interface Calculator {
   limitations: string;
   relatedCalculatorSlugs: string[];
   faqs: FAQItem[];
+  /** Optional plain-language walkthrough of how the calculation works. */
+  howItWorks?: string;
+  /** Optional short list of practical, real-world uses. */
+  useCases?: string[];
+  /** Optional concise meta description (140–155 chars) used instead of the generated one. */
+  seoDescription?: string;
 }
 
 export const calculators: Calculator[] = [
@@ -513,7 +519,7 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Divides the comparative portion by the whole reference baseline and scales by one hundred.',
     example: '25 out of 200 equals (25 / 200) × 100 = 12.5%.',
     limitations: 'Total value denominator cannot be equal to zero.',
-    relatedCalculatorSlugs: ['average-calculator', 'ratio-calculator', 'discount-calculator'],
+    relatedCalculatorSlugs: ['average-calculator', 'ratio-calculator', 'discount-calculator', 'percentage-of-a-number-calculator', 'percent-change-calculator'],
     faqs: [
       {
         question: 'How do you calculate percentage increase?',
@@ -781,7 +787,7 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Multiplies original sticker price by discount factor to derive immediate customer savings.',
     example: 'A ₹1,200 product with a 25% discount saves you ₹300, bringing the final payable amount to ₹900.',
     limitations: 'Calculates before applicable local sales taxes or post-discount delivery shipping fees.',
-    relatedCalculatorSlugs: ['profit-margin-calculator', 'gst-calculator', 'tip-calculator'],
+    relatedCalculatorSlugs: ['profit-margin-calculator', 'gst-calculator', 'tip-calculator', 'reverse-percentage-calculator', 'percentage-decrease-calculator'],
     faqs: [
       {
         question: 'What is a double discount (e.g. 20% off plus extra 10%)?',
@@ -1448,7 +1454,7 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Subtract the original value from the new value, divide by the absolute original value, and multiply by 100. A positive result is an increase; a negative result is a decrease.',
     example: 'A price rising from ₹200 to ₹250: ((250 − 200) ÷ 200) × 100 = 25% increase.',
     limitations: 'The original value cannot be zero (division by zero is undefined). Negative original values use the absolute value in the denominator.',
-    relatedCalculatorSlugs: ['percentage-calculator', 'marks-percentage-calculator', 'profit-margin-calculator'],
+    relatedCalculatorSlugs: ['percentage-calculator', 'marks-percentage-calculator', 'profit-margin-calculator', 'percentage-decrease-calculator', 'percent-change-calculator'],
     faqs: [
       {
         question: 'What if the new value is lower than the original?',
@@ -3116,6 +3122,258 @@ export const calculators: Calculator[] = [
       {
         question: 'How many teaspoons in a tablespoon?',
         answer: 'There are 3 teaspoons in 1 tablespoon.'
+      }
+    ]
+  },
+
+  // ============================================================================
+  // 29. Mathematics — Percentage Decrease Calculator
+  // ============================================================================
+  {
+    id: 'percentage-decrease-calculator',
+    slug: 'percentage-decrease-calculator',
+    title: 'Percentage Decrease Calculator',
+    shortDescription: 'Calculate how much a value has dropped as a percentage of its original amount, with step-by-step working.',
+    seoDescription: 'Calculate percentage decrease between an original and new value using the percentage decrease formula, with a worked example and step-by-step results.',
+    fullDescription: 'Find how much a value has dropped as a percentage of its original amount. Enter the original and new values to get the percentage decrease instantly, along with the exact amount of the drop and a clear step-by-step working. It is ideal for markdowns, falling prices, shrinking budgets, and any comparison where a number moves downward.',
+    categoryId: 'mathematics',
+    categoryName: 'Mathematics Calculators',
+    isRecentlyAdded: true,
+    inputs: [
+      { name: 'originalValue', label: 'Original Value', type: 'number', defaultValue: 200, min: -100000000, max: 100000000, step: 0.01 },
+      { name: 'newValue', label: 'New Value', type: 'number', defaultValue: 150, min: -100000000, max: 100000000, step: 0.01 }
+    ],
+    formula: 'Percentage Decrease = ((Original − New) ÷ Original) × 100',
+    formulaExplanation: 'Subtract the new value from the original value, divide the difference by the original value, and multiply by 100. A positive result is a decrease; a negative result means the value actually increased.',
+    example: 'A price falling from ₹200 to ₹150: ((200 − 150) ÷ 200) × 100 = 25% decrease.',
+    limitations: 'The original value cannot be zero, because division by zero is undefined. Enter values in the same unit so the difference is meaningful.',
+    relatedCalculatorSlugs: ['percent-change-calculator', 'percentage-increase-calculator', 'discount-calculator', 'reverse-percentage-calculator'],
+    howItWorks: 'The calculator subtracts the new value from the original value, divides that difference by the original value, then multiplies by 100 to express the drop as a percentage. A positive answer is a decrease, while a negative answer means the value rose instead.',
+    useCases: [
+      'Working out the discount percentage on a marked-down product.',
+      'Measuring a fall in price, salary, weight, or website traffic.',
+      'Comparing a budget cut against the previous period.'
+    ],
+    faqs: [
+      {
+        question: 'How do you calculate percentage decrease?',
+        answer: 'Subtract the new value from the original value, divide by the original value, and multiply by 100: ((Original − New) ÷ Original) × 100.'
+      },
+      {
+        question: 'What is the percentage decrease formula?',
+        answer: 'Percentage Decrease = ((Original Value − New Value) ÷ Original Value) × 100. The original value must not be zero.'
+      },
+      {
+        question: 'Can I use this as a discount percentage calculator?',
+        answer: 'Yes. Enter the original price and the sale price to find the percentage discount applied.'
+      },
+      {
+        question: 'What if the new value is higher than the original?',
+        answer: 'The result becomes negative, which indicates a percentage increase rather than a decrease.'
+      }
+    ]
+  },
+
+  // ============================================================================
+  // 30. Mathematics — Percent Change Calculator
+  // ============================================================================
+  {
+    id: 'percent-change-calculator',
+    slug: 'percent-change-calculator',
+    title: 'Percent Change Calculator',
+    shortDescription: 'Calculate the signed percentage change between two values, showing positive and negative growth with working.',
+    seoDescription: 'Calculate percent change between two values with the percentage change formula. See positive and negative percentage change with step-by-step working.',
+    fullDescription: 'Measure the relative change between an original value and a new one, whether it rises or falls. This calculator returns a signed percentage change using the absolute original value as the baseline, so positive results mean growth and negative results mean decline. Enter both figures to see the difference, direction, and full working instantly.',
+    categoryId: 'mathematics',
+    categoryName: 'Mathematics Calculators',
+    isRecentlyAdded: true,
+    inputs: [
+      { name: 'originalValue', label: 'Original Value', type: 'number', defaultValue: 200, min: -100000000, max: 100000000, step: 0.01 },
+      { name: 'newValue', label: 'New Value', type: 'number', defaultValue: 250, min: -100000000, max: 100000000, step: 0.01 }
+    ],
+    formula: 'Percent Change = ((New − Original) ÷ |Original|) × 100',
+    formulaExplanation: 'Subtract the original value from the new value, divide by the absolute original value, and multiply by 100. The sign of the answer shows the direction: positive is an increase, negative is a decrease.',
+    example: 'A value rising from 200 to 250: ((250 − 200) ÷ 200) × 100 = +25% (a 25% increase).',
+    limitations: 'The original value cannot be zero. Using the absolute value in the denominator keeps the sign meaningful when the original value is negative.',
+    relatedCalculatorSlugs: ['percentage-increase-calculator', 'percentage-decrease-calculator', 'percent-difference-calculator', 'percentage-calculator'],
+    howItWorks: 'The calculator finds the difference between the new and original values, divides it by the absolute original value, and multiplies by 100. Keeping the sign makes positive and negative percentage change immediately clear.',
+    useCases: [
+      'Tracking revenue, profit, or user growth month over month.',
+      'Comparing this year’s figures with last year’s results.',
+      'Measuring positive and negative percentage change in test scores or prices.'
+    ],
+    faqs: [
+      {
+        question: 'How do you calculate percent change?',
+        answer: 'Percent Change = ((New Value − Original Value) ÷ |Original Value|) × 100. The absolute original value keeps the sign correct.'
+      },
+      {
+        question: 'What is the percentage change formula?',
+        answer: 'Percentage Change = ((New − Original) ÷ |Original|) × 100. A positive result is an increase and a negative result is a decrease.'
+      },
+      {
+        question: 'What is positive and negative percentage change?',
+        answer: 'A positive percentage change means the value grew; a negative percentage change means it shrank. The sign shows direction at a glance.'
+      },
+      {
+        question: 'How is percent change different from percent difference?',
+        answer: 'Percent change measures movement from an original baseline, so order matters. Percent difference compares two values equally and is always non-negative.'
+      }
+    ]
+  },
+
+  // ============================================================================
+  // 31. Mathematics — Percent Difference Calculator
+  // ============================================================================
+  {
+    id: 'percent-difference-calculator',
+    slug: 'percent-difference-calculator',
+    title: 'Percent Difference Calculator',
+    shortDescription: 'Calculate the percentage difference between two values relative to their average, with full working.',
+    seoDescription: 'Calculate the percentage difference between two values using the percentage difference formula, with a worked example and step-by-step results.',
+    fullDescription: 'Compare two independent values and express how far apart they are as a percentage of their average. Unlike percent change, percentage difference treats both numbers equally and always returns a non-negative result, making it ideal for comparing two measurements, estimates, or experimental readings. Enter any two values to see the difference and step-by-step working.',
+    categoryId: 'mathematics',
+    categoryName: 'Mathematics Calculators',
+    isRecentlyAdded: true,
+    inputs: [
+      { name: 'valueA', label: 'Value A', type: 'number', defaultValue: 120, min: -100000000, max: 100000000, step: 0.01 },
+      { name: 'valueB', label: 'Value B', type: 'number', defaultValue: 150, min: -100000000, max: 100000000, step: 0.01 }
+    ],
+    formula: 'Percent Difference = (|A − B| ÷ ((|A| + |B|) ÷ 2)) × 100',
+    formulaExplanation: 'Take the absolute difference of the two values, divide it by the average of their absolute values, and multiply by 100. The result is always non-negative because neither value is treated as the baseline.',
+    example: 'Comparing 120 and 150: (|120 − 150| ÷ ((120 + 150) ÷ 2)) × 100 = (30 ÷ 135) × 100 ≈ 22.22%.',
+    limitations: 'Percentage difference is undefined when both values are zero, because the average is zero. It is symmetric, so the order of the values does not matter.',
+    relatedCalculatorSlugs: ['percent-change-calculator', 'percentage-calculator', 'average-calculator', 'percentage-decrease-calculator'],
+    howItWorks: 'The calculator takes the absolute difference between the two values, divides it by their average, and multiplies by 100. Because it uses the average as the reference and ignores order, the answer is always the same size regardless of which value comes first.',
+    useCases: [
+      'Comparing two experimental or estimated measurements.',
+      'Checking how far apart two suppliers’ quotes are.',
+      'Measuring the spread between two data points in a report.'
+    ],
+    faqs: [
+      {
+        question: 'What is the percentage difference formula?',
+        answer: 'Percentage Difference = (|A − B| ÷ ((|A| + |B|) ÷ 2)) × 100, where the denominator is the average of the two values.'
+      },
+      {
+        question: 'How do you calculate percent difference?',
+        answer: 'Find the absolute difference of the two values, divide by their average, and multiply by 100.'
+      },
+      {
+        question: 'What is percentage difference vs percentage change?',
+        answer: 'Percentage change measures movement from an original value and can be negative. Percentage difference compares two values symmetrically and is always non-negative.'
+      },
+      {
+        question: 'Does the order of the values matter?',
+        answer: 'No. Percentage difference is symmetric, so swapping the two values gives the same result.'
+      }
+    ]
+  },
+
+  // ============================================================================
+  // 32. Mathematics — Reverse Percentage Calculator
+  // ============================================================================
+  {
+    id: 'reverse-percentage-calculator',
+    slug: 'reverse-percentage-calculator',
+    title: 'Reverse Percentage Calculator',
+    shortDescription: 'Work backwards to find the original value after an increase, decrease, or discount, or a whole from a part.',
+    seoDescription: 'Reverse percentage calculator: find the original price before a discount, recover a value after an increase or decrease, or find a whole from a part.',
+    fullDescription: 'Work backwards from a result to the number that produced it. Choose whether a value was increased, decreased, or discounted, or whether you know a part and its percentage and need the whole. This calculator recovers original prices before a discount, pre-increase amounts, and totals from a known percentage share, with instant step-by-step working.',
+    categoryId: 'mathematics',
+    categoryName: 'Mathematics Calculators',
+    isRecentlyAdded: true,
+    inputs: [
+      {
+        name: 'mode',
+        label: 'Calculation Type',
+        type: 'select',
+        defaultValue: 'original-increase',
+        options: [
+          { label: 'Original value before an increase', value: 'original-increase' },
+          { label: 'Original value before a decrease', value: 'original-decrease' },
+          { label: 'Original price before a discount', value: 'original-discount' },
+          { label: 'Whole from a known part and percentage', value: 'whole-from-part' }
+        ]
+      },
+      { name: 'knownValue', label: 'Known Value', type: 'number', defaultValue: 125, min: -100000000, max: 100000000, step: 0.01, helpText: 'Final amount after the change, or the known part when finding a whole' },
+      { name: 'percentage', label: 'Percentage', type: 'number', defaultValue: 25, min: -100, max: 100, step: 0.01, unit: '%' }
+    ],
+    formula: 'Increase: Original = Final ÷ (1 + p/100) | Decrease/Discount: Original = Final ÷ (1 − p/100) | Whole = Part × 100 ÷ p',
+    formulaExplanation: 'Reverse the effect of a percentage change by dividing the final amount by one plus or minus the percentage rate. To find a whole from a part, multiply the part by 100 and divide by the known percentage.',
+    example: 'A jacket costs ₹1,250 after a 20% discount, so the original price was 1250 ÷ (1 − 0.20) = ₹1,562.50. Likewise, if 25 is 20% of a number, the whole is 25 × 100 ÷ 20 = 125.',
+    limitations: 'A decrease or discount percentage must be below 100%, and the percentage cannot be zero when finding a whole. Very small percentages can produce large original values.',
+    relatedCalculatorSlugs: ['discount-calculator', 'percentage-decrease-calculator', 'percentage-calculator', 'percentage-increase-calculator'],
+    howItWorks: 'The calculator identifies which reverse percentage problem you are solving, then rearranges the standard percentage formula to isolate the unknown original value or whole. Enter the final amount and the percentage rate, and the original figure is recovered instantly.',
+    useCases: [
+      'Finding the original price before a discount or sale.',
+      'Recovering a pre-increase amount, such as a salary before a raise.',
+      'Finding a whole when you know a part and its percentage share.'
+    ],
+    faqs: [
+      {
+        question: 'How do I calculate the original price before a discount?',
+        answer: 'Divide the sale price by (1 − discount rate). For a 20% discount, divide by 0.80.'
+      },
+      {
+        question: 'How do I find the original value from a percentage?',
+        answer: 'For an increase, divide the final value by (1 + rate); for a decrease or discount, divide by (1 − rate).'
+      },
+      {
+        question: 'Can this calculator find a whole from a part?',
+        answer: 'Yes. Choose “Whole from a known part and percentage”, enter the part and its percentage, and the calculator returns the whole.'
+      },
+      {
+        question: 'What if the discount is 100%?',
+        answer: 'The original price cannot be recovered from a 100% discount, because the final price would be zero and the calculation is undefined.'
+      }
+    ]
+  },
+
+  // ============================================================================
+  // 33. Mathematics — Percentage of a Number Calculator
+  // ============================================================================
+  {
+    id: 'percentage-of-a-number-calculator',
+    slug: 'percentage-of-a-number-calculator',
+    title: 'Percentage of a Number Calculator',
+    shortDescription: 'Calculate what any percentage of a number equals, with the formula and step-by-step working.',
+    seoDescription: 'Calculate percentage of a number instantly. Find what is X percent of Y with the percentage formula, a worked example, and step-by-step working.',
+    fullDescription: 'Calculate exactly what a given percentage of any number is. Enter a percentage and a number to get the portion instantly, whether it is 15% of 200, a 7.5% tax on an amount, or a percentage of a measurement. The result includes the formula and a worked breakdown for easy verification.',
+    categoryId: 'mathematics',
+    categoryName: 'Mathematics Calculators',
+    isRecentlyAdded: true,
+    inputs: [
+      { name: 'percentage', label: 'Percentage', type: 'number', defaultValue: 15, min: -100000000, max: 100000000, step: 0.01, unit: '%' },
+      { name: 'number', label: 'Number', type: 'number', defaultValue: 200, min: -100000000, max: 100000000, step: 0.01 }
+    ],
+    formula: 'Result = (Percentage ÷ 100) × Number',
+    formulaExplanation: 'Convert the percentage into a decimal by dividing by 100, then multiply by the number. The product is the portion that the percentage represents.',
+    example: '15% of 200: (15 ÷ 100) × 200 = 0.15 × 200 = 30.',
+    limitations: 'The percentage may be any real number, including values above 100% for markups or below 0% for reductions. The number may be negative, which makes the result negative.',
+    relatedCalculatorSlugs: ['percentage-calculator', 'reverse-percentage-calculator', 'percent-change-calculator', 'discount-calculator'],
+    howItWorks: 'The calculator divides the percentage by 100 to turn it into a decimal, then multiplies that decimal by the number. The result is the exact share that the percentage represents, with the formula shown for verification.',
+    useCases: [
+      'Finding X percent of Y, such as 15% of a bill.',
+      'Calculating tax, tip, commission, or interest amounts.',
+      'Working out a percentage of a measurement or target.'
+    ],
+    faqs: [
+      {
+        question: 'How do you calculate a percentage of a number?',
+        answer: 'Convert the percentage to a decimal (divide by 100) and multiply by the number: (Percentage ÷ 100) × Number.'
+      },
+      {
+        question: 'What is X percent of Y?',
+        answer: '“X percent of Y” means (X ÷ 100) × Y. For example, 20 percent of 150 is (20 ÷ 100) × 150 = 30.'
+      },
+      {
+        question: 'What is the percentage formula?',
+        answer: 'The core percentage formula is Part = (Percentage ÷ 100) × Whole, which this calculator applies directly.'
+      },
+      {
+        question: 'Can the percentage be more than 100%?',
+        answer: 'Yes. Values above 100% represent more than the whole, such as a 150% markup, and are calculated the same way.'
       }
     ]
   }

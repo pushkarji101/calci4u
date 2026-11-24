@@ -599,10 +599,125 @@ export function calculateArea(
   };
 }
 
-// ============================================================================
-// Exponent / Power Calculator
-// ============================================================================
+/**
+ * Percentage Decrease between two values.
+ * ((Original − New) / Original) × 100
+ */
+export function calculatePercentageDecrease(originalValue: number, newValue: number): {
+  valid: boolean;
+  percentageDecrease: number;
+  difference: number;
+  type: 'decrease' | 'increase' | 'no change';
+} {
+  if (originalValue === 0) {
+    return { valid: false, percentageDecrease: 0, difference: 0, type: 'no change' };
+  }
+  const difference = originalValue - newValue;
+  const change = (difference / Math.abs(originalValue)) * 100;
+  const type = change > 0 ? 'decrease' : change < 0 ? 'increase' : 'no change';
+  return {
+    valid: true,
+    percentageDecrease: Number(change.toFixed(4)),
+    difference: Number(difference.toFixed(4)),
+    type
+  };
+}
 
+/**
+ * Signed Percent Change between two values.
+ * ((New − Original) / |Original|) × 100
+ */
+export function calculatePercentChange(originalValue: number, newValue: number): {
+  valid: boolean;
+  percentageChange: number;
+  difference: number;
+  type: 'increase' | 'decrease' | 'no change';
+} {
+  if (originalValue === 0) {
+    return { valid: false, percentageChange: 0, difference: 0, type: 'no change' };
+  }
+  const difference = newValue - originalValue;
+  const change = (difference / Math.abs(originalValue)) * 100;
+  const type = change > 0 ? 'increase' : change < 0 ? 'decrease' : 'no change';
+  return {
+    valid: true,
+    percentageChange: Number(change.toFixed(4)),
+    difference: Number(difference.toFixed(4)),
+    type
+  };
+}
+
+/**
+ * Percentage Difference between two values.
+ * (|A − B| / ((|A| + |B|) / 2)) × 100
+ */
+export function calculatePercentDifference(valueA: number, valueB: number): {
+  valid: boolean;
+  percentageDifference: number;
+  difference: number;
+  average: number;
+} {
+  const difference = Math.abs(valueA - valueB);
+  const average = (Math.abs(valueA) + Math.abs(valueB)) / 2;
+  if (average === 0) {
+    return { valid: false, percentageDifference: 0, difference: 0, average: 0 };
+  }
+  return {
+    valid: true,
+    percentageDifference: Number(((difference / average) * 100).toFixed(4)),
+    difference: Number(difference.toFixed(4)),
+    average: Number(average.toFixed(4))
+  };
+}
+
+export type ReversePercentageMode =
+  | 'original-increase'
+  | 'original-decrease'
+  | 'original-discount'
+  | 'whole-from-part';
+
+/**
+ * Reverse percentage problems: recover an original value from a known
+ * percentage change, or recover a whole from a known part and percentage.
+ */
+export function calculateReversePercentage(
+  mode: ReversePercentageMode,
+  knownValue: number,
+  percentage: number
+): {
+  valid: boolean;
+  result: number;
+  error?: string;
+} {
+  if (mode === 'original-increase') {
+    const divisor = 1 + percentage / 100;
+    if (divisor <= 0) return { valid: false, result: 0, error: 'Increase percentage must be greater than −100%.' };
+    return { valid: true, result: Number((knownValue / divisor).toFixed(4)) };
+  }
+
+  if (mode === 'original-decrease' || mode === 'original-discount') {
+    const divisor = 1 - percentage / 100;
+    if (divisor <= 0) return { valid: false, result: 0, error: 'Discount/decrease percentage must be less than 100%.' };
+    return { valid: true, result: Number((knownValue / divisor).toFixed(4)) };
+  }
+
+  // whole-from-part
+  if (percentage === 0) {
+    return { valid: false, result: 0, error: 'Percentage cannot be zero when finding a whole from a part.' };
+  }
+  return { valid: true, result: Number(((knownValue * 100) / percentage).toFixed(4)) };
+}
+
+/**
+ * Percentage of a number: (Percentage / 100) × Number
+ */
+export function calculatePercentageOfNumber(percentage: number, numberValue: number): number {
+  return Number(((percentage / 100) * numberValue).toFixed(4));
+}
+
+/**
+ * Exponent / Power Calculator
+ */
 export interface ExponentResult {
   base: number;
   exponent: number;

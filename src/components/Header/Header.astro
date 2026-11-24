@@ -157,13 +157,16 @@ const categoryLinks = categories.map(cat => ({
       </div>
     </div>
   </div>
+</header>
 
-  <!-- Mobile Navigation Drawer -->
-  <div id="mobile-nav-backdrop" class="c4u-nav-backdrop fixed inset-0 z-40 hidden" aria-hidden="true"></div>
+<!-- Mobile Navigation Drawer (rendered outside <header> so the header's
+     backdrop-filter does not become the containing block for these
+     position:fixed elements, which would otherwise collapse them) -->
+<div id="mobile-nav-backdrop" class="c4u-nav-backdrop fixed inset-0 z-40 hidden" aria-hidden="true"></div>
 
   <div
     id="mobile-nav-menu"
-    class="c4u-nav-drawer fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm border-l shadow-2xl hidden"
+    class="c4u-nav-drawer fixed top-0 right-0 bottom-0 z-50 w-1/2 min-w-[240px] max-w-sm border-l shadow-2xl hidden"
     style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))"
     role="dialog"
     aria-modal="true"
@@ -241,7 +244,6 @@ const categoryLinks = categories.map(cat => ({
       </div>
     </nav>
   </div>
-</header>
 
 <script is:inline>
   (function () {
