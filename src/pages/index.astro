@@ -4,44 +4,119 @@ import SearchBar from '../components/SearchBar/SearchBar.astro';
 import CategoryCard from '../components/CategoryCard/CategoryCard.astro';
 import CalculatorCard from '../components/CalculatorCard/CalculatorCard.astro';
 import FAQ from '../components/FAQ/FAQ.astro';
+import Icon from '../components/Icon/Icon.astro';
 import { categories } from '../data/categories';
 import { calculators } from '../data/calculators';
 import { getCalculatorIcon } from '../utils/icons';
-import { 
-  getPopularCalculators, 
-  getRecentlyAddedCalculators, 
-  getRecommendedCalculators 
+import { unitCategories } from '../data/units/units';
+import {
+  getPopularCalculators,
+  getRecommendedCalculators,
+  getRecentlyAddedCalculators
 } from '../data/calculators';
 
 const popularCalculators = getPopularCalculators();
-const recentlyAddedCalculators = getRecentlyAddedCalculators();
 const recommendedCalculators = getRecommendedCalculators();
+const recentlyAddedCalculators = getRecentlyAddedCalculators();
 const recentCalcMap = calculators.map((c) => ({ slug: c.slug, title: c.title, icon: getCalculatorIcon(c.slug) }));
+const recentCalcMapJson = JSON.stringify(recentCalcMap).replace(/</g, '\\u003c');
+
+const categoryShortDescriptions: Record<string, string> = {
+  'finance': 'Calculate EMIs, loans, savings, taxes, and investments.',
+  'age-date': 'Calculate age, date differences, and important days.',
+  'health-fitness': 'Estimate BMI, calories, BMR, and fitness metrics.',
+  'mathematics': 'Solve percentages, fractions, ratios, and roots.',
+  'business': 'Calculate GST, margins, markup, and business returns.',
+  'education': 'Calculate grades, CGPA, percentages, and exam scores.',
+  'conversions': 'Convert length, weight, temperature, speed, and more.',
+  'everyday-life': 'Split bills, estimate tips, fuel, and daily expenses.',
+  'precious-metals': 'Estimate gold and silver value, making charges, and GST.',
+  'competitive-exams': 'Estimate JEE, NEET, and UPSC practice scores.'
+};
+
+const unitConverterDescriptions: Record<string, string> = {
+  'length': 'Convert meters, feet, inches, and kilometers.',
+  'weight': 'Convert kilograms, pounds, grams, and ounces.',
+  'temperature': 'Convert Celsius, Fahrenheit, and Kelvin.',
+  'area': 'Convert square meters, feet, acres, and hectares.',
+  'volume': 'Convert liters, gallons, and milliliters.',
+  'speed': 'Convert km/h, mph, and meters per second.',
+  'time': 'Convert seconds, minutes, hours, and days.',
+  'data-storage': 'Convert KB, MB, GB, and TB.'
+};
+
+const unitConverterIcons: Record<string, string> = {
+  'length': 'ruler',
+  'weight': 'scale',
+  'temperature': 'thermometer',
+  'data-storage': 'database',
+  'speed': 'gauge',
+  'area': 'box',
+  'volume': 'droplet',
+  'time': 'clock'
+};
+
+const conciseCalculatorDescriptions: Record<string, string> = {
+  'emi-calculator': 'Calculate monthly loan EMIs, total interest, and repayment schedules.',
+  'loan-calculator': 'Compute loan repayment costs, interest overhead, and amortization.',
+  'compound-interest-calculator': 'Forecast wealth growth with compound interest and periodic deposits.',
+  'investment-calculator': 'Estimate returns on monthly SIPs and systematic investments.',
+  'age-calculator': 'Calculate exact chronological age in years, months, weeks, and days.',
+  'date-difference-calculator': 'Compute exact days, weeks, and months between any two calendar dates.',
+  'bmi-calculator': 'Check your Body Mass Index (BMI) and healthy target weight range.',
+  'bmr-calculator': 'Calculate your Basal Metabolic Rate (BMR) and resting calorie needs.',
+  'mortgage-calculator': 'Estimate monthly home payments, down payment impact, and interest.',
+  'calorie-calculator': 'Determine daily calorie needs (TDEE) for weight loss or gain.',
+  'percentage-calculator': 'Calculate percentages, increases, decreases, and proportions instantly.',
+  'profit-margin-calculator': 'Calculate gross profit margin percentage and markup on product cost.',
+  'marks-percentage-calculator': 'Convert exam marks into academic percentage and letter grades.',
+  'tip-calculator': 'Calculate restaurant tips and split bills evenly among friends.',
+  'simple-interest-calculator': 'Calculate simple interest and maturity value on principal amounts.',
+  'salary-calculator': 'Convert gross annual CTC into monthly take-home salary after deductions.',
+  'working-days-calculator': 'Count business working days between two dates, excluding weekends.',
+  'water-intake-calculator': 'Estimate your optimal daily water intake for proper hydration.',
+  'break-even-calculator': 'Find the sales volume needed to cover fixed and variable business costs.',
+  'exam-score-calculator': 'Calculate the final exam score needed to reach your target course grade.',
+  'grade-calculator': 'Compute weighted course grades across assignments, quizzes, and exams.',
+  'data-storage-converter': 'Convert digital storage sizes across Bytes, KB, MB, GB, and TB.'
+};
 
 const platformFaqs = [
   {
-    question: 'What is Calci4U and how does this online calculator platform work?',
-    answer: 'Calci4U (calci4u.com) is an all-in-one suite of free, high-precision online calculators engineered for everyday finance, mathematics, health, business, date calculations, and conversions. Every tool executes instantly inside your browser runtime using pure client-side algorithms, delivering zero-latency results while ensuring your sensitive financial and personal numbers remain 100% private.'
+    question: 'What is Calci4U?',
+    answer: 'Calci4U is a free online calculator platform offering precision tools for finance, health, mathematics, dates, business, conversions, and everyday decisions. All calculations run in your browser — no data is sent to servers.'
   },
   {
-    question: 'Are all calculators on Calci4U completely free with no hidden charges?',
-    answer: 'Yes, 100% of the tools on Calci4U are free calculators online with unlimited daily calculations. There are no subscriptions, no premium paywalls, no mandatory email registrations, and no usage limitations.'
+    question: 'Are all calculators completely free?',
+    answer: 'Yes. Every tool on Calci4U is free with unlimited calculations. No subscriptions, paywalls, registration requirements, or usage limits.'
   },
   {
-    question: 'Is my personal, biometric, and financial data kept private?',
-    answer: 'Absolutely. Calci4U performs all mathematical operations directly within your web browser’s JavaScript engine. None of your loan amounts, salaries, weights, dates of birth, or financial parameters are ever transmitted to, recorded on, or stored in remote database servers.'
+    question: 'Is my data private?',
+    answer: 'Yes. All calculations happen locally in your browser using JavaScript. Your financial figures, health data, and personal inputs are never transmitted, stored, or logged on any server.'
   },
   {
-    question: 'How are the mathematical formulas verified for accuracy?',
-    answer: 'Every calculator on Calci4U is strictly modeled on universally accepted mathematical and scientific standards: WHO and clinical equations (Mifflin-St Jeor, Devine) for health metrics, standard banking amortization equations for loans and mortgages, and official academic guidelines for CGPA/GPA conversions. Each tool page publishes the exact formula and a worked numerical example for complete transparency.'
+    question: 'How are formulas verified?',
+    answer: 'Calculators use established standards: WHO guidelines for BMI, Mifflin-St Jeor for BMR, Devine formula for ideal weight, standard amortization for loans, and CBSE/AICTE formulas for academic conversions. Each calculator page shows the exact formula and a worked example.'
   },
   {
-    question: 'Can I use Calci4U online calculation tools on mobile phones and tablets?',
-    answer: 'Yes. All Calci4U tools are built with mobile-first responsive interfaces, touch-friendly input fields, and dynamic live result updates. Whether you are using an iOS iPhone, an Android smartphone, an iPad, or a desktop workstation, the calculators adapt smoothly to your display.'
+    question: 'Do the calculators work on mobile?',
+    answer: 'Yes. All tools are built mobile-first with touch-friendly inputs and responsive layouts that work on iOS, Android, tablets, and desktop.'
   },
   {
-    question: 'Can I save or share calculation results with clients or colleagues?',
-    answer: 'Yes. Each individual calculator includes a one-click copy function that formats your primary output and itemized breakdown into clean text ready to paste into emails, spreadsheets, messaging apps, or client proposals.'
+    question: 'Can I share calculation results?',
+    answer: 'Each calculator includes a copy button that formats your results and breakdown as clean text for pasting into emails, spreadsheets, or messages.'
+  },
+  {
+    question: 'Where can I find free online calculators?',
+    answer: 'Calci4U offers 85+ free online calculators across finance, health, mathematics, education, business, conversions, everyday life, precious metals, and competitive exams. All tools are free with no sign-up or usage limits.'
+  },
+  {
+    question: 'How do I choose the right calculator?',
+    answer: 'Browse by category (finance, health, math, etc.) or use the search bar. Each calculator has a clear description and example to help you identify the right tool for your needs.'
+  },
+  {
+    question: 'How do I convert between different measurement units?',
+    answer: 'Use our universal unit converter at /unit-converter/. It supports length, weight, temperature, area, volume, speed, time, and data storage conversions with instant, precise results.'
   }
 ];
 
@@ -64,8 +139,8 @@ const websiteSchema = {
 ---
 
 <MainLayout
-  title="Online Calculator: Free, Accurate & Instant Tools | Calci4U"
-  description="Calci4U is your trusted free online calculator platform. Access 48+ precision calculation tools for finance, health, math, dates, and business. Calculate online instantly."
+  title="Free Online Calculators for Everyday Decisions | Calci4U"
+  description="Calculate loans, percentages, health metrics, dates, and more with accurate, easy-to-use online calculators. All tools run privately in your browser."
   canonicalPath="/"
 >
   <Fragment slot="head">
@@ -73,68 +148,65 @@ const websiteSchema = {
   </Fragment>
 
   <!-- 1. Hero Section -->
-  <section class="pt-10 sm:pt-14 pb-10 sm:pb-12 text-center relative" aria-labelledby="homepage-hero-heading">
-    <div class="inline-flex flex-wrap justify-center items-center gap-2 max-w-full px-4 py-2 rounded-[50px] text-[#0078d4] dark:text-[#58a6ff] text-[13px] font-bold border mb-7 shadow-xs" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
-      <span class="w-2 h-2 rounded-full bg-[#0078d4] animate-pulse" aria-hidden="true"></span>
-      <span>Calculate Anything. Made Simple.</span>
-      <span class="text-blue-300" aria-hidden="true">•</span>
-      <span style="color:var(--c4u-text,#0e1726)">{calculators.length} Free Precision Online Calculators</span>
+  <section class="pt-8 sm:pt-14 pb-8 sm:pb-10 text-center relative" aria-labelledby="homepage-hero-heading">
+    <div class="inline-flex flex-wrap justify-center items-center gap-2 max-w-full px-3.5 py-1.5 rounded-full text-[#0078d4] dark:text-[#58a6ff] text-[12px] sm:text-[13px] font-semibold border mb-6" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
+      <span class="w-2 h-2 rounded-full bg-[#0078d4]" aria-hidden="true"></span>
+      <span>{calculators.length} Free Precision Calculators · No Sign-Up</span>
     </div>
 
-    <h1 id="homepage-hero-heading" class="text-[32px] sm:text-[44px] lg:text-[52px] font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.12]" style="color:var(--c4u-text,#0e1726)">
-      The Free <span class="text-[#0078d4]">Online Calculator</span> Suite for Everyday Precision
+    <h1 id="homepage-hero-heading" class="text-[30px] sm:text-[42px] lg:text-[50px] font-extrabold tracking-tight text-balance max-w-3xl mx-auto leading-[1.14]" style="color:var(--c4u-text,#0e1726)">
+      Free Online Calculators for Everyday Decisions
     </h1>
 
-    <p class="mt-5 text-[16px] sm:text-[17px] max-w-2xl mx-auto leading-[1.7]" style="color:var(--c4u-text-muted,#616161)">
-      Accurate, private, and instant online calculation tools. From loan EMIs and compound interest to BMI, chronological age, percentages, and profit margins—calculate online in seconds with verified formulas.
+    <p class="mt-4 sm:mt-5 text-[15px] sm:text-[17px] max-w-xl mx-auto leading-[1.65]" style="color:var(--c4u-text-muted,#616161)">
+      Calculate loans, percentages, health metrics, dates, and more with accurate, private tools.
     </p>
 
-    <!-- Prominent Search Bar -->
-    <div class="mt-9 sm:mt-10 max-w-2xl mx-auto">
+    <div class="mt-7 sm:mt-9 max-w-2xl mx-auto">
       <SearchBar size="large" />
     </div>
 
-    <!-- Quick Launch Pills -->
-    <nav class="mt-7 sm:mt-8 flex flex-wrap justify-center items-center gap-2.5" aria-label="Quick launch popular calculators">
-      <span class="text-[13px] font-medium" style="color:var(--c4u-text-muted,#9ca3af)">Popular Quick Launch:</span>
-      <a href="/calculators/emi-calculator/" class="px-3.5 py-1.5 text-[13px] border hover:shadow-sm rounded-[50px] transition-all duration-200 font-medium hover:text-[#0078d4] dark:text-[#58a6ff] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">EMI Calculator</a>
-      <a href="/calculators/bmi-calculator/" class="px-3.5 py-1.5 text-[13px] border hover:shadow-sm rounded-[50px] transition-all duration-200 font-medium hover:text-[#0078d4] dark:text-[#58a6ff] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">BMI Calculator</a>
-      <a href="/calculators/age-calculator/" class="px-3.5 py-1.5 text-[13px] border hover:shadow-sm rounded-[50px] transition-all duration-200 font-medium hover:text-[#0078d4] dark:text-[#58a6ff] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Age Calculator</a>
-      <a href="/calculators/compound-interest-calculator/" class="px-3.5 py-1.5 text-[13px] border hover:shadow-sm rounded-[50px] transition-all duration-200 font-medium hover:text-[#0078d4] dark:text-[#58a6ff] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Compound Interest</a>
-      <a href="/calculators/percentage-calculator/" class="px-3.5 py-1.5 text-[13px] border hover:shadow-sm rounded-[50px] transition-all duration-200 font-medium hover:text-[#0078d4] dark:text-[#58a6ff] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Percentage Calculator</a>
-      <a href="/calculators/profit-margin-calculator/" class="px-3.5 py-1.5 text-[13px] border hover:shadow-sm rounded-[50px] transition-all duration-200 font-medium hover:text-[#0078d4] dark:text-[#58a6ff] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Profit Margin</a>
-      <a href="/calculators/gst-calculator/" class="px-3.5 py-1.5 text-[13px] border hover:shadow-sm rounded-[50px] transition-all duration-200 font-medium hover:text-[#0078d4] dark:text-[#58a6ff] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">GST Calculator</a>
+    <nav class="mt-6 sm:mt-7 flex flex-wrap justify-center items-center gap-2" aria-label="Quick launch popular calculators">
+      <span class="text-[12px] sm:text-[13px] font-medium" style="color:var(--c4u-text-faint,#9ca3af)">Popular:</span>
+      <a href="/calculators/emi-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">EMI Calculator</a>
+      <a href="/calculators/bmi-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">BMI Calculator</a>
+      <a href="/calculators/age-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Age Calculator</a>
+      <a href="/calculators/percentage-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Percentage Calculator</a>
+      <a href="/calculators/compound-interest-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Compound Interest</a>
     </nav>
   </section>
 
   <!-- Recently Used Calculators -->
-  <section id="recently-used-section" style="display:none" class="py-8 sm:py-10 c4u-cv" aria-labelledby="recently-used-title">
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-6 sm:mb-8">
+  <section id="recently-used-section" style="display:none" class="pt-6 sm:pt-8 c4u-cv" aria-labelledby="recently-used-title">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-5 sm:mb-6">
       <div class="min-w-0">
-        <h2 id="recently-used-title" class="text-[20px] sm:text-[24px] font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-          <span aria-hidden="true">🕒</span> Recently Used Calculators
+        <h2 id="recently-used-title" class="text-[18px] sm:text-[21px] font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">🕒</span> Recently Used
         </h2>
-        <p class="text-[14px] sm:text-[15px] mt-1.5" style="color:var(--c4u-text-muted,#616161)">
+        <p class="text-[13px] sm:text-[14px] mt-1" style="color:var(--c4u-text-muted,#616161)">
           Quick access to calculators you've visited recently.
         </p>
       </div>
-      <button id="clear-recent-history" type="button" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
+      <button id="clear-recent-history" type="button" class="text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
         Clear history
       </button>
     </div>
-    <div id="recently-used-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4"></div>
+    <div id="recently-used-grid" class="grid grid-cols-2 min-[480px]:grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-3 sm:gap-4 auto-rows-fr"></div>
   </section>
 
-  <script type="application/json" id="calci4u-calcmap" set:html={JSON.stringify(recentCalcMap)} />
+  <script type="application/json" id="calci4u-calcmap" set:html={recentCalcMapJson} />
 
   <script is:inline>
     (function () {
       const KEY = 'calci4u_recent';
+      const MAX = 6;
+      const SVG_NS = 'http://www.w3.org/2000/svg';
       const section = document.getElementById('recently-used-section');
       const grid = document.getElementById('recently-used-grid');
       const clearBtn = document.getElementById('clear-recent-history');
       if (!section || !grid) return;
-      let map = new Map();
+
+      const map = new Map();
       try {
         const calcmapEl = document.getElementById('calci4u-calcmap');
         const raw = calcmapEl ? calcmapEl.textContent : '[]';
@@ -142,356 +214,346 @@ const websiteSchema = {
         if (Array.isArray(data)) {
           for (let i = 0; i < data.length; i++) {
             const c = data[i];
+            if (!c || typeof c.slug !== 'string' || typeof c.title !== 'string' || typeof c.icon !== 'string') continue;
             map.set(c.slug, c);
           }
         }
       } catch (e) {}
+
+      function fallbackIcon() {
+        const svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '1.8');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        const rect = document.createElementNS(SVG_NS, 'rect');
+        rect.setAttribute('x', '2');
+        rect.setAttribute('y', '4');
+        rect.setAttribute('width', '20');
+        rect.setAttribute('height', '16');
+        rect.setAttribute('rx', '2');
+        const path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', 'M6 8h12M6 12h8M6 16h4');
+        svg.append(rect, path);
+        return svg;
+      }
+
+      function createIcon(markup) {
+        if (typeof markup !== 'string' || !markup.trim()) return fallbackIcon();
+
+        let source;
+        try {
+          const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
+          source = doc.documentElement;
+          if (!source || source.localName !== 'svg' || doc.getElementsByTagName('parsererror').length > 0) {
+            return fallbackIcon();
+          }
+        } catch (e) {
+          return fallbackIcon();
+        }
+
+        const svg = document.importNode(source, true);
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('width', '20');
+        svg.setAttribute('height', '20');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        svg.style.width = '20px';
+        svg.style.height = '20px';
+        svg.style.maxWidth = 'none';
+        svg.style.display = 'block';
+        return svg;
+      }
+
+      function readHistory() {
+        let list;
+        try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+        if (!Array.isArray(list)) return [];
+
+        const seen = new Set();
+        const kept = [];
+        for (let i = 0; i < list.length && kept.length < MAX; i++) {
+          const slug = list[i];
+          if (typeof slug !== 'string' || seen.has(slug) || !map.has(slug)) continue;
+          seen.add(slug);
+          kept.push(slug);
+        }
+        return kept;
+      }
+
       function render() {
         if (!section || !grid) return;
-        let list = [];
-        try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { list = []; }
-        if (!Array.isArray(list)) list = [];
-        const kept = [];
-        for (let i = 0; i < list.length; i++) {
-          const s = list[i];
-          if (map.has(s)) kept.push(s);
+        const list = readHistory();
+        if (list.length === 0) {
+          section.style.display = 'none';
+          grid.replaceChildren();
+          return;
         }
-        if (kept.length === 0) { section.style.display = 'none'; return; }
+
         section.style.display = '';
-        const html = [];
-        for (let i = 0; i < kept.length; i++) {
-          const slug = kept[i];
+        const cards = [];
+        for (let i = 0; i < list.length; i++) {
+          const slug = list[i];
           const c = map.get(slug);
-          html.push('<a href="/calculators/' + slug + '/" class="flex items-center gap-2 p-3 rounded-[10px] border hover:shadow-sm transition-all" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"><span class="text-xl" aria-hidden="true">' + c.icon + '</span><span class="text-[13px] font-semibold truncate" style="color:var(--c4u-text,#0e1726)">' + c.title + '</span></a>');
+
+          const card = document.createElement('a');
+          card.href = '/calculators/' + encodeURIComponent(slug) + '/';
+          card.className = 'group flex h-full min-h-[60px] min-w-0 items-center gap-2.5 rounded-[10px] border p-3 transition-[box-shadow,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#0078d4] hover:shadow-md dark:hover:border-[#58a6ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]';
+          card.setAttribute('style', 'background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)');
+          card.title = c.title;
+
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px]';
+          iconWrap.setAttribute('style', 'background-color:var(--c4u-brand-light,#eff6fc);color:var(--c4u-brand,#0078d4)');
+          iconWrap.setAttribute('aria-hidden', 'true');
+          iconWrap.append(createIcon(c.icon));
+
+          const title = document.createElement('span');
+          title.className = 'min-w-0 flex-1 line-clamp-2 text-[13px] sm:text-sm font-semibold leading-snug';
+          title.setAttribute('style', 'color:var(--c4u-text,#0e1726)');
+          title.textContent = c.title;
+
+          card.append(iconWrap, title);
+          cards.push(card);
         }
-        grid.innerHTML = html.join('');
+        grid.replaceChildren(...cards);
       }
-      if (clearBtn) clearBtn.addEventListener('click', function () { localStorage.removeItem(KEY); render(); });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          try { localStorage.removeItem(KEY); } catch (e) {}
+          render();
+        });
+      }
       render();
     })();
   </script>
 
-  <!-- 2. Popular and Frequently Used Calculators -->
-  <section class="py-8 sm:py-10 c4u-cv" aria-labelledby="popular-tools-title">
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-6 sm:mb-8">
+  <!-- 2. Popular Calculators -->
+  <section class="pt-10 sm:pt-12 c4u-cv" aria-labelledby="popular-tools-title">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-5 sm:mb-7">
       <div class="min-w-0">
-        <h2 id="popular-tools-title" class="text-[20px] sm:text-[24px] font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-          <span aria-hidden="true">🔥</span> Popular &amp; Frequently Used Online Calculators
+        <h2 id="popular-tools-title" class="text-[20px] sm:text-[26px] font-extrabold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">🔥</span> Popular Calculators
         </h2>
-        <p class="text-[14px] sm:text-[15px] mt-1.5" style="color:var(--c4u-text-muted,#616161)">
-          The most trusted free online calculation tools accessed daily by thousands of students, professionals, and homeowners.
+        <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
+          Most-used tools for finance, health, math, and everyday decisions.
         </p>
       </div>
-      <a href="/calculators/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:text-[#0067b8] transition-colors flex items-center gap-1 shrink-0">
-        <span>View all {popularCalculators.length}+ tools</span>
+      <a href="/calculators/" class="text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:text-[#0067b8] transition-colors flex items-center gap-1 shrink-0">
+        <span>View all {calculators.length}+ tools</span>
         <span aria-hidden="true">&rarr;</span>
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-      {popularCalculators.slice(0, 6).map((calc) => (
-        <CalculatorCard calculator={calc} />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {popularCalculators.slice(0, 8).map((calc) => (
+        <CalculatorCard
+          calculator={calc}
+          description={conciseCalculatorDescriptions[calc.slug]}
+          ctaLabel="Open Calculator"
+        />
       ))}
     </div>
   </section>
 
   <!-- 3. Browse Calculators by Category -->
-  <section class="py-10 sm:py-12 c4u-cv" aria-labelledby="browse-categories-title">
-    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-      <h2 id="browse-categories-title" class="text-[22px] sm:text-[28px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
-        Browse Multiple Online Calculators by Category
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="browse-categories-title">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+      <h2 id="browse-categories-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        Browse Calculators by Category
       </h2>
-      <p class="text-[14px] sm:text-[15px] mt-2.5" style="color:var(--c4u-text-muted,#616161)">
-        Organized into {categories.length} dedicated categories designed to address your exact personal, professional, and academic calculation needs.
+      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
+        Find the right calculator for finance, health, mathematics, education, conversions, and everyday needs.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
       {categories.map((category) => (
-        <CategoryCard category={category} />
+        <CategoryCard
+          category={category}
+          shortDescription={categoryShortDescriptions[category.id]}
+        />
       ))}
     </div>
   </section>
 
-  <!-- 4. Recommended Calculators -->
-  <section class="py-8 sm:py-10 c4u-cv" aria-labelledby="recommended-tools-title">
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-6 sm:mb-8">
+  <!-- 3b. Find the Right Calculator for Your Needs -->
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="find-calculator-title">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+      <h2 id="find-calculator-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        Find the Right Calculator for Your Needs
+      </h2>
+      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
+        Whether you need financial planning, health tracking, or academic help, we have you covered.
+      </p>
+    </div>
+    <div class="max-w-3xl mx-auto text-left space-y-3" style="color:var(--c4u-text-muted,#616161)">
+      <p>
+        Calci4U organizes <a href="/categories/finance/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">finance calculators</a> for loans and investments, <a href="/categories/health-fitness/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">health tools</a> for BMI and calories, <a href="/categories/mathematics/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">math solvers</a> for percentages and fractions, <a href="/categories/business/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">business calculators</a> for GST and margins, <a href="/categories/education/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">education tools</a> for grades and CGPA, <a href="/categories/conversions/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">unit converters</a> for length and weight, and <a href="/categories/everyday-life/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">everyday calculators</a> for tips and bills.
+      </p>
+      <p>
+        Each category contains specialized tools with step-by-step formulas, concrete examples, and frequently asked questions. All calculations run privately in your browser.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3c. What Can You Calculate with Calci4U? -->
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="what-can-calculate-title">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+      <h2 id="what-can-calculate-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        What Can You Calculate with Calci4U?
+      </h2>
+    </div>
+    <div class="max-w-3xl mx-auto text-left space-y-3" style="color:var(--c4u-text-muted,#616161)">
+      <p><strong>Loan EMI and investment returns:</strong> Calculate <a href="/calculators/emi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">EMI</a>, <a href="/calculators/compound-interest-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">compound interest</a>, and <a href="/calculators/investment-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">investment growth</a>.</p>
+      <p><strong>BMI and calorie estimates:</strong> Check your <a href="/calculators/bmi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">BMI</a>, <a href="/calculators/bmr-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">BMR</a>, and <a href="/calculators/calorie-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">daily calories</a>.</p>
+      <p><strong>Percentages and math:</strong> Solve <a href="/calculators/percentage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">percentages</a>, <a href="/calculators/fraction-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">fractions</a>, and <a href="/calculators/ratio-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">ratios</a> with step-by-step solutions.</p>
+      <p><strong>GST and business margins:</strong> Compute <a href="/calculators/gst-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">GST</a>, <a href="/calculators/profit-margin-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">profit margins</a>, and <a href="/calculators/roi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">ROI</a>.</p>
+      <p><strong>Academic grades and exam scores:</strong> Calculate <a href="/calculators/cgpa-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">CGPA</a>, <a href="/calculators/marks-percentage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">marks percentage</a>, and <a href="/calculators/grade-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">exam grades</a>.</p>
+      <p><strong>Everyday calculations:</strong> Split <a href="/calculators/split-bill-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">bills</a>, calculate <a href="/calculators/tip-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">tips</a>, and estimate <a href="/calculators/fuel-cost-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">fuel costs</a>.</p>
+    </div>
+  </section>
+
+  <!-- 4. Unit Converter -->
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="unit-converter-title">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+      <h2 id="unit-converter-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        Unit Converter
+      </h2>
+      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
+        Convert between metric, imperial, and digital units instantly.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {unitCategories.map((cat) => (
+        <a
+          href={`/unit-converter/${cat.key}/`}
+          class="c4u-card-borderless group block rounded-xl p-4 sm:p-5 hover:-translate-y-0.5"
+        >
+          <div class="flex items-start gap-3 mb-2">
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)">
+              <Icon name={unitConverterIcons[cat.key] || 'calculator'} size={18} className="text-[#0078d4] dark:text-[#58a6ff]" />
+            </div>
+            <div class="min-w-0 flex-1">
+              <h3 class="text-[14px] sm:text-[15px] font-bold tracking-tight leading-tight group-hover:text-[#0078d4] dark:group-hover:text-[#58a6ff] transition-colors duration-200" style="color:var(--c4u-text,#0e1726)">
+                {cat.name}
+              </h3>
+            </div>
+          </div>
+          <p class="text-[12px] sm:text-[13px] leading-relaxed mb-3 line-clamp-1" style="color:var(--c4u-text-muted,#616161)">
+            {unitConverterDescriptions[cat.key] || cat.description}
+          </p>
+          <span class="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline">
+            <span>Explore</span>
+            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4b. Explore Our Unit Converters -->
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="explore-converters-title">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+      <h2 id="explore-converters-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        Explore Our Unit Converters
+      </h2>
+      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
+        Convert between metric, imperial, and digital units instantly.
+      </p>
+    </div>
+    <div class="max-w-3xl mx-auto text-left space-y-3" style="color:var(--c4u-text-muted,#616161)">
+      <p>
+        Our <a href="/unit-converter/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">universal unit converter</a> supports conversions across length, weight, temperature, area, volume, speed, time, and data storage. Whether you need to convert <a href="/unit-converter/length/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">kilometers to miles</a>, <a href="/unit-converter/weight/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">kilograms to pounds</a>, or <a href="/unit-converter/temperature/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">Celsius to Fahrenheit</a>, you will get instant, precise results.
+      </p>
+      <p>
+        Each converter category includes multiple units with exact conversion factors, so you can switch between any two units with full precision.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4c. How to Use Calci4U -->
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="how-to-use-title">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+      <h2 id="how-to-use-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        How to Use Calci4U
+      </h2>
+    </div>
+    <div class="max-w-3xl mx-auto text-left space-y-3" style="color:var(--c4u-text-muted,#616161)">
+      <p><strong>Identify your calculation or conversion requirement.</strong> Think about what you need to compute—whether it is a loan payment, a BMI score, or a unit conversion.</p>
+      <p><strong>Browse the relevant category.</strong> Use the <a href="/categories/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">category directory</a> or the search bar to find the right tool.</p>
+      <p><strong>Open the appropriate tool.</strong> Click on the calculator or converter that matches your needs.</p>
+      <p><strong>Enter the required values.</strong> Fill in the input fields with your data. All fields are clearly labeled with units and examples.</p>
+      <p><strong>Review the result.</strong> Get your answer instantly with step-by-step breakdowns, formulas, and explanations.</p>
+      <p>
+        All calculations run locally in your browser—no data is sent to servers, and there are no sign-ups or usage limits.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Recommended Calculators -->
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="recommended-tools-title">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-5 sm:mb-7">
       <div class="min-w-0">
-        <h2 id="recommended-tools-title" class="text-[20px] sm:text-[24px] font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-          <span aria-hidden="true">✨</span> Recommended Everyday Calculators
+        <h2 id="recommended-tools-title" class="text-[20px] sm:text-[26px] font-extrabold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">✨</span> Recommended for You
         </h2>
-        <p class="text-[14px] sm:text-[15px] mt-1.5" style="color:var(--c4u-text-muted,#616161)">
-          High-utility calculation tools recommended for financial independence, physical wellness, and time management.
+        <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
+          Hand-picked financial, health, and academic tools for daily planning.
         </p>
       </div>
-      <a href="/calculators/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
+      <a href="/calculators/" class="text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
         See Complete Directory &rarr;
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-      {recommendedCalculators.slice(0, 3).map((calc) => (
-        <CalculatorCard calculator={calc} />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {recommendedCalculators.slice(0, 8).map((calc) => (
+        <CalculatorCard
+          calculator={calc}
+          description={conciseCalculatorDescriptions[calc.slug]}
+          ctaLabel="Explore"
+        />
       ))}
     </div>
   </section>
 
-  <!-- 5. Recently Added Calculators -->
-  <section class="py-8 sm:py-10 c4u-cv" aria-labelledby="recent-tools-title">
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-6 sm:mb-8">
+  <!-- 6. Recently Added Calculators -->
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="recently-added-title">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-5 sm:mb-7">
       <div class="min-w-0">
-        <h2 id="recent-tools-title" class="text-[20px] sm:text-[24px] font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-          <span aria-hidden="true">⚡</span> Recently Added Online Calculation Tools
+        <h2 id="recently-added-title" class="text-[20px] sm:text-[26px] font-extrabold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">🆕</span> Recently Added
         </h2>
-        <p class="text-[14px] sm:text-[15px] mt-1.5" style="color:var(--c4u-text-muted,#616161)">
-          Fresh additions to the Calci4U catalog built with contemporary formulas and intuitive user controls.
+        <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
+          Explore our newest calculators added to the platform.
         </p>
       </div>
-      <a href="/calculators/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
-        Explore New Tools &rarr;
+      <a href="/calculators/" class="text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
+        View all &rarr;
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-      {recentlyAddedCalculators.slice(0, 3).map((calc) => (
-        <CalculatorCard calculator={calc} />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      {recentlyAddedCalculators.slice(0, 8).map((calc) => (
+        <CalculatorCard
+          calculator={calc}
+          description={conciseCalculatorDescriptions[calc.slug]}
+          showNewBadge={true}
+          ctaLabel="Open Calculator"
+        />
       ))}
     </div>
   </section>
 
-  <!-- 6. Comprehensive Educational Content: 800-1200 Words On-Page SEO Section -->
-  <article class="py-10 sm:py-14 my-6 sm:my-8 c4u-panel rounded-[12px] border p-4 sm:p-6 lg:p-10 shadow-sm space-y-8 sm:space-y-10 c4u-cv" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
-    <!-- Intro Block -->
-    <header class="max-w-3xl border-b pb-8" style="border-color:var(--c4u-border-muted,#f1f5f9)">
-      <span class="text-[12px] font-bold text-[#0078d4] dark:text-[#58a6ff] uppercase tracking-wider">Comprehensive Calculation Guide</span>
-      <h2 class="text-[24px] sm:text-[30px] font-extrabold mt-1 leading-snug" style="color:var(--c4u-text,#0e1726)">
-        Calci4U: The Modern All-in-One Online Calculator Platform
-      </h2>
-      <p class="mt-4 text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-        In an era where quantitative choices shape our financial security, physical well-being, and business outcomes, having instant access to a reliable <strong>free calculator online</strong> is indispensable. <strong>Calci4U</strong> was established to eliminate the friction of complex arithmetic. Instead of wrestling with confusing spreadsheet syntax, installing bloated mobile applications, or relying on ad-heavy websites, Calci4U offers an open, fast, and verified ecosystem of <strong>online calculation tools</strong> engineered for maximum accuracy and absolute user confidentiality.
-      </p>
-      <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-        Whether you need an <a href="/calculators/emi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-semibold hover:underline">EMI calculator</a> to plan your home purchase, a <a href="/calculators/bmi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-semibold hover:underline">BMI calculator</a> to assess physical wellness, an <a href="/calculators/age-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-semibold hover:underline">age calculator</a> to determine exact chronological milestones, or a <a href="/calculators/percentage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-semibold hover:underline">percentage calculator</a> for school or retail shopping, our <strong>all in one calculator</strong> directory provides mathematically verified answers in real time.
-      </p>
-    </header>
-
-    <!-- Key Categories Deep-Dive -->
-    <section class="space-y-10">
-      <div>
-        <h2 class="text-[20px] sm:text-[24px] font-bold" style="color:var(--c4u-text,#0e1726)">
-          Explore Our Free Calculation Tools by Subject &amp; Industry
-        </h2>
-        <p class="mt-3 text-[15px] sm:text-[16px] leading-[1.75] max-w-3xl" style="color:var(--c4u-text-muted,#616161)">
-          We categorize our <strong>multiple online calculators</strong> into focused domains so you can immediately pinpoint the exact tool tailored to your scenario.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <!-- Finance -->
-        <div class="rounded-[12px] p-4 sm:p-6 border space-y-3" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl" aria-hidden="true">💰</span>
-            <h3 class="text-[17px] sm:text-[19px] font-bold" style="color:var(--c4u-text,#0e1726)">
-              Finance &amp; Investment Calculators
-            </h3>
-          </div>
-          <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-            Managing personal wealth requires disciplined forecasting. Our finance suite includes the <a href="/calculators/emi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">EMI calculator</a> for home, personal, and vehicle loans; the <a href="/calculators/loan-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">loan calculator</a> and <a href="/calculators/mortgage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">mortgage calculator</a> for long-term debt planning; and the <a href="/calculators/compound-interest-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">compound interest calculator</a> to visualize wealth growth over multi-decade horizons. You can also evaluate regular returns with the <a href="/calculators/simple-interest-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">simple interest calculator</a>, estimate take-home earnings with the <a href="/calculators/salary-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">salary calculator</a>,             simulate future portfolios using the <a href="/calculators/investment-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">investment calculator</a> and <a href="/calculators/fd-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">fixed deposit calculator</a>, and calculate statutory tax contributions with our <a href="/calculators/income-tax-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">income tax calculator</a> and <a href="/calculators/gst-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">GST calculator</a>. Plan your post-work corpus with our <a href="/calculators/retirement-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">retirement calculator</a> to estimate the nest egg needed for financial independence.
-          </p>
-          <div class="pt-2">
-            <a href="/categories/finance/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline flex items-center gap-1.5">
-              <span>Explore all Finance Calculators</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Health -->
-        <div class="rounded-[12px] p-4 sm:p-6 border space-y-3" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl" aria-hidden="true">🏃</span>
-            <h3 class="text-[17px] sm:text-[19px] font-bold" style="color:var(--c4u-text,#0e1726)">
-              Health &amp; Fitness Calculators
-            </h3>
-          </div>
-          <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-            Prioritizing wellness is simpler when you have quantifiable biometric metrics. Calci4U provides a clinical <a href="/calculators/bmi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">BMI calculator</a> adhering to World Health Organization body mass categories, a metabolic <a href="/calculators/bmr-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">BMR calculator</a> powered by the Mifflin-St Jeor formula, an energy-budgeting <a href="/calculators/calorie-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">calorie calculator</a> for bulking or cutting targets, an <a href="/calculators/ideal-weight-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">ideal weight calculator</a> based on the Devine equation, and a daily hydration <a href="/calculators/water-intake-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">water intake calculator</a>.
-          </p>
-          <div class="pt-2">
-            <a href="/categories/health-fitness/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline flex items-center gap-1.5">
-              <span>Explore Health &amp; Fitness Hub</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Age & Date -->
-        <div class="rounded-[12px] p-6 border space-y-3" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl" aria-hidden="true">📅</span>
-            <h3 class="text-[17px] sm:text-[19px] font-bold" style="color:var(--c4u-text,#0e1726)">
-              Age &amp; Date Calculators
-            </h3>
-          </div>
-          <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-            Calendar arithmetic is notoriously tricky due to leap years, varying month lengths, and timezones. With our dedicated <a href="/calculators/age-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">age calculator</a>, you can calculate age online with down-to-the-second precision. Complementary tools such as the <a href="/calculators/date-difference-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">date difference calculator</a> and the business <a href="/calculators/working-days-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">working days calculator</a> help project managers and event planners measure exact timeline intervals effortlessly.
-          </p>
-          <div class="pt-2">
-            <a href="/categories/age-date/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline flex items-center gap-1.5">
-              <span>Explore Age &amp; Date Tools</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Mathematics -->
-        <div class="rounded-[12px] p-4 sm:p-6 border space-y-3" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl" aria-hidden="true">📐</span>
-            <h3 class="text-[17px] sm:text-[19px] font-bold" style="color:var(--c4u-text,#0e1726)">
-              Mathematics &amp; Algebra Calculators
-            </h3>
-          </div>
-          <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-            From basic arithmetic to higher-order proportions, our mathematics suite assists students, educators, and researchers. Master proportions using our flexible <a href="/calculators/percentage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">percentage calculator</a> (for finding percentage increases, decreases, and fractions of totals). Solve numerical datasets with the <a href="/calculators/average-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">average calculator</a> (mean, median, and mode), compute fractions using the <a href="/calculators/fraction-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">fraction calculator</a>, balance aspect dimensions with the <a href="/calculators/ratio-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">ratio calculator</a>, extract roots with the <a href="/calculators/square-root-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">square root calculator</a>, and assess odds via the <a href="/calculators/probability-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">probability calculator</a>.
-          </p>
-          <div class="pt-2">
-            <a href="/categories/mathematics/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline flex items-center gap-1.5">
-              <span>Explore Mathematics Hub</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Business -->
-        <div class="rounded-[12px] p-4 sm:p-6 border space-y-3" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl" aria-hidden="true">📈</span>
-            <h3 class="text-[17px] sm:text-[19px] font-bold" style="color:var(--c4u-text,#0e1726)">
-              Business, Commerce &amp; Retail Calculators
-            </h3>
-          </div>
-          <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-            Sustaining a profitable enterprise requires rigorous unit economics. Our business collection helps commercial operators calculate exact margins. Use the <a href="/calculators/profit-margin-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">profit margin calculator</a> to distinguish gross profit from net operating income; determine campaign efficiency with the <a href="/calculators/roi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">ROI calculator</a>; evaluate seasonal promotions using the <a href="/calculators/discount-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">discount calculator</a>; calculate consumer taxes with the <a href="/calculators/gst-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">GST / VAT calculator</a>; set retail pricing based on cost with the <a href="/calculators/profit-margin-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">profit margin vs markup calculator</a>; and pinpoint financial safety with the <a href="/calculators/break-even-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">break even calculator</a>.
-          </p>
-          <div class="pt-2">
-            <a href="/categories/business/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline flex items-center gap-1.5">
-              <span>Explore Business Tools</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Education & Everyday Life -->
-        <div class="rounded-[12px] p-4 sm:p-6 border space-y-3" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl" aria-hidden="true">🎓</span>
-            <h3 class="text-[17px] sm:text-[19px] font-bold" style="color:var(--c4u-text,#0e1726)">
-              Education &amp; Everyday Life Calculators
-            </h3>
-          </div>
-          <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-            For academic tracking, college students rely on our <a href="/calculators/gpa-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">GPA calculator</a>, <a href="/calculators/cgpa-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">CGPA calculator</a>, and <a href="/calculators/marks-percentage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">marks percentage calculator</a> to monitor academic standing. Use our <a href="/calculators/grade-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">grade calculator</a> to compute weighted grades across multiple assignments and assessments. Meanwhile, our <strong>everyday calculators</strong> solve social and travel situations—such as splitting restaurant checks and gratuity with the <a href="/calculators/tip-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">tip calculator</a> and <a href="/calculators/split-bill-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">split bill calculator</a>, or estimating road trip fuel consumption with the <a href="/calculators/fuel-cost-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-medium">fuel cost calculator</a>.
-          </p>
-          <div class="pt-2">
-            <a href="/categories/education/" class="text-[13px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline flex items-center gap-1.5">
-              <span>Explore Academic &amp; Everyday Tools</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why In-Browser & Privacy Section -->
-    <section class="border-t pt-8 space-y-6" style="border-color:var(--c4u-border-muted,#f1f5f9)">
-      <h2 class="text-[20px] sm:text-[24px] font-bold" style="color:var(--c4u-text,#0e1726)">
-        Why In-Browser Online Calculations Deliver Unmatched Speed &amp; Privacy
-      </h2>
-      <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-        Many traditional calculator portals rely on legacy server-side scripts. When you submit your loan principal or body weight, that sensitive information is sent across the internet to a remote web server, processed in an external database, and returned as a refreshed webpage. This obsolete architecture causes noticeable latency, breaks when connectivity dips, and introduces severe privacy risks.
-      </p>
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-        <div class="p-5 rounded-[12px] border space-y-2" style="background-color:var(--c4u-tip-blue-bg,rgba(239,246,255,0.50));border-color:var(--c4u-tip-blue-border,#bfdbfe)">
-          <div class="text-[#0078d4] dark:text-[#58a6ff] font-bold text-[14px] flex items-center gap-1.5">
-            <span aria-hidden="true">⚡</span> Zero-Latency Processing
-          </div>
-          <p class="text-[13px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
-            All mathematical evaluation happens locally inside your browser's V8 or JavaScript runtime. Results update dynamically as you slide or type, eliminating server delays.
-          </p>
-        </div>
-
-        <div class="p-5 rounded-[12px] border space-y-2" style="background-color:var(--c4u-tip-green-bg,rgba(236,253,245,0.50));border-color:var(--c4u-tip-green-border,#a7f3d0)">
-          <div class="font-bold text-[14px] flex items-center gap-1.5" style="color:var(--c4u-step-green,#059669)">
-            <span aria-hidden="true">🔒</span> Uncompromising Data Privacy
-          </div>
-          <p class="text-[13px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
-            Your mortgage numbers, salary, tax figures, and health metrics are never transmitted or logged. What you calculate stays strictly on your personal device.
-          </p>
-        </div>
-
-        <div class="p-5 rounded-[12px] border space-y-2" style="background-color:var(--c4u-tip-purple-bg,rgba(245,243,255,0.50));border-color:var(--c4u-tip-purple-border,#ddd6fe)">
-          <div class="text-purple-700 font-bold text-[14px] flex items-center gap-1.5">
-            <span aria-hidden="true">📱</span> True Cross-Device Responsiveness
-          </div>
-          <p class="text-[13px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
-            Engineered to conform to WCAG 2.2 AA accessibility guidelines with large tap targets, intuitive keyboard navigation, and high-contrast typography.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Formula Transparency -->
-    <section class="border-t pt-8 space-y-4" style="border-color:var(--c4u-border-muted,#f1f5f9)">
-      <h2 class="text-[20px] sm:text-[24px] font-bold" style="color:var(--c4u-text,#0e1726)">
-        Formula Transparency: How We Ensure Calculation Integrity
-      </h2>
-      <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-        A calculator is only as trustworthy as the mathematical model beneath it. At Calci4U, we refuse "black-box" computation. Every calculator page features:
-      </p>
-      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[14px] sm:text-[15px]" style="color:var(--c4u-text-muted,#616161)">
-        <li class="flex items-start gap-2 p-3 rounded-[8px] border" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <span class="text-[#0078d4] dark:text-[#58a6ff] font-bold" aria-hidden="true">✓</span>
-          <span><strong>Explicit Mathematical Formulas:</strong> Clear standard algebraic representations of every equation.</span>
-        </li>
-        <li class="flex items-start gap-2 p-3 rounded-[8px] border" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <span class="text-[#0078d4] dark:text-[#58a6ff] font-bold" aria-hidden="true">✓</span>
-          <span><strong>Variable Explanations:</strong> Plain-English definitions of terms like principal, periodic rate, and compound frequency.</span>
-        </li>
-        <li class="flex items-start gap-2 p-3 rounded-[8px] border" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <span class="text-[#0078d4] dark:text-[#58a6ff] font-bold" aria-hidden="true">✓</span>
-          <span><strong>Step-by-Step Examples:</strong> Concrete numbers walking through each stage of the calculation.</span>
-        </li>
-        <li class="flex items-start gap-2 p-3 rounded-[8px] border" style="background-color:var(--c4u-bg-muted,#f8fafc);border-color:var(--c4u-border,#e2e8f0)">
-          <span class="text-[#0078d4] dark:text-[#58a6ff] font-bold" aria-hidden="true">✓</span>
-          <span><strong>Boundary Limitations:</strong> Transparent notices about real-world fees, tax brackets, and physiological edge cases.</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- Guide on Choosing -->
-    <section class="border-t pt-8 space-y-4" style="border-color:var(--c4u-border-muted,#f1f5f9)">
-      <h2 class="text-[20px] sm:text-[24px] font-bold" style="color:var(--c4u-text,#0e1726)">
-        How to Choose the Right Calculation Tool for Your Needs
-      </h2>
-      <p class="text-[15px] sm:text-[16px] leading-[1.75]" style="color:var(--c4u-text-muted,#616161)">
-        When faced with multiple calculation options, identifying the exact tool depends on your target variable:
-      </p>
-      <div class="space-y-3 text-[15px] sm:text-[16px]" style="color:var(--c4u-text-muted,#616161)">
-        <p>
-          <strong>For Borrowing or Lending:</strong> If you need to know what you will write on your monthly check to your bank, use the <a href="/calculators/emi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">EMI Calculator</a>. If you want to include property taxes, insurance, and down payments on real estate, opt for the <a href="/calculators/mortgage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">Mortgage Calculator</a>.
-        </p>
-        <p>
-          <strong>For Wealth Building:</strong> If your returns reinvest and compound over time (e.g., mutual funds, index funds, or fixed deposits), choose the <a href="/calculators/compound-interest-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">Compound Interest Calculator</a>. For linear debt or straightforward peer lending, select the <a href="/calculators/simple-interest-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">Simple Interest Calculator</a>.
-        </p>
-        <p>
-          <strong>For Physical Fitness:</strong> To quickly check weight category relative to height, use the <a href="/calculators/bmi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">BMI Calculator</a>. If you are tailoring an active fitness diet, calculate your basal expenditure first with the <a href="/calculators/bmr-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">BMR Calculator</a>, followed by total energy expenditure in the <a href="/calculators/calorie-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] font-medium hover:underline">Calorie Calculator</a>.
-        </p>
-      </div>
-    </section>
-  </article>
-
   <!-- 7. Platform FAQ Section -->
-  <FAQ faqs={platformFaqs} heading="Frequently Asked Questions About Calci4U Online Calculators" id="homepage-faq" cv />
+  <FAQ faqs={platformFaqs} heading="Frequently Asked Questions" id="homepage-faq" cv />
 </MainLayout>

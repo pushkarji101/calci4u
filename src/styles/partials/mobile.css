@@ -202,5 +202,16 @@ img, video, canvas, svg, iframe, object {
 }
 
 /* ============================================================
+   BORDERLESS CARD - subtle hover background for category cards
+   ============================================================ */
+.c4u-card-borderless {
+  background-color: var(--c4u-bg-card, #ffffff);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.c4u-card-borderless:hover {
+  background-color: var(--c4u-bg-muted, #f1f5f9);
+}
+
+/* ============================================================
    END OF FILE
    ============================================================ */

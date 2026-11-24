@@ -1,0 +1,72 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import CalculatorForm from '../../components/CalculatorForm/CalculatorForm.astro';
+import ResultCard from '../../components/ResultCard/ResultCard.astro';
+import { calculators } from '../../data/calculators';
+import { executeCalculator } from '../../utils/calculations';
+
+const calculator = calculators.find((c) => c.slug === 'grade-calculator')!;
+const lastmod = calculator.isRecentlyAdded ? '2026-11-15' : '2026-10-01';
+export { lastmod };
+
+const defaultValues: Record<string, any> = {};
+calculator.inputs.forEach((input) => {
+  defaultValues[input.name] = input.defaultValue;
+});
+const initialResult = executeCalculator(calculator.slug, defaultValues);
+---
+
+<CalculatorLayout
+  calculator={calculator}
+  title="Grade Calculator – Calculate Your Grades Instantly | Calci4U"
+  description="Calculate your grades quickly and accurately with our free grade calculator. Enter your scores, understand your results and track your academic performance."
+>
+  <div slot="calculator-form" class="h-full" data-calculator data-slug={calculator.slug} data-calc-id={calculator.id}>
+    <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} />
+  </div>
+
+  <div slot="calculator-result" class="h-full">
+    <ResultCard calculatorId={calculator.id} initialResult={initialResult} />
+  </div>
+
+  <section slot="extra-content" class="my-8 sm:my-10 space-y-6">
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">How to Calculate Your Grade</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Enter each graded component as Score:Weight (for example 85:20). The calculator multiplies each score by its weight, sums the results, and divides by the total weight entered.</p>
+    </article>
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">Grade Calculation Formula</h2>
+      <div class="p-4 rounded-[8px] font-mono text-sm font-semibold overflow-x-auto" style="background-color:var(--c4u-formula-bg,#f1f5f9);border:1px solid var(--c4u-formula-border,#e2e8f0);color:var(--c4u-formula-text,#0078d4)">Weighted Grade = Σ(Score × Weight) ÷ Σ Weights</div>
+    </article>
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">Weighted vs. Unweighted Grades</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">A weighted grade accounts for the importance of each component (exams vs. homework). An unweighted average treats every item equally.</p>
+    </article>
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">Understanding Letter Grades and Percentages</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Percentages map to letter grades based on your institution's scale. Common thresholds: A 90+, B 80–89, C 70–79, D 60–69, F below 60.</p>
+    </article>
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">How to Calculate Your Required Final Exam Grade</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">If your entered components do not sum to 100%, the calculator shows the score needed on the remaining weight to reach your target grade.</p>
+    </article>
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">Common Grade Calculation Mistakes</h2>
+      <ul class="text-sm leading-relaxed list-disc pl-5" style="color:var(--c4u-text-muted,#616161)">
+        <li>Mixing points and percentages without converting.</li>
+        <li>Entering weights that do not sum to 100% for a complete course.</li>
+        <li>Ignoring dropped lowest scores or extra credit.</li>
+      </ul>
+    </article>
+  </section>
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../client/calculator';
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('[data-calculator]') as HTMLElement | null;
+    if (container) {
+      initCalculator(container);
+    }
+  });
+</script>

@@ -11,7 +11,9 @@ import {
   getUnit,
   getAllConversionRoutes
 } from '../../../data/units/units';
+import { getConversionContent } from '../../../data/unit-conversion-content';
 import type { ConversionResult } from '../../../utils/unit-converter/converter';
+import type { ConversionContent } from '../../../data/unit-conversion-content';
 
 export function getStaticPaths() {
   return getAllConversionRoutes().map((route) => ({
@@ -21,7 +23,7 @@ export function getStaticPaths() {
       conversionSlug: route.slug,
       fromKey: route.fromKey,
       toKey: route.toKey,
-      lastmod: '2026-11-17'
+      lastmod: '2026-11-23'
     }
   }));
 }
@@ -49,7 +51,8 @@ if (!fromUnit || !toUnit) {
   throw new Error(`Unknown units for conversion ${conversionSlug}`);
 }
 
-const defaultValue = 1;
+const defaultValue = fromKey === 'square-foot' && toKey === 'square-meter' ? 100 : 1;
+const precision = 6;
 const initialResult: ConversionResult = convertUnit(defaultValue, fromUnit, toUnit);
 
 // Reverse conversion for quick swap link
@@ -58,12 +61,29 @@ const hasReverseRoute = getAllConversionRoutes().some(
   (r) => r.categoryKey === categoryKey && r.slug === reverseSlug
 );
 
-// Quick reference table sample values
-const sampleValues = [1, 5, 10, 20, 50, 100, 500, 1000];
-const referenceTable = sampleValues.map((val) => ({
+// Conversion factor strings (exact)
+const forwardRate = fromUnit.baseFactor / toUnit.baseFactor;
+const reverseRate = toUnit.baseFactor / fromUnit.baseFactor;
+const conversionFactor = `1 ${fromUnit.symbol} = ${formatNumber(forwardRate, 10)} ${toUnit.symbol}`;
+const reverseFactor = `1 ${toUnit.symbol} = ${formatNumber(reverseRate, 10)} ${fromUnit.symbol}`;
+
+// Educational content (curated where available, pair-specific otherwise)
+const content: ConversionContent = getConversionContent(
+  category,
+  fromUnit,
+  toUnit,
+  conversionSlug
+);
+
+// Conversion chart values
+const chartValues = [1, 5, 10, 20, 25, 50, 75, 100, 150, 200, 250, 500, 750, 1000, 1500, 2000, 5000];
+const referenceTable = chartValues.map((val) => ({
   val,
   res: convertUnit(val, fromUnit, toUnit)
 }));
+
+// Small plural helper for SEO copy
+const pluralize = (label: string) => label.replace(/Foot$/i, 'Feet').replace(/Meter$/i, 'Meters');
 
 const breadcrumbs = [
   { name: 'Home', url: '/' },
@@ -71,8 +91,6 @@ const breadcrumbs = [
   { name: category.name, url: `/unit-converter/${categoryKey}/` },
   { name: `${fromUnit.label} to ${toUnit.label}`, url: `/unit-converter/${categoryKey}/${conversionSlug}/` }
 ];
-
-const isTemperature = fromUnit.isTemperature || toUnit.isTemperature;
 
 const categoryIconMap: Record<string, string> = {
   length: 'ruler',
@@ -86,13 +104,38 @@ const categoryIconMap: Record<string, string> = {
 };
 
 const iconName = categoryIconMap[categoryKey] || 'calculator';
+
+const seoTitle = `Convert ${pluralize(fromUnit.label)} to ${pluralize(toUnit.label)} – Instant Results | Calci4U`;
+const seoDescription = `Need to convert ${pluralize(fromUnit.label).toLowerCase()} to ${pluralize(toUnit.label).toLowerCase()}? Get instant, accurate results with our free converter. Explore the formula, examples and common ${category.shortTitle.toLowerCase()} conversions.`;
+const h1 = `Convert ${pluralize(fromUnit.label)} to ${pluralize(toUnit.label)} Instantly`;
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  'name': `${fromUnit.label} to ${toUnit.label} Converter – Free Online | Calci4U`,
+  'applicationCategory': 'UtilitiesApplication',
+  'url': `https://calci4u.com/unit-converter/${categoryKey}/${conversionSlug}/`,
+  'description': seoDescription,
+  'browserRequirements': 'Requires JavaScript. Requires HTML5.',
+  'softwareVersion': '1.0',
+  'offers': {
+    '@type': 'Offer',
+    'price': '0',
+    'priceCurrency': 'USD'
+  }
+};
 ---
 
 <MainLayout
-  title={`${fromUnit.label} to ${toUnit.label} Converter – Free Online | Calci4U`}
-  description={`Convert ${fromUnit.label} (${fromUnit.symbol}) to ${toUnit.label} (${toUnit.symbol}) instantly. High-precision unit conversion with step-by-step working.`}
+  title={seoTitle}
+  description={seoDescription}
   canonicalPath={`/unit-converter/${categoryKey}/${conversionSlug}/`}
+  ogType="website"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+  </Fragment>
+
   <Breadcrumbs items={breadcrumbs} />
 
   <!-- Page Header -->
@@ -120,11 +163,11 @@ const iconName = categoryIconMap[categoryKey] || 'calculator';
     </div>
 
     <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
-      {fromUnit.label} to {toUnit.label} Converter
+      {h1}
     </h1>
 
     <p class="text-sm sm:text-base leading-relaxed max-w-3xl" style="color:var(--c4u-text-muted,#616161)">
-      Convert {fromUnit.label} ({fromUnit.symbol}) into {toUnit.label} ({toUnit.symbol}) with high numerical accuracy. Enter any value below for live conversion, mathematical formula, and step-by-step breakdown.
+      {content.quickAnswer} {content.quickAnswerDetail} Enter any value below for live, bidirectional conversion with the exact formula and step-by-step working.
     </p>
   </header>
 
@@ -134,6 +177,7 @@ const iconName = categoryIconMap[categoryKey] || 'calculator';
     data-category={categoryKey}
     data-from={fromKey}
     data-to={toKey}
+    data-precision={precision}
     class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 my-6 sm:my-8"
     aria-label={`${fromUnit.label} to ${toUnit.label} Converter`}
   >
@@ -144,6 +188,7 @@ const iconName = categoryIconMap[categoryKey] || 'calculator';
         fromKey={fromKey}
         toKey={toKey}
         defaultValue={defaultValue}
+        precision={precision}
       />
     </div>
 
@@ -152,55 +197,171 @@ const iconName = categoryIconMap[categoryKey] || 'calculator';
         categoryKey={categoryKey}
         result={initialResult}
         toSymbol={toUnit.symbol}
+        conversionFactor={conversionFactor}
+        reverseFactor={reverseFactor}
+        resetValue={defaultValue}
       />
     </div>
   </section>
 
-  <!-- Formula & Working Mechanics -->
-  <section class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+  <!-- 1. Quick Answer -->
+  <section id="quick-answer" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="flex items-center gap-2.5 mb-4">
+      <span class="text-lg" aria-hidden="true">💡</span>
+      <div>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Quick Answer</h2>
+        <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">How many {pluralize(toUnit.label).toLowerCase()} are in one {fromUnit.label.toLowerCase()}?</span>
+      </div>
+    </div>
+    <div class="p-4 rounded-[8px] border text-center" style="background-color:var(--c4u-info-box,rgba(239,246,255,0.40));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+      <p class="text-base sm:text-lg font-bold leading-relaxed" style="color:var(--c4u-text,#0e1726)">
+        {content.quickAnswer}
+      </p>
+      <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        {content.quickAnswerDetail}
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Conversion Formula -->
+  <section id="conversion-formula" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
     <div class="flex items-center gap-2.5 mb-4">
       <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)">
         <Icon name="repeat" size={16} className="text-[#0078d4] dark:text-[#58a6ff]" />
       </div>
       <div>
-        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">
-          {fromUnit.label} to {toUnit.label} Conversion Formula
-        </h2>
-        <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">
-          Exact mathematical relationship
-        </span>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Conversion Formula</h2>
+        <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">Exact mathematical relationship</span>
       </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="p-4 rounded-[8px] border" style="background-color:var(--c4u-formula-bg,#f1f5f9);border-color:var(--c4u-formula-border,#e2e8f0)">
         <span class="text-[11px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">
-          Conversion Rule
+          {fromUnit.label} to {toUnit.label}
         </span>
         <div class="font-mono text-sm sm:text-base font-semibold overflow-x-auto text-[#0078d4] dark:text-[#58a6ff]" id="formula-display">
-          {initialResult.formula}
+          {content.formula || initialResult.formula}
         </div>
       </div>
 
-      <div class="p-4 rounded-[8px] border" style="background-color:var(--c4u-info-box,rgba(239,246,255,0.40));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+      <div class="p-4 rounded-[8px] border" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#e2e8f0)">
         <span class="text-[11px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">
-          Sample Calculation (1 {fromUnit.symbol})
+          {toUnit.label} to {fromUnit.label} (reverse)
         </span>
-        <div class="font-mono text-sm sm:text-base font-semibold overflow-x-auto" style="color:var(--c4u-text,#0e1726)">
-          1 {fromUnit.symbol} = {formatNumber(initialResult.result)} {toUnit.symbol}
+        <div class="font-mono text-sm sm:text-base font-semibold overflow-x-auto" style="color:var(--c4u-text-dark,#0e1726)">
+          {content.reverseFormula || `1 ${toUnit.symbol} = ${formatNumber(reverseRate, 10)} ${fromUnit.symbol}`}
         </div>
       </div>
     </div>
 
     <p class="mt-4 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
-      {isTemperature
-        ? 'Temperature conversions account for different freezing and boiling benchmarks across systems, combining proportional scaling with a standardized offset.'
-        : `To convert from ${fromUnit.label} to ${toUnit.label}, multiply your value by the exact conversion factor (${formatNumber(fromUnit.baseFactor / toUnit.baseFactor)}).`}
+      {content.formulaExplanation}
     </p>
   </section>
 
-  <!-- Quick Reference Table -->
-  <section class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+  <!-- 3. Step-by-Step Example -->
+  <section id="step-by-step-example" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="flex items-center gap-2.5 mb-4">
+      <span class="text-lg" aria-hidden="true">🧮</span>
+      <div>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Step-by-Step Example</h2>
+        <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">Worked calculation with the exact factor</span>
+      </div>
+    </div>
+    {content.exampleSteps.length > 0 && (
+      <>
+        <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm p-4 sm:p-5 rounded-[8px] border font-mono leading-relaxed" style="background-color:var(--c4u-result-step-bg,#f8fafc);border-color:var(--c4u-border-muted,#e2e8f0);color:var(--c4u-text,#0e1726)">
+          {content.exampleSteps.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ol>
+        <div class="mt-4 p-3 rounded-[8px] border text-center font-mono text-sm font-bold" style="background-color:var(--c4u-info-ex-bg,rgba(239,246,255,0.40));border-color:var(--c4u-info-ex-border,rgba(191,219,254,0.70));color:var(--c4u-text-dark,#0e1726)">
+          {content.exampleResultLine}
+        </div>
+      </>
+    )}
+    {content.exampleSteps.length === 0 && (
+      <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Enter a value in the converter above to see the step-by-step conversion for this unit pair.
+      </p>
+    )}
+  </section>
+
+  <!-- 4 & 5. Unit Definitions -->
+  <section id="unit-definitions" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="flex items-center gap-2.5 mb-6">
+      <span class="text-lg" aria-hidden="true">ℹ️</span>
+      <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Understanding the Units</h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+      <div>
+        <h3 id="what-is-from" class="text-sm font-bold flex items-center gap-2 mb-3" style="color:var(--c4u-text,#0e1726)">
+          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">▹</span>
+          What Is a {content.fromUnit.title}?
+        </h3>
+        <p class="text-xs sm:text-sm leading-relaxed mb-3" style="color:var(--c4u-text,#0e1726)">
+          {content.fromUnit.meaning}
+        </p>
+        <p class="text-xs sm:text-sm leading-relaxed mb-3" style="color:var(--c4u-text,#0e1726)">
+          <strong style="color:var(--c4u-text-dark,#0e1726)">Symbol:</strong> {content.fromUnit.symbol}
+        </p>
+        {content.fromUnit.relations.length > 0 && (
+          <div class="mb-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-faint,#71717a)">Key Equivalents</span>
+            <ul class="list-disc list-inside text-xs sm:text-sm space-y-1" style="color:var(--c4u-text,#0e1726)">
+              {content.fromUnit.relations.map((r) => (
+                <li>{r}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-faint,#71717a)">Common Uses</span>
+          <ul class="list-disc list-inside text-xs sm:text-sm space-y-1" style="color:var(--c4u-text,#0e1726)">
+            {content.fromUnit.uses.map((u) => (
+              <li>{u}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h3 id="what-is-to" class="text-sm font-bold flex items-center gap-2 mb-3" style="color:var(--c4u-text,#0e1726)">
+          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">▹</span>
+          What Is a {content.toUnit.title}?
+        </h3>
+        <p class="text-xs sm:text-sm leading-relaxed mb-3" style="color:var(--c4u-text,#0e1726)">
+          {content.toUnit.meaning}
+        </p>
+        <p class="text-xs sm:text-sm leading-relaxed mb-3" style="color:var(--c4u-text,#0e1726)">
+          <strong style="color:var(--c4u-text-dark,#0e1726)">Symbol:</strong> {content.toUnit.symbol}
+        </p>
+        {content.toUnit.relations.length > 0 && (
+          <div class="mb-3">
+            <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-faint,#71717a)">Key Equivalents</span>
+            <ul class="list-disc list-inside text-xs sm:text-sm space-y-1" style="color:var(--c4u-text,#0e1726)">
+              {content.toUnit.relations.map((r) => (
+                <li>{r}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-faint,#71717a)">Common Uses</span>
+          <ul class="list-disc list-inside text-xs sm:text-sm space-y-1" style="color:var(--c4u-text,#0e1726)">
+            {content.toUnit.uses.map((u) => (
+              <li>{u}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Conversion Chart -->
+  <section id="conversion-chart" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Quick Reference</span>
@@ -235,10 +396,115 @@ const iconName = categoryIconMap[categoryKey] || 'calculator';
         </tbody>
       </table>
     </div>
+    <p class="mt-3 text-[10px]" style="color:var(--c4u-text-faint,#71717a)">
+      Values calculated with the exact conversion factor; results rounded for display.
+    </p>
   </section>
 
-  <!-- FAQ Component -->
-  <FAQ faqs={category.faqs} heading="Frequently Asked Questions" id="conversion-faq" />
+  <!-- 7. Real-World Applications -->
+  {content.applications.length > 0 && (
+    <section id="real-world-applications" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex items-center gap-2.5 mb-6">
+        <span class="text-lg" aria-hidden="true">🏗️</span>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Real-World Applications</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {content.applications.map((app) => (
+          <div class="p-4 rounded-[8px] border" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#e2e8f0)">
+            <h4 class="text-sm font-bold mb-2" style="color:var(--c4u-text,#0e1726)">{app.title}</h4>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">{app.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 8. Practical Example -->
+  {content.practicalExample.steps.length > 0 && (
+    <section id="practical-example" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="text-lg" aria-hidden="true">📏</span>
+        <div>
+          <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Practical Example</h2>
+          <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">Real room measurement converted</span>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm leading-relaxed mb-4" style="color:var(--c4u-text,#0e1726)">
+        {content.practicalExample.description}
+      </p>
+      <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm p-4 sm:p-5 rounded-[8px] border font-mono leading-relaxed mb-4" style="background-color:var(--c4u-result-step-bg,#f8fafc);border-color:var(--c4u-border-muted,#e2e8f0);color:var(--c4u-text,#0e1726)">
+        {content.practicalExample.steps.map((s) => (
+          <li>{s}</li>
+        ))}
+      </ol>
+      <div class="p-3 rounded-[8px] border text-center font-mono text-sm font-bold" style="background-color:var(--c4u-info-ex-bg,rgba(239,246,255,0.40));border-color:var(--c4u-info-ex-border,rgba(191,219,254,0.70));color:var(--c4u-text-dark,#0e1726)">
+        {content.practicalExample.resultLine}
+      </div>
+    </section>
+  )}
+
+  <!-- 9. Accuracy & Rounding -->
+  {content.accuracy.length > 0 && (
+    <section id="accuracy-rounding" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="text-lg" aria-hidden="true">🎯</span>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Accuracy & Rounding</h2>
+      </div>
+      <ul class="list-disc list-inside text-xs sm:text-sm space-y-3 leading-relaxed" style="color:var(--c4u-text,#0e1726)">
+        {content.accuracy.map((a) => (
+          <li>{a}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <!-- 10. Common Mistakes -->
+  {content.commonMistakes.length > 0 && (
+    <section id="common-mistakes" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex items-center gap-2.5 mb-6">
+        <span class="text-lg" aria-hidden="true">⚠️</span>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Common Mistakes to Avoid</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+        {content.commonMistakes.map((m) => (
+          <div class="p-4 rounded-[8px] border" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#e2e8f0)">
+            <h4 class="text-sm font-bold mb-1" style="color:var(--c4u-text,#0e1726)">{m.title}</h4>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">{m.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 11. FAQs -->
+  <FAQ faqs={content.faqs} heading="Frequently Asked Questions" id="conversion-faq" />
+
+  <!-- 12. Related Conversions -->
+  {content.related.length > 0 && (
+    <section id="related-conversions" class="my-10 sm:my-12 rounded-[14px] border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Explore More</span>
+          <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Related Conversions</h2>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        {content.related.map((r) => (
+          <a
+            href={r.href}
+            class="block p-4 rounded-[8px] border flex flex-col justify-between transition-all duration-200 hover:shadow-md hover:border-[#0078d4]/60 dark:hover:border-[#58a6ff]/60 hover:-translate-y-0.5"
+            style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)"
+          >
+            <h4 class="text-sm font-bold" style="color:var(--c4u-text,#0e1726)">{r.label}</h4>
+            <span class="mt-auto pt-3 border-t text-[11px] font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline inline-flex items-center gap-1" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+              <span>Open Converter</span>
+              <span aria-hidden="true">&rarr;</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
 </MainLayout>
 
 <script>

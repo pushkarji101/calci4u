@@ -1,8 +1,2 @@
-declare global {
-  interface Window {
-    dataLayer: unknown[];
-    gtag: (...args: unknown[]) => void;
-  }
-}
-
+// No third-party analytics globals are declared: Calci4U loads no tracking scripts.
 export {};

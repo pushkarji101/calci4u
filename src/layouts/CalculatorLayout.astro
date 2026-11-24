@@ -8,9 +8,10 @@ import { getCategoryById } from '../data/categories';
 
 interface Props {
   calculator: Calculator;
+  title?: string;
+  description?: string;
 }
-
-const { calculator } = Astro.props;
+const { calculator, title, description } = Astro.props;
 const category = getCategoryById(calculator.categoryId);
 const ogImage = category?.ogImage || 'https://calci4u.com/og-image.svg';
 
@@ -52,8 +53,8 @@ const webAppSchema = {
 ---
 
 <MainLayout
-  title={`${calculator.title} Online – Calculate Instantly | Calci4U`}
-  description={`${calculator.shortDescription} Includes step-by-step formula, concrete example calculation, and frequently asked questions.`}
+  title={title || `${calculator.title} Online – Calculate Instantly | Calci4U`}
+  description={description || `${calculator.shortDescription} Includes step-by-step formula, concrete example calculation, and frequently asked questions.`}
   canonicalPath={`/calculators/${calculator.slug}/`}
   ogImage={ogImage}
   ogType="website"
@@ -146,16 +147,26 @@ const webAppSchema = {
 
   <!-- 10. Related Calculators -->
   <RelatedCalculators relatedSlugs={calculator.relatedCalculatorSlugs} />
+
+  <slot name="extra-content" />
   <script define:vars={{ slug: calculator.slug }}>
     (function () {
       try {
         const KEY = 'calci4u_recent';
         const MAX = 6;
-        let list = JSON.parse(localStorage.getItem(KEY) || '[]');
-        list = list.filter((s) => s !== slug);
-        list.unshift(slug);
-        list = list.slice(0, MAX);
-        localStorage.setItem(KEY, JSON.stringify(list));
+        const stored = JSON.parse(localStorage.getItem(KEY) || '[]');
+        const history = Array.isArray(stored) ? stored : [];
+        const seen = new Set([slug]);
+        const next = [slug];
+
+        for (let i = 0; i < history.length && next.length < MAX; i++) {
+          const value = history[i];
+          if (typeof value !== 'string' || seen.has(value)) continue;
+          seen.add(value);
+          next.push(value);
+        }
+
+        localStorage.setItem(KEY, JSON.stringify(next.slice(0, MAX)));
       } catch (e) {}
     })();
   </script>

@@ -6,12 +6,14 @@ export interface UnitConverterState {
   fromKey: string;
   toKey: string;
   value: number;
+  precision: number;
 }
 
 export function initUnitConverter(container: HTMLElement): void {
   const categoryKey = container.dataset.category ?? '';
   const initialFromKey = container.dataset.from ?? '';
   const initialToKey = container.dataset.to ?? '';
+  const initialPrecision = Number(container.dataset.precision ?? '6');
 
   const category = getUnitCategory(categoryKey);
   if (!category) return;
@@ -19,10 +21,12 @@ export function initUnitConverter(container: HTMLElement): void {
 
   const form = container.querySelector('form') as HTMLFormElement | null;
   const valueInput = container.querySelector('[name="value"]') as HTMLInputElement | null;
+  const precisionSelect = container.querySelector('[name="precision"]') as HTMLSelectElement | null;
   const fromSelect = container.querySelector('[name="fromUnit"]') as HTMLSelectElement | null;
   const toSelect = container.querySelector('[name="toUnit"]') as HTMLSelectElement | null;
   const swapBtn = container.querySelector('#swap-btn') as HTMLButtonElement | null;
   const swapIcon = container.querySelector('.c4u-swap-icon') as HTMLElement | null;
+  const resetBtn = container.querySelector('[data-reset-btn]') as HTMLButtonElement | null;
   const validationMsg = container.querySelector('#validation-msg') as HTMLElement | null;
 
   const outputElem = container.querySelector('#primary-output') as HTMLElement | null;
@@ -33,20 +37,37 @@ export function initUnitConverter(container: HTMLElement): void {
   const stepsList = container.querySelector('#calculation-steps-list') as HTMLElement | null;
   const copyBtn = container.querySelector('[data-copy-btn]') as HTMLButtonElement | null;
 
-  // Formula display on the page (if present)
   const formulaDisplay = document.querySelector('#formula-display') as HTMLElement | null;
   const quickValueBtns = container.querySelectorAll<HTMLButtonElement>('[data-quick-value]');
 
   if (!form || !valueInput || !fromSelect || !toSelect || !outputElem) return;
 
+  const defaultValue = Number(valueInput.dataset.defaultValue ?? valueInput.value ?? '0');
+
+  function createOption(value: string, label: string, selected: boolean): HTMLOptionElement {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = label;
+    option.selected = selected;
+    return option;
+  }
+
   // Ensure options are populated if empty
   if (fromSelect.options.length === 0 || toSelect.options.length === 0) {
-    fromSelect.innerHTML = units
-      .map((u) => `<option value="${u.key}" ${u.key === initialFromKey ? 'selected' : ''}>${u.label} (${u.symbol})</option>`)
-      .join('');
-    toSelect.innerHTML = units
-      .map((u) => `<option value="${u.key}" ${u.key === initialToKey ? 'selected' : ''}>${u.label} (${u.symbol})</option>`)
-      .join('');
+    fromSelect.replaceChildren(
+      ...units.map((u) => createOption(u.key, `${u.label} (${u.symbol})`, u.key === initialFromKey))
+    );
+    toSelect.replaceChildren(
+      ...units.map((u) => createOption(u.key, `${u.label} (${u.symbol})`, u.key === initialToKey))
+    );
+  }
+  if (precisionSelect && precisionSelect.options.length === 0) {
+    precisionSelect.replaceChildren(
+      ...[0, 1, 2, 3, 4, 6, 8].map((p) =>
+        createOption(String(p), p === 0 ? 'Whole number' : `${p} decimal place${p !== 1 ? 's' : ''}`, p === initialPrecision)
+      )
+    );
+    precisionSelect.value = String(initialPrecision);
   }
 
   function getState(): UnitConverterState {
@@ -57,7 +78,8 @@ export function initUnitConverter(container: HTMLElement): void {
       categoryKey: activeCategoryKey,
       fromKey: fromSelect!.value,
       toKey: toSelect!.value,
-      value: Number.isFinite(parsed) ? parsed : 0
+      value: Number.isFinite(parsed) ? parsed : 0,
+      precision: precisionSelect ? Number(precisionSelect.value) : initialPrecision
     };
   }
 
@@ -76,19 +98,20 @@ export function initUnitConverter(container: HTMLElement): void {
 
   function render(fromUnit: ConversionUnit, toUnit: ConversionUnit, state: UnitConverterState): void {
     const res = convertUnit(state.value, fromUnit, toUnit);
+    const p = state.precision;
 
     // Validation warning for negative values in non-temperature categories
     if (validationMsg) {
       if (state.value < 0 && state.categoryKey !== 'temperature') {
-        validationMsg.textContent = 'Negative values are invalid for this unit';
+        validationMsg.textContent = 'Area cannot be negative';
         validationMsg.classList.remove('hidden');
       } else {
         validationMsg.classList.add('hidden');
       }
     }
 
-    // Main converted number
-    outputElem!.textContent = formatNumber(res.result);
+    // Main converted number (respects precision)
+    outputElem!.textContent = formatNumber(res.result, p);
 
     // Destination unit label & symbol
     if (labelElem) {
@@ -100,30 +123,50 @@ export function initUnitConverter(container: HTMLElement): void {
 
     // Original value tag
     if (originalTag) {
-      originalTag.textContent = `${formatNumber(res.fromValue)} ${res.fromSymbol}`;
+      originalTag.textContent = `${formatNumber(res.fromValue, p)} ${res.fromSymbol}`;
     }
 
-    // Summary breakdown
+    // Summary breakdown (converted value respects precision)
     if (breakdownList) {
-      breakdownList.innerHTML = res.breakdown
-        .map(
-          (b) => `
-        <div class="flex justify-between items-center py-1 border-b last:border-b-0 text-xs" style="border-color:var(--c4u-border,#e2e8f0)">
-          <span style="color:var(--c4u-text-muted,#616161)">${b.label}:</span>
-          <span class="${b.highlight ? 'font-bold text-[#0078d4] dark:text-[#58a6ff] font-mono text-sm' : 'font-bold font-mono'}" style="${b.highlight ? '' : 'color:var(--c4u-text-dark,#0e1726)'}">
-            ${b.value}
-          </span>
-        </div>
-      `
-        )
-        .join('');
+      breakdownList.replaceChildren(
+        ...res.breakdown.map((b) => {
+          const parts = String(b.value).split(/(\s+)/);
+          const leadNum = Number(parts[0]);
+          const formatted = Number.isFinite(leadNum) && b.label === 'Converted Value'
+            ? formatNumber(leadNum, p) + parts.slice(1).join('')
+            : b.value;
+
+          const row = document.createElement('div');
+          row.className = 'flex justify-between items-center py-1 border-b last:border-b-0 text-xs';
+          row.style.borderColor = 'var(--c4u-border,#e2e8f0)';
+
+          const name = document.createElement('span');
+          name.style.color = 'var(--c4u-text-muted,#616161)';
+          name.textContent = `${b.label}:`;
+
+          const value = document.createElement('span');
+          value.className = b.highlight
+            ? 'font-bold text-[#0078d4] dark:text-[#58a6ff] font-mono text-sm'
+            : 'font-bold font-mono';
+          if (!b.highlight) value.style.color = 'var(--c4u-text-dark,#0e1726)';
+          value.textContent = formatted;
+
+          row.append(name, value);
+          return row;
+        })
+      );
     }
 
     // Step-by-step list
     if (stepsList) {
-      stepsList.innerHTML = res.steps
-        .map((s) => `<li class="leading-relaxed">${s}</li>`)
-        .join('');
+      stepsList.replaceChildren(
+        ...res.steps.map((s) => {
+          const item = document.createElement('li');
+          item.className = 'leading-relaxed';
+          item.textContent = s;
+          return item;
+        })
+      );
     }
 
     // Dynamic Formula container (e.g. on [category] / [conversion] pages)
@@ -133,7 +176,7 @@ export function initUnitConverter(container: HTMLElement): void {
 
     // Update Copy Button payload
     if (copyBtn) {
-      const copyPayload = `${formatNumber(res.fromValue)} ${res.fromSymbol} = ${formatNumber(res.result)} ${res.toSymbol}`;
+      const copyPayload = `${formatNumber(res.fromValue, p)} ${res.fromSymbol} = ${formatNumber(res.result, p)} ${res.toSymbol}`;
       copyBtn.setAttribute('data-copy-text', copyPayload);
     }
 
@@ -159,6 +202,11 @@ export function initUnitConverter(container: HTMLElement): void {
     });
   });
 
+  // Precision selector
+  if (precisionSelect) {
+    precisionSelect.addEventListener('change', calculate);
+  }
+
   // Input & Select events
   form.addEventListener('input', calculate);
   valueInput.addEventListener('input', calculate);
@@ -182,8 +230,16 @@ export function initUnitConverter(container: HTMLElement): void {
     });
   }
 
+  // Reset button
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      valueInput!.value = String(defaultValue);
+      if (precisionSelect) precisionSelect.value = String(initialPrecision);
+      calculate();
+    });
+  }
+
   // Guard against duplicate listener attachment when re-initialised
-  // (e.g. homepage category tab switcher re-initing the converter).
   if (container.dataset.ucInit === 'true') {
     calculate();
     return;

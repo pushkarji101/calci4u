@@ -15,10 +15,10 @@ const { calculatorId, inputs } = Astro.props;
       <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">1</span>
       <span>Input Parameters</span>
     </h2>
-    <span class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">All fields validated</span>
+    <span class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">Validated before calculation</span>
   </div>
 
-  <form id={`form-${calculatorId}`} class="space-y-3 sm:space-y-4" novalidate>
+  <form id={`form-${calculatorId}`} class="space-y-3 sm:space-y-4" autocomplete="off">
     {inputs.map((input) => (
       <div>
         <div class="flex justify-between items-center mb-1">
@@ -38,6 +38,9 @@ const { calculatorId, inputs } = Astro.props;
             name={input.name}
             class="c4u-select w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200 cursor-pointer"
             style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+            autocomplete="off"
+            aria-describedby={`error-${input.name}`}
+            aria-invalid="false"
           >
             {input.options?.map((opt) => (
               <option value={opt.value} selected={String(opt.value) === String(input.defaultValue)}>
@@ -54,10 +57,13 @@ const { calculatorId, inputs } = Astro.props;
               value={input.defaultValue}
               min={input.min}
               max={input.max}
-              step={input.step}
+              step="any"
+              required={input.defaultValue !== ''}
+              autocomplete="off"
               class="c4u-input w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200"
               style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
-              aria-describedby={input.helpText ? `help-${input.name}` : undefined}
+              aria-describedby={[input.helpText ? `help-${input.name}` : null, `error-${input.name}`].filter(Boolean).join(' ')}
+              aria-invalid="false"
             />
           </div>
         )}
@@ -67,6 +73,7 @@ const { calculatorId, inputs } = Astro.props;
             {input.helpText}
           </p>
         )}
+        <p id={`error-${input.name}`} class="hidden mt-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400" role="alert" aria-live="polite"></p>
       </div>
     ))}
 

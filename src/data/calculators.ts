@@ -897,6 +897,26 @@ export const calculators: Calculator[] = [
       {
         question: 'Do component weights need to add to 100%?',
         answer: 'For a complete course grade, yes. If your components sum to less than 100%, the result reflects only the graded portion completed so far.'
+      },
+      {
+        question: 'What if the required exam score exceeds 100%?',
+        answer: 'If the calculation returns over 100%, it means the target grade is mathematically impossible without extra credit.'
+      },
+      {
+        question: 'Can I use this for unweighted grades?',
+        answer: 'Yes. Give every component the same weight (for example 1:1) to compute a simple average.'
+      },
+      {
+        question: 'How do I enter a missing or upcoming assignment?',
+        answer: 'Only enter completed components. The remaining weight is used to compute the score needed on future work.'
+      },
+      {
+        question: 'Does this support dropped lowest scores?',
+        answer: 'No. Manually exclude dropped scores from your entries.'
+      },
+      {
+        question: 'Is my data saved?',
+        answer: 'Calculations run in your browser; nothing is uploaded.'
       }
     ]
   },
@@ -3118,5 +3138,9 @@ export function getRecentlyAddedCalculators(): Calculator[] {
 }
 
 export function getRecommendedCalculators(): Calculator[] {
-  return calculators.filter(c => c.isRecommended);
+  const recommended = calculators.filter(c => c.isRecommended);
+  return [
+    ...recommended.filter(c => !c.isPopular),
+    ...recommended.filter(c => c.isPopular)
+  ];
 }

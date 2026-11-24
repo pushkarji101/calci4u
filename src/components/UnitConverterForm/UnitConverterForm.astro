@@ -5,24 +5,41 @@ interface Props {
   fromKey: string;
   toKey: string;
   defaultValue?: number | string;
+  precision?: number;
 }
 
-const { categoryKey, units, fromKey, toKey, defaultValue = 10 } = Astro.props;
+const { categoryKey, units, fromKey, toKey, defaultValue = 10, precision = 6 } = Astro.props;
+
+const presets = [
+  { label: '1', value: '1' },
+  { label: '10', value: '10' },
+  { label: '25', value: '25' },
+  { label: '50', value: '50' },
+  { label: '100', value: '100' },
+  { label: '250', value: '250' },
+  { label: '500', value: '500' },
+  { label: '1,000', value: '1000' }
+];
+
+const precisionOptions = [0, 1, 2, 3, 4, 6, 8];
 ---
 
-<div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm h-full flex flex-col justify-between" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+<div class="c4u-panel rounded-xl border p-4 sm:p-5 shadow-[0_1px_2px_rgba(14,23,38,0.04)] h-full flex flex-col justify-between" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
   <div>
     <!-- Panel Header -->
-    <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <div class="flex items-center justify-between pb-3 border-b mb-4" style="border-color:var(--c4u-border-muted,#f1f5f9)">
       <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-        <span class="w-6 h-6 rounded-full text-[#0078d4] dark:text-[#58a6ff] flex items-center justify-center text-xs font-extrabold" style="background-color:var(--c4u-step-bg,#eff6fc)">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)">
           1
         </span>
         <span>Enter Value & Select Units</span>
       </h2>
+      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)">
+        Live
+      </span>
     </div>
 
-    <form id={`form-${categoryKey}`} class="space-y-4" novalidate onsubmit="return false;">
+    <form id={`form-${categoryKey}`} class="space-y-4 sm:space-y-5" novalidate onsubmit="return false;">
       <!-- Value to Convert -->
       <div>
         <div class="flex justify-between items-center mb-1.5">
@@ -30,7 +47,7 @@ const { categoryKey, units, fromKey, toKey, defaultValue = 10 } = Astro.props;
             Value to Convert
           </label>
           <span id="validation-msg" class="hidden text-xs font-semibold text-amber-600 dark:text-amber-400" role="alert">
-            Values cannot be negative for this unit
+            Value cannot be negative
           </span>
         </div>
 
@@ -40,7 +57,9 @@ const { categoryKey, units, fromKey, toKey, defaultValue = 10 } = Astro.props;
             id={`input-value-${categoryKey}`}
             name="value"
             value={defaultValue}
+            data-default-value={defaultValue}
             step="any"
+            min="0"
             autocomplete="off"
             placeholder="Enter a number..."
             class="c4u-input w-full px-3.5 py-2.5 text-base sm:text-lg font-mono font-bold border rounded-[8px] focus:ring-2 focus:ring-[#0078d4]/30 focus:border-[#0078d4] focus:outline-none transition-all duration-200"
@@ -51,19 +70,14 @@ const { categoryKey, units, fromKey, toKey, defaultValue = 10 } = Astro.props;
 
         <!-- Quick Value Buttons -->
         <div class="flex items-center gap-1.5 sm:gap-2 mt-2.5 flex-wrap" id={`quick-values-${categoryKey}`}>
-          <span class="text-[11px] font-semibold text-muted mr-1" style="color:var(--c4u-text-muted,#616161)">
+          <span class="text-[11px] font-semibold mr-1" style="color:var(--c4u-text-muted,#616161)">
             Presets:
           </span>
-          {[
-            { label: '1', value: '1' },
-            { label: '10', value: '10' },
-            { label: '100', value: '100' },
-            { label: '1,000', value: '1000' }
-          ].map((q) => (
+          {presets.map((q) => (
             <button
               type="button"
               data-quick-value={q.value}
-              class={`c4u-quick-value px-2.5 py-1 text-xs font-semibold rounded-[6px] border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0078d4] ${
+              class={`c4u-quick-value px-2.5 py-1.2 text-xs font-semibold rounded-[6px] border transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0078d4] ${
                 String(defaultValue) === q.value
                   ? 'border-[#0078d4] bg-[#eff6fc] text-[#0078d4] dark:bg-[#132030] dark:text-[#58a6ff] dark:border-[#58a6ff]'
                   : ''
@@ -75,6 +89,30 @@ const { categoryKey, units, fromKey, toKey, defaultValue = 10 } = Astro.props;
             </button>
           ))}
         </div>
+      </div>
+
+      <!-- Precision Selector -->
+      <div>
+        <div class="flex justify-between items-center mb-1.5">
+          <label for={`input-precision-${categoryKey}`} class="text-xs sm:text-sm font-semibold" style="color:var(--c4u-text-dark,#262626)">
+            Decimal Precision
+          </label>
+          <span class="text-[11px] font-semibold" style="color:var(--c4u-text-muted,#616161)">
+            {precision} decimal{precision !== 1 ? 's' : ''}
+          </span>
+        </div>
+        <select
+          id={`input-precision-${categoryKey}`}
+          name="precision"
+          class="c4u-select w-full px-3 py-2.5 text-sm font-medium border rounded-[8px] focus:ring-2 focus:ring-[#0078d4]/30 focus:border-[#0078d4] focus:outline-none transition-all cursor-pointer appearance-none pr-9"
+          style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+        >
+          {precisionOptions.map((p) => (
+            <option value={p} selected={p === precision}>
+              {p === 0 ? 'Whole number' : `${p} decimal place${p !== 1 ? 's' : ''}`}
+            </option>
+          ))}
+        </select>
       </div>
 
       <!-- Unit Selectors & Swap -->
@@ -119,7 +157,7 @@ const { categoryKey, units, fromKey, toKey, defaultValue = 10 } = Astro.props;
               <svg class="w-4 h-4 transition-transform duration-300 c4u-swap-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
               </svg>
-              <span class="sm:hidden">Swap Units</span>
+              <span class="sr-only sm:hidden">Swap Units</span>
             </button>
           </div>
 
@@ -158,3 +196,16 @@ const { categoryKey, units, fromKey, toKey, defaultValue = 10 } = Astro.props;
     <span>High Precision Engine</span>
   </div>
 </div>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+</style>

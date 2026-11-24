@@ -1,5 +1,6 @@
 ---
 import { calculators } from '../../data/calculators';
+import { categories } from '../../data/categories';
 
 interface Props {
   currentPath?: string;
@@ -13,16 +14,23 @@ const navLinks = [
   { href: '/categories/', label: 'Categories', active: currentPath.startsWith('/categories') },
   { href: '/unit-converter/', label: 'Unit Converter', active: currentPath.startsWith('/unit-converter') }
 ];
+
+const categoryLinks = categories.map(cat => ({
+  href: `/categories/${cat.slug}/`,
+  label: cat.shortTitle,
+  icon: cat.icon,
+  active: currentPath.startsWith(`/categories/${cat.slug}`)
+}));
 ---
 
 <header class="c4u-header sticky top-0 z-50 backdrop-blur-md border-b shadow-[0_1px_2px_rgba(14,23,38,0.04)]" style="background-color:var(--c4u-nav-bg,rgba(255,255,255,0.90));border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))">
-  <!-- 3-column grid keeps the nav truly centered between logo and CTA -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-4">
+    <div class="h-16 flex items-center justify-between gap-2">
+
       <!-- Brand Logo -->
       <a
         href="/"
-        class="flex items-center gap-2.5 group justify-self-start col-start-1 rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#0078d4]"
+        class="flex items-center gap-2.5 group flex-shrink-0 rounded-[8px] focus-visible:outline-2 focus-visible:outline-[#0078d4]"
         aria-label="Calci4U Home - Calculate Anything. Made Simple."
       >
         <img src="/favicon.svg" alt="Calci4U logo" class="w-9 h-9 rounded-[8px] shadow-sm" width="36" height="36" />
@@ -36,8 +44,8 @@ const navLinks = [
         </div>
       </a>
 
-      <!-- Desktop Navigation (centered) -->
-      <nav class="hidden md:flex items-center justify-center gap-1.5 col-start-2" aria-label="Main Navigation">
+      <!-- Desktop Navigation (1024px and above) -->
+      <nav class="hidden lg:flex items-center justify-center gap-1" aria-label="Main Navigation">
         {navLinks.map((link) => (
           <a
             href={link.href}
@@ -57,10 +65,10 @@ const navLinks = [
       </nav>
 
       <!-- Header Actions -->
-      <div class="justify-self-end col-start-3 flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-shrink-0">
         <a
           href="/calculators/"
-          class="hidden md:inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 py-2.5 text-[14px] font-semibold text-white bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] rounded-[8px] shadow-sm hover:shadow-md hover:-translate-y-px active:translate-y-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+          class="hidden lg:inline-flex items-center justify-center gap-1.5 min-h-[42px] px-5 py-2.5 text-[14px] font-semibold text-white bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] rounded-[8px] shadow-sm hover:shadow-md hover:-translate-y-px active:translate-y-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
         >
           <span>Explore {calculators.length}+ Tools</span>
         </a>
@@ -101,18 +109,26 @@ const navLinks = [
           </button>
         </div>
 
-        <!-- Mobile menu toggle: pill button matching the theme switcher -->
+        <!-- Mobile menu toggle (below 1024px) -->
         <button
           type="button"
           id="nav-mobile-toggle"
-          class="c4u-menu-toggle md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+          class="c4u-menu-toggle lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
           aria-expanded="false"
           aria-controls="mobile-nav-menu"
           aria-label="Open navigation menu"
         >
           <span class="c4u-menu-icon" aria-hidden="true">
-            <span class="c4u-menu-icon-closed">☰</span>
-            <span class="c4u-menu-icon-open">✕</span>
+            <span class="c4u-menu-icon-closed">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </span>
+            <span class="c4u-menu-icon-open">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </span>
           </span>
           <span class="c4u-menu-label">Menu</span>
         </button>
@@ -120,75 +136,229 @@ const navLinks = [
     </div>
   </div>
 
-  <!-- Mobile Navigation Panel -->
-  <div id="mobile-nav-menu" class="c4u-nav-panel md:hidden hidden absolute top-full inset-x-0 border-b shadow-[0_8px_24px_rgba(14,23,38,0.08)]" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-1" aria-label="Mobile Navigation">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          class={`block px-3.5 py-2.5 text-[15px] rounded-[8px] transition-colors duration-200 ${
-            link.active
-              ? 'bg-blue-50 text-[#0078d4] font-semibold'
-              : 'font-medium'
-          }`}
-          style={link.active
-            ? 'background-color:var(--c4u-step-bg,#eff6fc);color:#0078d4'
-            : 'color:var(--c4u-text-muted,#616161)'}
-          aria-current={link.active ? 'page' : undefined}
-        >
-          {link.label}
-        </a>
-      ))}
-      <a
-        href="/calculators/"
-        class="block mt-2 px-4 py-3 text-center text-[14px] font-semibold text-white bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-nav-backdrop" class="c4u-nav-backdrop fixed inset-0 z-40 hidden" aria-hidden="true"></div>
+
+  <div
+    id="mobile-nav-menu"
+    class="c4u-nav-drawer fixed top-0 right-0 bottom-0 z-50 w-full max-w-sm border-l shadow-2xl hidden"
+    style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navigation menu"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-4 py-4 border-b" style="border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))">
+      <span class="text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Menu</span>
+      <button
+        type="button"
+        id="nav-drawer-close"
+        class="c4u-drawer-close inline-flex items-center justify-center w-10 h-10 rounded-[8px] hover:bg-[var(--c4u-bg-muted,#f1f5f9)] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+        aria-label="Close navigation menu"
       >
-        Explore {calculators.length}+ Tools
-      </a>
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Content -->
+    <nav class="flex-1 overflow-y-auto px-4 py-4 space-y-6" aria-label="Mobile Navigation">
+      <!-- Main Navigation Links -->
+      <div class="space-y-1">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class={`block px-4 py-3 text-[15px] rounded-[8px] transition-colors duration-200 ${
+              link.active
+                ? 'bg-blue-50 text-[#0078d4] font-semibold'
+                : 'font-medium'
+            }`}
+            style={link.active
+              ? 'background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)'
+              : 'color:var(--c4u-text-muted,#616161)'}
+            aria-current={link.active ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Category Links -->
+      <div class="space-y-2">
+        <h2 class="px-4 text-xs font-semibold tracking-wider uppercase" style="color:var(--c4u-text-muted,#616161)">Categories</h2>
+        <div class="space-y-1">
+          {categoryLinks.map((link) => (
+            <a
+              href={link.href}
+              class={`flex items-center gap-3 px-4 py-3 text-[15px] rounded-[8px] transition-colors duration-200 ${
+                link.active
+                  ? 'bg-blue-50 text-[#0078d4] font-semibold'
+                  : 'font-medium'
+              }`}
+              style={link.active
+                ? 'background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)'
+                : 'color:var(--c4u-text-muted,#616161)'}
+              aria-current={link.active ? 'page' : undefined}
+            >
+              <span class="text-lg" aria-hidden="true">{link.icon}</span>
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="pt-2">
+        <a
+          href="/calculators/"
+          class="flex items-center justify-center gap-1.5 w-full min-h-[48px] px-5 py-3 text-[14px] font-semibold text-white bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+        >
+          <span>Explore {calculators.length}+ Tools</span>
+        </a>
+      </div>
     </nav>
   </div>
 </header>
 
 <script is:inline>
   (function () {
-    /* ---- Mobile nav toggle ---- */
+    /* ---- Mobile nav drawer ---- */
     const toggle = document.getElementById('nav-mobile-toggle');
     const menu = document.getElementById('mobile-nav-menu');
+    const backdrop = document.getElementById('mobile-nav-backdrop');
+    const closeBtn = document.getElementById('nav-drawer-close');
+
     if (!toggle || !menu) return;
 
-    function setOpen(open) {
-      if (open) {
-        menu.classList.remove('hidden');
-        /* Force reflow so the entrance transition plays */
-        void menu.offsetHeight;
-        menu.classList.add('c4u-nav-open');
-      } else {
-        menu.classList.remove('c4u-nav-open');
-        setTimeout(() => menu.classList.add('hidden'), 180);
+    let scrollPosition = 0;
+    let previousFocus = null;
+
+    const desktopQuery = window.matchMedia('(min-width: 1024px)');
+
+    function openDrawer() {
+      // Never open the mobile drawer at desktop breakpoints
+      if (desktopQuery.matches) return;
+
+      previousFocus = document.activeElement;
+      scrollPosition = window.scrollY;
+
+      // Show elements
+      menu.classList.remove('hidden');
+      if (backdrop) backdrop.classList.remove('hidden');
+
+      // Force reflow for animation
+      void menu.offsetHeight;
+
+      // Trigger animations
+      menu.classList.add('c4u-drawer-open');
+      if (backdrop) backdrop.classList.add('c4u-backdrop-open');
+
+      // Update toggle state
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close navigation menu');
+
+      // Prevent background scrolling
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollPosition}px`;
+      document.body.style.width = '100%';
+
+      // Focus the close button
+      if (closeBtn) {
+        setTimeout(() => closeBtn.focus(), 50);
       }
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
     }
 
+    function closeDrawer() {
+      // Remove animations
+      menu.classList.remove('c4u-drawer-open');
+      if (backdrop) backdrop.classList.remove('c4u-backdrop-open');
+
+      // Wait for animation before hiding
+      setTimeout(() => {
+        menu.classList.add('hidden');
+        if (backdrop) backdrop.classList.add('hidden');
+      }, 300);
+
+      // Update toggle state
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+
+      // Restore scrolling
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      window.scrollTo(0, scrollPosition);
+
+      // Restore focus
+      if (previousFocus) {
+        previousFocus.focus();
+      }
+    }
+
+    function isOpen() {
+      return !menu.classList.contains('hidden');
+    }
+
+    // Toggle button click
     toggle.addEventListener('click', () => {
-      setOpen(menu.classList.contains('hidden'));
+      if (isOpen()) {
+        closeDrawer();
+      } else {
+        openDrawer();
+      }
     });
 
+    // Close button click
+    if (closeBtn) {
+      closeBtn.addEventListener('click', closeDrawer);
+    }
+
+    // Backdrop click
+    if (backdrop) {
+      backdrop.addEventListener('click', closeDrawer);
+    }
+
+    // Close on link click
     menu.addEventListener('click', (e) => {
-      if (e.target.closest('a')) setOpen(false);
+      if (e.target.closest('a')) {
+        closeDrawer();
+      }
     });
 
+    // Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
-        setOpen(false);
+      if (e.key === 'Escape' && isOpen()) {
+        closeDrawer();
         toggle.focus();
       }
     });
 
-    const desktopQuery = window.matchMedia('(min-width: 768px)');
+    // Focus trap: keep Tab within the drawer
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !isOpen()) return;
+
+      const focusable = menu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Close drawer on resize to desktop
     if (typeof desktopQuery.addEventListener === 'function') {
       desktopQuery.addEventListener('change', (e) => {
-        if (e.matches) setOpen(false);
+        if (e.matches && isOpen()) {
+          closeDrawer();
+        }
       });
     }
 
@@ -207,9 +377,6 @@ const navLinks = [
       if (segDark)  segDark.setAttribute('aria-pressed', String(dark));
     }
 
-    /* User-initiated switch: briefly enable the global
-       `dark-transitioning` class so every element (including ones
-       styled via inline CSS variables) fades to the new palette. */
     function switchTheme(dark) {
       if (html.classList.contains('dark') === dark) return;
       if (!reduceMotion.matches) {
@@ -220,13 +387,11 @@ const navLinks = [
       applyTheme(dark);
     }
 
-    /* Sync the segmented control to the current state on page load */
     applyTheme(html.classList.contains('dark'));
 
     if (segLight) segLight.addEventListener('click', () => switchTheme(false));
     if (segDark)  segDark.addEventListener('click', () => switchTheme(true));
 
-    /* Arrow keys move focus and switch, like a native segmented control */
     if (themeSwitch) {
       themeSwitch.addEventListener('keydown', (e) => {
         if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -238,7 +403,6 @@ const navLinks = [
       });
     }
 
-    /* React to OS preference changes when no saved preference */
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
       try {
         if (!localStorage.getItem('c4u-theme')) applyTheme(e.matches);

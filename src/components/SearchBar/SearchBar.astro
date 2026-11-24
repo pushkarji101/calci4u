@@ -112,6 +112,13 @@ const {
       return indexPromise;
     }
 
+    function createSpan(className, text) {
+      const span = document.createElement('span');
+      span.className = className;
+      span.textContent = text;
+      return span;
+    }
+
     function renderResults(query, category) {
       if (!query || query.trim().length === 0) {
         resultsDropdown.classList.add('hidden');
@@ -127,34 +134,58 @@ const {
       }).slice(0, 7);
 
       if (filtered.length === 0) {
-        resultsList.innerHTML = `
-          <div class="p-4 text-center text-xs text-gray-500">
-            No calculators found for "<span class="font-semibold text-gray-700">${query}</span>". Try another term like <em>EMI</em>, <em>BMI</em>, or <em>Percentage</em>.
-          </div>
-        `;
+        const empty = document.createElement('div');
+        empty.className = 'p-4 text-center text-xs text-gray-500';
+        empty.append(
+          document.createTextNode('No calculators found for "'),
+          createSpan('font-semibold text-gray-700', query),
+          document.createTextNode('". Try another term like ')
+        );
+        ['EMI', 'BMI', 'Percentage'].forEach((term, idx) => {
+          if (idx > 0) empty.append(document.createTextNode(', '));
+          const em = document.createElement('em');
+          em.textContent = term;
+          empty.append(em);
+        });
+        empty.append(document.createTextNode('.'));
+        resultsList.replaceChildren(empty);
         resultsDropdown.classList.remove('hidden');
         searchInput.setAttribute('aria-expanded', 'true');
         return;
       }
 
-      resultsList.innerHTML = filtered.map((item, idx) => `
-        <a
-          href="/calculators/${item.slug}/"
-          class="search-result-item flex items-center justify-between p-4 transition-colors duration-150 text-left group ${idx === selectedIndex ? 'search-result-selected' : ''}"
-          style="background-color:${idx === selectedIndex ? 'var(--c4u-search-hover,rgba(239,246,255,0.70))' : 'transparent'}"
-          role="option"
-          data-index="${idx}"
-        >
-          <div class="flex-1 pr-3">
-            <div class="flex items-center gap-2">
-              <span class="text-[15px] font-semibold group-hover:text-[#0078d4] transition-colors" style="color:var(--c4u-text,#0e1726)">${item.title}</span>
-              <span class="px-2 py-0.5 text-[10px] font-medium rounded-[50px]" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)">${item.category}</span>
-            </div>
-            <p class="text-[13px] line-clamp-1 mt-0.5" style="color:var(--c4u-text-muted,#616161)">${item.desc}</p>
-          </div>
-          <span class="text-xs font-medium group-hover:text-[#0078d4]" style="color:var(--c4u-text-faint,#9ca3af)" aria-hidden="true">&rarr;</span>
-        </a>
-      `).join('');
+      const resultNodes = filtered.map((item, idx) => {
+        const link = document.createElement('a');
+        link.href = `/calculators/${encodeURIComponent(item.slug)}/`;
+        link.className = `search-result-item flex items-center justify-between p-4 transition-colors duration-150 text-left group ${idx === selectedIndex ? 'search-result-selected' : ''}`;
+        link.style.backgroundColor = idx === selectedIndex ? 'var(--c4u-search-hover,rgba(239,246,255,0.70))' : 'transparent';
+        link.setAttribute('role', 'option');
+        link.dataset.index = String(idx);
+
+        const body = document.createElement('div');
+        body.className = 'flex-1 pr-3';
+        const titleRow = document.createElement('div');
+        titleRow.className = 'flex items-center gap-2';
+        const title = createSpan('text-[15px] font-semibold group-hover:text-[#0078d4] transition-colors', item.title);
+        title.style.color = 'var(--c4u-text,#0e1726)';
+        const category = createSpan('px-2 py-0.5 text-[10px] font-medium rounded-[50px]', item.category);
+        category.style.backgroundColor = 'var(--c4u-bg-muted,#f1f5f9)';
+        category.style.color = 'var(--c4u-text-muted,#616161)';
+        titleRow.append(title, category);
+
+        const desc = document.createElement('p');
+        desc.className = 'text-[13px] line-clamp-1 mt-0.5';
+        desc.style.color = 'var(--c4u-text-muted,#616161)';
+        desc.textContent = item.desc;
+        body.append(titleRow, desc);
+
+        const arrow = createSpan('text-xs font-medium group-hover:text-[#0078d4]', '→');
+        arrow.style.color = 'var(--c4u-text-faint,#9ca3af)';
+        arrow.setAttribute('aria-hidden', 'true');
+        link.append(body, arrow);
+        return link;
+      });
+      resultsList.replaceChildren(...resultNodes);
 
       resultsDropdown.classList.remove('hidden');
       searchInput.setAttribute('aria-expanded', 'true');

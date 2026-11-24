@@ -7,32 +7,35 @@ interface Props {
   categoryKey: string;
   result: ConversionResult;
   toSymbol: string;
+  conversionFactor?: string;
+  reverseFactor?: string;
+  resetValue?: number | string;
 }
 
-const { categoryKey, result, toSymbol } = Astro.props;
+const { categoryKey, result, toSymbol, conversionFactor, reverseFactor, resetValue = 1 } = Astro.props;
 ---
 
-<div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm flex flex-col justify-between h-full" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+<div class="c4u-panel rounded-xl border p-4 sm:p-5 shadow-[0_1px_2px_rgba(14,23,38,0.04)] flex flex-col justify-between h-full" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
   <div>
     <!-- Panel Header -->
-    <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <div class="flex items-center justify-between pb-3 border-b mb-4" style="border-color:var(--c4u-border-muted,#f1f5f9)">
       <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-        <span class="w-6 h-6 rounded-full text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-xs font-extrabold" style="background-color:var(--c4u-step-green-bg,#ecfdf5)">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold" style="background-color:var(--c4u-step-green-bg,#ecfdf5);color:var(--c4u-step-green,#059669)">
           2
         </span>
         <span>Conversion Result</span>
       </h2>
-      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)">
+      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)">
         Live Result
       </span>
     </div>
 
-    <div id={`result-container-${categoryKey}`} class="space-y-4" aria-live="polite">
+    <div id={`result-container-${categoryKey}`} class="space-y-3.5" aria-live="polite">
       <!-- Primary result hero block -->
       <div
         id="primary-result-block"
-        class="p-4 sm:p-6 rounded-[12px] border text-center transition-all duration-200 relative overflow-hidden"
-        style="background:linear-gradient(135deg,var(--c4u-info-box,rgba(239,246,255,0.70)),var(--c4u-bg-card,#fff));border-color:var(--c4u-info-border,rgba(191,219,254,0.70));color:var(--c4u-text,#0e1726)"
+        class="p-5 sm:p-6 rounded-xl border text-center transition-colors duration-200 relative overflow-hidden"
+        style="background:linear-gradient(135deg,var(--c4u-info-box,rgba(239,246,255,0.40)),var(--c4u-bg-card,#fff));border-color:var(--c4u-info-border,rgba(191,219,254,0.70));color:var(--c4u-text,#0e1726)"
       >
         <!-- Original vs Target Context -->
         <div class="flex items-center justify-center gap-2 mb-2 text-xs font-semibold" style="color:var(--c4u-text-muted,#616161)">
@@ -64,14 +67,33 @@ const { categoryKey, result, toSymbol } = Astro.props;
         </div>
 
         <p class="text-[11px] font-medium mt-1" style="color:var(--c4u-text-muted,#616161)">
-          Calculated with international standard conversion factor
+          Calculated with exact conversion factor
         </p>
       </div>
+
+      <!-- Conversion Factor -->
+      {conversionFactor && reverseFactor && (
+        <div class="rounded-[8px] border p-3 sm:p-4 space-y-2 text-xs sm:text-sm" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#e2e8f0)">
+          <span class="text-[10px] font-bold uppercase tracking-wider block" style="color:var(--c4u-text-faint,#71717a)">
+            Conversion Factor
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="p-2.5 rounded-[6px] border font-mono text-sm font-semibold" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text-dark,#0e1726)">
+              <span class="text-[10px] font-bold uppercase tracking-wider block text-[#0078d4] dark:text-[#58a6ff] mb-1">Forward</span>
+              {conversionFactor}
+            </div>
+            <div class="p-2.5 rounded-[6px] border font-mono text-sm font-semibold" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text-dark,#0e1726)">
+              <span class="text-[10px] font-bold uppercase tracking-wider block text-[#0078d4] dark:text-[#58a6ff] mb-1">Reverse</span>
+              {reverseFactor}
+            </div>
+          </div>
+        </div>
+      )}
 
       <!-- Breakdown Details -->
       <div class="rounded-[8px] border p-3 sm:p-4 space-y-2 text-xs" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#e2e8f0)">
         <span class="text-[10px] font-bold uppercase tracking-wider block" style="color:var(--c4u-text-faint,#71717a)">
-          Conversion Summary:
+          Conversion Summary
         </span>
         <div class="space-y-1.5" id="breakdown-list">
           {result.breakdown.map((b) => (
@@ -89,7 +111,7 @@ const { categoryKey, result, toSymbol } = Astro.props;
       <div class="pt-2" id="calculation-steps-container">
         <div class="flex items-center justify-between mb-2">
           <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-faint,#71717a)">
-            Step-by-Step Calculation:
+            Step-by-Step Calculation
           </span>
         </div>
         <ol
@@ -112,5 +134,19 @@ const { categoryKey, result, toSymbol } = Astro.props;
       label="Copy Result"
       id={`copy-btn-${categoryKey}`}
     />
+    {resetValue !== undefined && (
+      <button
+        type="button"
+        data-reset-btn
+        class="w-full sm:w-auto flex-1 min-h-[44px] px-4 py-2.5 text-xs font-bold rounded-[8px] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#0078d4] active:scale-[0.98]"
+        style="background-color:var(--c4u-bg-muted,#f1f5f9);border:1px solid var(--c4u-border,#e2e8f0);color:var(--c4u-text,#0e1726)"
+        title="Reset to default value"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Reset</span>
+      </button>
+    )}
   </div>
 </div>
