@@ -6,14 +6,42 @@ interface Props {
   currentPath?: string;
 }
 
+interface NavLink {
+  href: string;
+  label: string;
+  active: boolean;
+}
+
 const { currentPath = '/' } = Astro.props;
 
-const navLinks = [
+const navLinks: NavLink[] = [
   { href: '/', label: 'Home', active: currentPath === '/' },
-  { href: '/calculators/', label: 'All Calculators', active: currentPath.startsWith('/calculators') },
+  { href: '/calculators/', label: 'Calculators', active: currentPath.startsWith('/calculators') },
   { href: '/categories/', label: 'Categories', active: currentPath.startsWith('/categories') },
-  { href: '/unit-converter/', label: 'Unit Converter', active: currentPath.startsWith('/unit-converter') }
+  {
+    href: '/unit-converter/',
+    label: 'Unit Converter',
+    active: currentPath.startsWith('/unit-converter')
+  }
 ];
+
+const navLinkBaseClass =
+  'px-3.5 py-2 text-[15px] rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]';
+
+const navLinkActiveClass =
+  'bg-blue-50 text-[#0078d4] dark:text-[#58a6ff] font-semibold dark-nav-active';
+
+const navLinkIdleClass = 'font-medium dark-nav-link';
+
+function navLinkClass(active: boolean) {
+  return `${navLinkBaseClass} ${active ? navLinkActiveClass : navLinkIdleClass}`;
+}
+
+function navLinkStyle(active: boolean) {
+  return active
+    ? 'background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)'
+    : 'color:var(--c4u-text-muted,#616161)';
+}
 
 const categoryLinks = categories.map(cat => ({
   href: `/categories/${cat.slug}/`,
@@ -49,14 +77,8 @@ const categoryLinks = categories.map(cat => ({
         {navLinks.map((link) => (
           <a
             href={link.href}
-            class={`px-3.5 py-2 text-[15px] rounded-[8px] transition-colors duration-200 ${
-              link.active
-                ? 'bg-blue-50 text-[#0078d4] dark:text-[#58a6ff] font-semibold dark-nav-active'
-                : 'font-medium dark-nav-link'
-            }`}
-            style={link.active
-              ? 'background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)'
-              : 'color:var(--c4u-text-muted,#616161)'}
+            class={navLinkClass(link.active)}
+            style={navLinkStyle(link.active)}
             aria-current={link.active ? 'page' : undefined}
           >
             {link.label}

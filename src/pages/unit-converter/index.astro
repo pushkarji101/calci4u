@@ -432,6 +432,76 @@ const computedPopular = popularConversions.map((p) => {
     </div>
   </section>
 
+  <!-- Conversion Guide -->
+  <section id="unit-converter-guide" class="my-12 sm:my-16" aria-labelledby="unit-converter-guide-title">
+    <div class="max-w-3xl mx-auto">
+      <div class="mb-6 sm:mb-8">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#0078d4] dark:text-[#58a6ff]">Conversion Guide</span>
+        <h2 id="unit-converter-guide-title" class="mt-1 text-[20px] sm:text-[26px] font-bold tracking-tight text-balance" style="color:var(--c4u-text,#0e1726)">
+          Convert Units Quickly and Easily with Calci4U
+        </h2>
+      </div>
+
+      <div class="rounded-2xl border p-5 sm:p-7 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+        <div class="space-y-8 text-sm leading-relaxed sm:text-[15px]" style="color:var(--c4u-text-muted,#616161)">
+          <section aria-labelledby="guide-intro-title">
+            <h3 id="guide-intro-title" class="mb-2 text-base font-bold sm:text-lg" style="color:var(--c4u-text,#0e1726)">
+              Everyday Conversions Without the Manual Work
+            </h3>
+            <p>
+              Need to convert meters to feet, kilograms to pounds, Celsius to Fahrenheit, or GB to MB? Calci4U makes everyday unit conversions simple. Instead of searching for conversion formulas or calculating values manually, enter your number, select the units, and get your result instantly. Whether you are a student, professional, business owner, or simply handling everyday measurements, our free online unit converter helps you convert measurements quickly and conveniently.
+            </p>
+          </section>
+
+          <section aria-labelledby="guide-categories-title">
+            <h3 id="guide-categories-title" class="mb-2 text-base font-bold sm:text-lg" style="color:var(--c4u-text,#0e1726)">
+              Convert Different Units in One Place
+            </h3>
+            <p class="mb-3">
+              Different situations require different types of unit conversions. You might need to measure the length of a room, calculate the weight of a package, convert cooking measurements, understand internet speeds, or check available digital storage. Calci4U brings multiple conversion categories together in one place, allowing you to switch between{' '}{unitCategories.map((cat, idx) => (
+                <Fragment><a href={`/unit-converter/${cat.key}/`} class="font-semibold text-[#0078d4] hover:underline dark:text-[#58a6ff]">{cat.shortTitle}</a>{idx < unitCategories.length - 2 ? ', ' : idx === unitCategories.length - 2 ? ', and ' : ''}</Fragment>
+              ))}{' '}without visiting multiple websites.
+            </p>
+          </section>
+
+          <section aria-labelledby="guide-everyday-title">
+            <h3 id="guide-everyday-title" class="mb-2 text-base font-bold sm:text-lg" style="color:var(--c4u-text,#0e1726)">
+              Solve Everyday Measurement and Conversion Problems
+            </h3>
+            <p>
+              Unit conversions are useful in education, construction, travel, shopping, cooking, engineering, and everyday activities. Students can convert measurements while solving mathematics and physics problems. Travelers can understand distances and temperatures in unfamiliar measurement systems. Professionals can quickly convert dimensions, weights, and other measurements for their work. With Calci4U, you can handle these conversions without memorizing complicated formulas or performing repetitive manual calculations.
+            </p>
+          </section>
+
+          <section aria-labelledby="guide-systems-title">
+            <h3 id="guide-systems-title" class="mb-2 text-base font-bold sm:text-lg" style="color:var(--c4u-text,#0e1726)">
+              From Metric to Imperial: Convert Units Across Measurement Systems
+            </h3>
+            <p>
+              Different countries and industries use different measurement systems. While meters, kilometers, and kilograms are common in the metric system, feet, miles, and pounds are widely used in the imperial system. This can make comparing measurements confusing. Calci4U helps bridge this gap by providing convenient conversions between commonly used measurement units, making it easier to understand and compare values across different measurement systems.
+            </p>
+          </section>
+
+          <section aria-labelledby="guide-free-title">
+            <h3 id="guide-free-title" class="mb-2 text-base font-bold sm:text-lg" style="color:var(--c4u-text,#0e1726)">
+              A Free Online Unit Converter for Students, Professionals, and Everyday Use
+            </h3>
+            <p class="mb-4">
+              Calci4U is designed for anyone who needs quick and convenient unit conversions. Whether you are completing school assignments, working on engineering measurements, comparing product dimensions, managing digital storage, or converting everyday quantities, you can access multiple conversion tools in one place. Use the converter directly from your browser without installing additional software or creating an account.
+            </p>
+            <a
+              href="#quick-converter-heading"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0078d4] hover:underline dark:text-[#58a6ff]"
+            >
+              <span>Start converting now</span>
+              <span aria-hidden="true">&uarr;</span>
+            </a>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FAQs -->
   <section class="my-12 sm:my-16">
     <div class="mb-6 sm:mb-8 text-center max-w-2xl mx-auto">

@@ -56,6 +56,48 @@ const unitConverterIcons: Record<string, string> = {
   'time': 'clock'
 };
 
+// Homepage calculator directory — four simple, crawlable categories.
+// Every calculator and unit converter is rendered as a real <a href> in the
+// homepage HTML so search engines can discover each internal page.
+const calculatorDirectoryGroups = [
+  {
+    id: 'financial',
+    title: 'Financial Calculators',
+    icon: 'wallet',
+    categoryIds: ['finance', 'business', 'precious-metals']
+  },
+  {
+    id: 'health',
+    title: 'Health & Fitness Calculators',
+    icon: 'heart-pulse',
+    categoryIds: ['health-fitness']
+  },
+  {
+    id: 'math',
+    title: 'Math Calculators',
+    icon: 'sigma',
+    categoryIds: ['mathematics', 'education']
+  },
+  {
+    id: 'other',
+    title: 'Other Calculators & Unit Converters',
+    icon: 'repeat',
+    categoryIds: ['age-date', 'everyday-life', 'competitive-exams', 'conversions']
+  }
+];
+
+const calculatorDirectory = calculatorDirectoryGroups.map((group) => ({
+  ...group,
+  links: calculators
+    .filter((calc) => group.categoryIds.includes(calc.categoryId))
+    .map((calc) => ({ title: calc.title, href: `/calculators/${calc.slug}/` }))
+}));
+
+const directoryUnitConverterLinks = unitCategories.map((cat) => ({
+  title: cat.name,
+  href: `/unit-converter/${cat.key}/`
+}));
+
 const conciseCalculatorDescriptions: Record<string, string> = {
   'emi-calculator': 'Calculate monthly loan EMIs, total interest, and repayment schedules.',
   'loan-calculator': 'Compute loan repayment costs, interest overhead, and amortization.',
@@ -551,6 +593,50 @@ const websiteSchema = {
           ctaLabel="Open Calculator"
         />
       ))}
+    </div>
+  </section>
+
+  <!-- 6b. Calculator Directory — simple, crawlable internal links -->
+  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="calculator-directory-title">
+    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+      <h2 id="calculator-directory-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+        Explore All Calculators
+      </h2>
+      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
+        Free online calculators and unit converters for finance, health, mathematics, and everyday needs.
+      </p>
+    </div>
+
+    <div class="rounded-2xl border bg-white p-6 sm:p-8 lg:p-10 dark:bg-[#161b22]" style="border-color:var(--c4u-border,#e2e8f0)">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+        {calculatorDirectory.map((group) => (
+          <div class="min-w-0">
+            <h3 class="flex items-center gap-2 text-[15px] sm:text-base font-bold mb-3 pb-2.5 border-b" style="color:#107c41;border-color:var(--c4u-border,#e2e8f0)">
+              <Icon name={group.icon} size={18} className="shrink-0 text-[#107c41] dark:text-emerald-400" />
+              <span>{group.title}</span>
+            </h3>
+            <ul class="space-y-1.5">
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href} class="text-[13px] sm:text-sm text-[#0078d4] hover:text-[#0067b8] hover:underline transition-colors dark:text-[#58a6ff] dark:hover:text-[#79b8ff]">{link.title}</a>
+                </li>
+              ))}
+              {group.id === 'other' && (
+                <>
+                  <li class="pt-3 mt-3 border-t" style="border-color:var(--c4u-border,#e2e8f0)">
+                    <span class="text-[11px] font-bold uppercase tracking-wider" style="color:#107c41">Unit Converters</span>
+                  </li>
+                  {directoryUnitConverterLinks.map((link) => (
+                    <li>
+                      <a href={link.href} class="text-[13px] sm:text-sm text-[#0078d4] hover:text-[#0067b8] hover:underline transition-colors dark:text-[#58a6ff] dark:hover:text-[#79b8ff]">{link.title}</a>
+                    </li>
+                  ))}
+                </>
+              )}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 

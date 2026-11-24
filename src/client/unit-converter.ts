@@ -42,6 +42,12 @@ export function initUnitConverter(container: HTMLElement): void {
 
   if (!form || !valueInput || !fromSelect || !toSelect || !outputElem) return;
 
+  if (container.dataset.ucInit === 'true') {
+    calculate();
+    return;
+  }
+  container.dataset.ucInit = 'true';
+
   const defaultValue = Number(valueInput.dataset.defaultValue ?? valueInput.value ?? '0');
 
   function createOption(value: string, label: string, selected: boolean): HTMLOptionElement {
@@ -238,13 +244,6 @@ export function initUnitConverter(container: HTMLElement): void {
       calculate();
     });
   }
-
-  // Guard against duplicate listener attachment when re-initialised
-  if (container.dataset.ucInit === 'true') {
-    calculate();
-    return;
-  }
-  container.dataset.ucInit = 'true';
 
   // Initial calculation
   calculate();
