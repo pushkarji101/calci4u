@@ -1,0 +1,212 @@
+---
+import type { CgpaSemester } from '../../utils/calculations/education';
+import { CGPA_TO_PERCENTAGE_SCALES } from '../../utils/calculations/education';
+
+interface Props {
+  calculatorId: string;
+  semesters: CgpaSemester[];
+  scaleId: string;
+  cgpa?: number;
+  customMultiplier?: number;
+  singleMode?: boolean;
+}
+
+const {
+  calculatorId,
+  semesters,
+  scaleId,
+  cgpa = 8.4,
+  customMultiplier = 9.5,
+  singleMode = false
+} = Astro.props;
+
+const scale = CGPA_TO_PERCENTAGE_SCALES.find((s) => s.id === scaleId) ?? CGPA_TO_PERCENTAGE_SCALES[0];
+---
+
+<div
+  class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm"
+  style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
+  data-cgpa-form
+  data-calc-id={calculatorId}
+  data-single-mode={singleMode ? 'true' : 'false'}
+>
+  <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+      <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">1</span>
+      <span>{singleMode ? 'CGPA Value' : 'Semester GPAs'}</span>
+    </h2>
+    <span class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">{singleMode ? '10.0 scale' : 'Credits weighted'}</span>
+  </div>
+
+  <!-- Grading scale -->
+  <div class="mb-4">
+    <label for="cgpa-scale" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">
+      Grading Scale &amp; Conversion
+    </label>
+    <select
+      id="cgpa-scale"
+      class="c4u-select w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-colors duration-200 cursor-pointer"
+      style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+    >
+      {CGPA_TO_PERCENTAGE_SCALES.map((s) => (
+        <option value={s.id} selected={s.id === scale.id}>{s.label}</option>
+      ))}
+    </select>
+    <p class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">
+      CBSE/AICTE uses CGPA × 9.5. Other scales convert CGPA to a percentage of their maximum.
+    </p>
+  </div>
+
+  {singleMode ? (
+    <div class="mb-4">
+      <label for="cgpa-single-value" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">
+        Enter CGPA (on the {scale.max}.0 scale)
+      </label>
+      <input
+        id="cgpa-single-value"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        max={scale.max}
+        step="0.01"
+        value={cgpa}
+        class="c4u-input w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+        style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+      />
+      <p id="cgpa-single-hint" class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">
+        Enter a CGPA between 0 and {scale.max}.
+      </p>
+    </div>
+  ) : (
+    <>
+      <div class="mb-2 flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-faint,#9ca3af)">Semesters</span>
+        <span class="text-[11px] font-semibold" style="color:var(--c4u-text-muted,#616161)">Semester GPA · Credits</span>
+      </div>
+
+      <div id="cgpa-semesters" class="space-y-2.5">
+        {semesters.map((s, i) => (
+          <div class="cgpa-row grid grid-cols-1 sm:grid-cols-[1fr_120px_100px_40px] gap-2 items-center p-2.5 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0);background-color:var(--c4u-input-bg,rgba(249,250,251,0.55))" data-cgpa-row>
+            <div>
+              <label class="sr-only" for={`cgpa-name-${i}`}>Semester name</label>
+              <input
+                id={`cgpa-name-${i}`}
+                data-g="name"
+                type="text"
+                value={s.name}
+                placeholder="e.g. Semester 1…"
+                autocomplete="off"
+                class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+                style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+              />
+            </div>
+            <div>
+              <label class="sr-only" for={`cgpa-gpa-${i}`}>Semester GPA</label>
+              <input
+                id={`cgpa-gpa-${i}`}
+                data-g="gpa"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max={scale.max}
+                step="0.01"
+                value={s.gpa}
+                placeholder="GPA"
+                class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center"
+                style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+              />
+            </div>
+            <div>
+              <label class="sr-only" for={`cgpa-credits-${i}`}>Credits</label>
+              <input
+                id={`cgpa-credits-${i}`}
+                data-g="credits"
+                type="number"
+                inputmode="decimal"
+                min="0"
+                max="120"
+                step="0.5"
+                value={s.credits}
+                placeholder="Credits"
+                class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center"
+                style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+              />
+            </div>
+            <div class="flex sm:justify-end">
+              <button
+                type="button"
+                data-g="remove"
+                class="inline-flex items-center justify-center w-10 h-10 rounded-[8px] border text-[#b91c1c] hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c] transition-colors duration-200"
+                style="border-color:var(--c4u-border,#e2e8f0)"
+                aria-label="Remove semester"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        id="cgpa-add-semester"
+        class="mt-3 w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] border border-dashed transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] inline-flex items-center justify-center gap-1.5"
+        style="border-color:rgba(0,120,212,0.45);color:var(--c4u-step-text,#0078d4);background-color:var(--c4u-info-box,rgba(239,246,255,0.35))"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Add Semester</span>
+      </button>
+
+      <p id="cgpa-summary-hint" class="mt-2 text-[11px] font-semibold" role="status" aria-live="polite" style="color:var(--c4u-text-muted,#616161)">
+        Total credits entered: {semesters.reduce((s, x) => s + (Number(x.credits) || 0), 0)}
+      </p>
+    </>
+  )}
+
+  <!-- Custom multiplier -->
+  <div id="cgpa-custom-wrap" class="mt-4 {scale.id === 'custom' ? '' : 'hidden'}">
+    <label for="cgpa-custom" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">
+      Custom Multiplier
+    </label>
+    <input
+      id="cgpa-custom"
+      type="number"
+      inputmode="decimal"
+      min="0.1"
+      max="50"
+      step="0.1"
+      value={customMultiplier}
+      class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+      style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:46px"
+    />
+    <p class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">
+      Percentage = CGPA × this multiplier. Only used for the Custom scale.
+    </p>
+  </div>
+
+  <p id="cgpa-error" class="hidden mt-2 text-[11px] font-semibold text-amber-600 dark:text-amber-400" role="alert" aria-live="polite"></p>
+</div>
+
+<!-- Row template for the client-side "Add Semester" action -->
+<template id="cgpa-row-template">
+  <div class="cgpa-row grid grid-cols-1 sm:grid-cols-[1fr_120px_100px_40px] gap-2 items-center p-2.5 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0);background-color:var(--c4u-input-bg,rgba(249,250,251,0.55))" data-cgpa-row>
+    <div>
+      <input data-g="name" type="text" placeholder="e.g. Semester 5…" autocomplete="off" aria-label="Semester name" class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px" />
+    </div>
+    <div>
+      <input data-g="gpa" type="number" inputmode="decimal" min="0" max={scale.max} step="0.01" value="0" placeholder="GPA" aria-label="Semester GPA" class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px" />
+    </div>
+    <div>
+      <input data-g="credits" type="number" inputmode="decimal" min="0" max="120" step="0.5" value="20" placeholder="Credits" aria-label="Credits" class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px" />
+    </div>
+    <div class="flex sm:justify-end">
+      <button type="button" data-g="remove" class="inline-flex items-center justify-center w-10 h-10 rounded-[8px] border text-[#b91c1c] hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c] transition-colors duration-200" style="border-color:var(--c4u-border,#e2e8f0)" aria-label="Remove semester">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+</template>

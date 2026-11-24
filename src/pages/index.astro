@@ -388,10 +388,6 @@ const websiteSchema = {
           Most-used tools for finance, health, math, and everyday decisions.
         </p>
       </div>
-      <a href="/calculators/" class="text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:text-[#0067b8] transition-colors flex items-center gap-1 shrink-0">
-        <span>View all {calculators.length}+ tools</span>
-        <span aria-hidden="true">&rarr;</span>
-      </a>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -399,7 +395,7 @@ const websiteSchema = {
         <CalculatorCard
           calculator={calc}
           description={conciseCalculatorDescriptions[calc.slug]}
-          ctaLabel="Open Calculator"
+          hideCta
         />
       ))}
     </div>
@@ -421,6 +417,7 @@ const websiteSchema = {
         <CategoryCard
           category={category}
           shortDescription={categoryShortDescriptions[category.id]}
+          hideCta
         />
       ))}
     </div>
@@ -490,13 +487,9 @@ const websiteSchema = {
               </h3>
             </div>
           </div>
-          <p class="text-[12px] sm:text-[13px] leading-relaxed mb-3 line-clamp-1" style="color:var(--c4u-text-muted,#616161)">
+          <p class="text-[12px] sm:text-[13px] leading-relaxed line-clamp-1" style="color:var(--c4u-text-muted,#616161)">
             {unitConverterDescriptions[cat.key] || cat.description}
           </p>
-          <span class="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline">
-            <span>Explore</span>
-            <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-          </span>
         </a>
       ))}
     </div>
@@ -552,9 +545,6 @@ const websiteSchema = {
           Hand-picked financial, health, and academic tools for daily planning.
         </p>
       </div>
-      <a href="/calculators/" class="text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
-        See Complete Directory &rarr;
-      </a>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -562,7 +552,7 @@ const websiteSchema = {
         <CalculatorCard
           calculator={calc}
           description={conciseCalculatorDescriptions[calc.slug]}
-          ctaLabel="Explore"
+          hideCta
         />
       ))}
     </div>
@@ -579,9 +569,6 @@ const websiteSchema = {
           Explore our newest calculators added to the platform.
         </p>
       </div>
-      <a href="/calculators/" class="text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
-        View all &rarr;
-      </a>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
@@ -590,7 +577,7 @@ const websiteSchema = {
           calculator={calc}
           description={conciseCalculatorDescriptions[calc.slug]}
           showNewBadge={true}
-          ctaLabel="Open Calculator"
+          hideCta
         />
       ))}
     </div>

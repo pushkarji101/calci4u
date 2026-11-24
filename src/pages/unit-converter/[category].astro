@@ -13,20 +13,16 @@ export function getStaticPaths() {
   return unitCategories.map((cat) => ({
     params: { category: cat.key },
     props: {
-      categoryKey: cat.key,
-      lastmod: '2026-11-17'
+      categoryKey: cat.key
     }
   }));
 }
 
 interface Props {
   categoryKey: string;
-  lastmod: string;
 }
 
-const { categoryKey, lastmod } = Astro.props;
-
-export { lastmod };
+const { categoryKey } = Astro.props;
 
 const category = getUnitCategory(categoryKey);
 if (!category) {

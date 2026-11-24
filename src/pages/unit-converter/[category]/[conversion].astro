@@ -22,8 +22,7 @@ export function getStaticPaths() {
       categoryKey: route.categoryKey,
       conversionSlug: route.slug,
       fromKey: route.fromKey,
-      toKey: route.toKey,
-      lastmod: '2026-11-23'
+      toKey: route.toKey
     }
   }));
 }
@@ -33,12 +32,9 @@ interface Props {
   conversionSlug: string;
   fromKey: string;
   toKey: string;
-  lastmod: string;
 }
 
-const { categoryKey, conversionSlug, fromKey, toKey, lastmod } = Astro.props;
-
-export { lastmod };
+const { categoryKey, conversionSlug, fromKey, toKey } = Astro.props;
 
 const category = getUnitCategory(categoryKey);
 if (!category) {
@@ -61,11 +57,17 @@ const hasReverseRoute = getAllConversionRoutes().some(
   (r) => r.categoryKey === categoryKey && r.slug === reverseSlug
 );
 
-// Conversion factor strings (exact)
+// Conversion factor strings (exact). Temperature scales have different zero
+// points and no constant multiplier, so a single "1 X = n Y" factor is invalid.
+const isTemperaturePage = fromUnit.isTemperature || toUnit.isTemperature;
 const forwardRate = fromUnit.baseFactor / toUnit.baseFactor;
 const reverseRate = toUnit.baseFactor / fromUnit.baseFactor;
-const conversionFactor = `1 ${fromUnit.symbol} = ${formatNumber(forwardRate, 10)} ${toUnit.symbol}`;
-const reverseFactor = `1 ${toUnit.symbol} = ${formatNumber(reverseRate, 10)} ${fromUnit.symbol}`;
+const conversionFactor = isTemperaturePage
+  ? undefined
+  : `1 ${fromUnit.symbol} = ${formatNumber(forwardRate, 10)} ${toUnit.symbol}`;
+const reverseFactor = isTemperaturePage
+  ? undefined
+  : `1 ${toUnit.symbol} = ${formatNumber(reverseRate, 10)} ${fromUnit.symbol}`;
 
 // Educational content (curated where available, pair-specific otherwise)
 const content: ConversionContent = getConversionContent(
@@ -113,6 +115,21 @@ const webAppSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   'name': `${fromUnit.label} to ${toUnit.label} Converter – Free Online | Calci4U`,
+  'mainEntityOfPage': {
+    '@type': 'WebPage',
+    '@id': `https://calci4u.com/unit-converter/${categoryKey}/${conversionSlug}/`
+  },
+  'author': {
+    '@type': 'Organization',
+    'name': 'Calci4U',
+    'url': 'https://calci4u.com'
+  },
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'Calci4U',
+    'url': 'https://calci4u.com',
+    'logo': 'https://calci4u.com/favicon.svg'
+  },
   'applicationCategory': 'UtilitiesApplication',
   'url': `https://calci4u.com/unit-converter/${categoryKey}/${conversionSlug}/`,
   'description': seoDescription,
@@ -121,7 +138,7 @@ const webAppSchema = {
   'offers': {
     '@type': 'Offer',
     'price': '0',
-    'priceCurrency': 'USD'
+    'priceCurrency': 'INR'
   }
 };
 ---

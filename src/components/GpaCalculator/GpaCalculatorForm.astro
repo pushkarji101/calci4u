@@ -1,0 +1,205 @@
+---
+import type { GpaCourseInput } from '../../utils/calculations/education';
+import { GPA_SCALES } from '../../utils/calculations/education';
+
+interface Props {
+  calculatorId: string;
+  courses: GpaCourseInput[];
+  scaleId: string;
+  targetGpa?: number;
+  futureCredits?: number;
+}
+
+const {
+  calculatorId,
+  courses,
+  scaleId,
+  targetGpa = 3.5,
+  futureCredits = 15
+} = Astro.props;
+
+const scale = GPA_SCALES.find((s) => s.id === scaleId) ?? GPA_SCALES[0];
+const gradeOptions = Object.keys(scale.grades);
+---
+
+<div
+  class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm"
+  style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
+  data-gpa-form
+  data-calc-id={calculatorId}
+>
+  <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+      <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">1</span>
+      <span>Courses &amp; Grades</span>
+    </h2>
+    <span class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">Credits weighted</span>
+  </div>
+
+  <!-- Grading scale -->
+  <div class="mb-4">
+    <label for="gpa-scale" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">
+      Grading Scale
+    </label>
+    <select
+      id="gpa-scale"
+      class="c4u-select w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-colors duration-200 cursor-pointer"
+      style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+    >
+      {GPA_SCALES.map((s) => {
+        return <option value={s.id} selected={s.id === scale.id}>{s.label}</option>;
+      })}
+    </select>
+    <p class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">
+      Grade points follow the common convention for each scale. Change the scale to match your institution.
+    </p>
+  </div>
+
+  <!-- Course rows -->
+  <div class="mb-2 flex items-center justify-between">
+    <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-faint,#9ca3af)">Courses</span>
+    <span class="text-[11px] font-semibold" style="color:var(--c4u-text-muted,#616161)">Grade · Credits</span>
+  </div>
+
+  <div id="gpa-courses" class="space-y-2.5">
+    {courses.map((c, i) => (
+      <div class="gpa-row grid grid-cols-1 sm:grid-cols-[1fr_110px_88px_40px] gap-2 items-center p-2.5 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0);background-color:var(--c4u-input-bg,rgba(249,250,251,0.55))" data-gpa-row>
+        <div>
+          <label class="sr-only" for={`gpa-name-${i}`}>Course name</label>
+          <input
+            id={`gpa-name-${i}`}
+            data-g="name"
+            type="text"
+            value={c.name}
+            placeholder="e.g. Calculus…"
+            autocomplete="off"
+            class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+            style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+          />
+        </div>
+        <div>
+          <label class="sr-only" for={`gpa-grade-${i}`}>Grade</label>
+          <select
+            id={`gpa-grade-${i}`}
+            data-g="grade"
+            class="c4u-select w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none cursor-pointer"
+            style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+          >
+            {gradeOptions.map((g) => {
+              return <option value={g} selected={g === c.grade}>{g}</option>;
+            })}
+          </select>
+        </div>
+        <div>
+          <label class="sr-only" for={`gpa-credits-${i}`}>Credits</label>
+          <input
+            id={`gpa-credits-${i}`}
+            data-g="credits"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="60"
+            step="0.5"
+            value={c.credits}
+            placeholder="Credits"
+            class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center"
+            style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+          />
+        </div>
+        <div class="flex sm:justify-end">
+          <button
+            type="button"
+            data-g="remove"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-[8px] border text-[#b91c1c] hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c] transition-colors duration-200"
+            style="border-color:var(--c4u-border,#e2e8f0)"
+            aria-label="Remove course"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <button
+    type="button"
+    id="gpa-add-course"
+    class="mt-3 w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] border border-dashed transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] inline-flex items-center justify-center gap-1.5"
+    style="border-color:rgba(0,120,212,0.45);color:var(--c4u-step-text,#0078d4);background-color:var(--c4u-info-box,rgba(239,246,255,0.35))"
+  >
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+    </svg>
+    <span>Add Course</span>
+  </button>
+
+  <p id="gpa-summary-hint" class="mt-2 text-[11px] font-semibold" role="status" aria-live="polite" style="color:var(--c4u-text-muted,#616161)">
+    Total credits entered: {courses.reduce((s, c) => s + (Number(c.credits) || 0), 0)}
+  </p>
+
+  <!-- Target planning -->
+  <fieldset class="mt-5 pt-5 border-t" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <legend class="text-sm font-bold mb-3 flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+      <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">3</span>
+      <span>Target GPA Planning <span class="text-[10px] font-normal" style="color:var(--c4u-text-muted,#616161)">(optional)</span></span>
+    </legend>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label for="gpa-target" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">Target GPA</label>
+        <input
+          id="gpa-target"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          max={scale.max}
+          step="0.01"
+          value={targetGpa}
+          class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+          style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:46px"
+        />
+      </div>
+      <div>
+        <label for="gpa-future" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">Future Credits Remaining</label>
+        <input
+          id="gpa-future"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          max="300"
+          step="1"
+          value={futureCredits}
+          class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+          style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:46px"
+        />
+        <p class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">Credits still to complete in your programme.</p>
+      </div>
+    </div>
+    <p id="gpa-error" class="hidden mt-2 text-[11px] font-semibold text-amber-600 dark:text-amber-400" role="alert" aria-live="polite"></p>
+  </fieldset>
+</div>
+
+<!-- Row template for the client-side "Add Course" action -->
+<template id="gpa-row-template">
+  <div class="gpa-row grid grid-cols-1 sm:grid-cols-[1fr_110px_88px_40px] gap-2 items-center p-2.5 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0);background-color:var(--c4u-input-bg,rgba(249,250,251,0.55))" data-gpa-row>
+    <div>
+      <input data-g="name" type="text" placeholder="e.g. Physics…" autocomplete="off" aria-label="Course name" class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px" />
+    </div>
+    <div>
+      <select data-g="grade" aria-label="Grade" class="c4u-select w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none cursor-pointer" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px">
+        {gradeOptions.map((g) => (
+          <option value={g}>{g}</option>
+        ))}
+      </select>
+    </div>
+    <div>
+      <input data-g="credits" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="3" placeholder="Credits" aria-label="Credits" class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px" />
+    </div>
+    <div class="flex sm:justify-end">
+      <button type="button" data-g="remove" class="inline-flex items-center justify-center w-10 h-10 rounded-[8px] border text-[#b91c1c] hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c] transition-colors duration-200" style="border-color:var(--c4u-border,#e2e8f0)" aria-label="Remove course">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+</template>

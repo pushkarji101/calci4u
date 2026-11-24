@@ -1,0 +1,146 @@
+---
+import type { CgpaResult } from '../../utils/calculations/education';
+
+interface Props {
+  calculatorId: string;
+  initial: CgpaResult;
+  singleMode?: boolean;
+}
+
+const { calculatorId, initial, singleMode = false } = Astro.props;
+
+function fmt(n: number): string {
+  if (!Number.isFinite(n)) return '0';
+  return String(Number(n.toFixed(2)));
+}
+
+const combined = initial as CgpaResult & {
+  totalCredits?: number;
+  weightedGpaSum?: number;
+  semesterCount?: number;
+  semesters?: { id: string; name: string; gpa: number; credits: number; qualityPoints: number; percentage: number; classification: string }[];
+};
+---
+
+<div
+  class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm flex flex-col justify-between"
+  style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
+  data-cgpa-result
+  data-calc-id={calculatorId}
+>
+  <div>
+    <!-- Result header -->
+    <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+      <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+        <span class="w-6 h-6 rounded-full text-emerald-600 flex items-center justify-center text-xs" style="background-color:var(--c4u-step-green-bg,#ecfdf5)">2</span>
+        <span>{singleMode ? 'Converted Result' : 'Cumulative Result'}</span>
+      </h2>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[50px] text-[10px] sm:text-[11px] font-semibold" style="background-color:var(--c4u-step-green-bg,#ecfdf5);color:var(--c4u-step-green,#059669)">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+        Instant Calculation
+      </span>
+    </div>
+
+    <div id="cgpa-result-live" aria-live="polite">
+      <!-- Primary metric -->
+      <div id="cgpa-primary-block" class="p-4 sm:p-5 rounded-[10px] border text-center" style="background:linear-gradient(135deg,var(--c4u-info-box,rgba(239,246,255,0.70)),var(--c4u-bg-card,#fff));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+        <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">Equivalent Percentage</span>
+        <output class="text-3xl sm:text-4xl font-extrabold block font-mono tracking-tight" id="cgpa-primary-output" style="color:var(--c4u-text,#0e1726)">{initial.valid ? `${fmt(initial.percentage)}%` : '—'}</output>
+        <span id="cgpa-cgpa-badge" class="inline-flex items-center justify-center mt-2 px-3 py-1 rounded-[50px] text-sm font-bold" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)">{initial.valid ? `CGPA ${fmt(initial.cgpa)} / ${fmt(initial.scaleMax)}` : 'Enter valid data'}</span>
+      </div>
+
+      <!-- Stat grid -->
+      <div id="cgpa-stat-grid" class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div class="rounded-[8px] border p-2.5" style="border-color:var(--c4u-border-muted,#f1f5f9);background-color:var(--c4u-bg-muted,#f8fafc)">
+          <span class="block text-[10px] uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">{singleMode ? 'CGPA' : 'Total Cr.'}</span>
+          <span id="cgpa-stat-credits" class="block text-base font-bold font-mono" style="color:var(--c4u-text,#0e1726)">{singleMode ? fmt(initial.cgpa) : fmt(combined.totalCredits ?? 0)}</span>
+        </div>
+        <div class="rounded-[8px] border p-2.5" style="border-color:var(--c4u-border-muted,#f1f5f9);background-color:var(--c4u-bg-muted,#f8fafc)">
+          <span class="block text-[10px] uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">{singleMode ? 'Multiplier' : 'Quality Pts'}</span>
+          <span id="cgpa-stat-quality" class="block text-base font-bold font-mono text-[#0078d4] dark:text-[#58a6ff]">{singleMode ? `×${fmt(initial.multiplier)}` : fmt(combined.weightedGpaSum ?? 0)}</span>
+        </div>
+        <div class="rounded-[8px] border p-2.5" style="border-color:var(--c4u-border-muted,#f1f5f9);background-color:var(--c4u-bg-muted,#f8fafc)">
+          <span class="block text-[10px] uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">{singleMode ? 'Scale Max' : 'Semesters'}</span>
+          <span id="cgpa-stat-range" class="block text-base font-bold font-mono" style="color:var(--c4u-text,#0e1726)">{singleMode ? fmt(initial.scaleMax) : (combined.semesterCount ?? 0)}</span>
+        </div>
+        <div class="rounded-[8px] border p-2.5" style="border-color:var(--c4u-border-muted,#f1f5f9);background-color:var(--c4u-bg-muted,#f8fafc)">
+          <span class="block text-[10px] uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Division</span>
+          <span id="cgpa-stat-division" class="block text-base font-bold" style="color:var(--c4u-text,#0e1726)">{initial.valid ? initial.division : '—'}</span>
+        </div>
+      </div>
+
+      <!-- Classification badge -->
+      <div id="cgpa-class-box" class="mt-4 p-3 sm:p-4 rounded-[8px] border text-center" style="background-color:var(--c4u-info-ex-bg,rgba(239,246,255,0.40));border-color:var(--c4u-info-ex-border,rgba(191,219,254,0.70))">
+        <span id="cgpa-class-label" class="text-sm font-bold" style="color:var(--c4u-text,#0e1726)">{initial.valid ? initial.classification : '—'}</span>
+        <span id="cgpa-class-sub" class="block mt-1 text-[11px]" style="color:var(--c4u-text-muted,#616161)">{initial.valid ? `${initial.division} · ${fmt(initial.percentage)}%` : 'Enter a CGPA to see your classification.'}</span>
+      </div>
+
+      {!singleMode && (
+        <div id="cgpa-semester-section" class="mt-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-faint,#9ca3af)">Semester Breakdown</span>
+            <span id="cgpa-semester-summary" class="text-[11px] font-semibold" style="color:var(--c4u-text-muted,#616161)">{combined.semesters?.length ?? 0} graded</span>
+          </div>
+          <div class="overflow-x-auto rounded-[8px] border" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+            <table class="w-full text-left text-xs border-collapse">
+              <caption class="sr-only">Each semester's GPA, credits, and quality points</caption>
+              <thead>
+                <tr style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">
+                  <th scope="col" class="py-2 px-3 font-bold">Semester</th>
+                  <th scope="col" class="py-2 px-3 font-bold text-right">GPA</th>
+                  <th scope="col" class="py-2 px-3 font-bold text-right">Credits</th>
+                  <th scope="col" class="py-2 px-3 font-bold text-right">Quality</th>
+                  <th scope="col" class="py-2 px-3 font-bold text-right">%</th>
+                </tr>
+              </thead>
+              <tbody id="cgpa-semester-body" class="font-mono" style="color:var(--c4u-text,#0e1726)">
+                {(combined.semesters ?? []).map((s) => (
+                  <tr class="border-t" style="border-color:var(--c4u-border-muted,#f1f5f9)" data-sem-id={s.id}>
+                    <td class="py-2 px-3 font-sans font-semibold">{s.name || '—'}</td>
+                    <td class="py-2 px-3 text-right">{fmt(s.gpa)}</td>
+                    <td class="py-2 px-3 text-right">{fmt(s.credits)}</td>
+                    <td class="py-2 px-3 text-right">{fmt(s.qualityPoints)}</td>
+                    <td class="py-2 px-3 text-right font-bold text-[#0078d4] dark:text-[#58a6ff]">{fmt(s.percentage)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr class="border-t font-bold" style="border-color:var(--c4u-border,#e2e8f0);background-color:var(--c4u-bg-muted,#f8fafc)">
+                  <td class="py-2 px-3 font-sans" style="color:var(--c4u-text,#0e1726)">Cumulative</td>
+                  <td id="cgpa-total-gpa" class="py-2 px-3 text-right" style="color:var(--c4u-text,#0e1726)">{fmt(initial.cgpa)}</td>
+                  <td id="cgpa-total-credits" class="py-2 px-3 text-right" style="color:var(--c4u-text,#0e1726)">{fmt(combined.totalCredits ?? 0)}</td>
+                  <td id="cgpa-total-quality" class="py-2 px-3 text-right" style="color:var(--c4u-text,#0e1726)">{fmt(combined.weightedGpaSum ?? 0)}</td>
+                  <td id="cgpa-total-percent" class="py-2 px-3 text-right text-[#0078d4] dark:text-[#58a6ff]">{fmt(initial.percentage)}%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      )}
+
+      <!-- Step-by-step solution -->
+      <div class="mt-5 pt-4 border-t" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+        <span class="text-[11px] font-bold uppercase tracking-wider block mb-2" style="color:var(--c4u-text-faint,#9ca3af)">Step-by-Step Solution</span>
+        <ol id="cgpa-steps" class="list-decimal list-inside space-y-1.5 text-xs p-3 sm:p-4 rounded-[8px] border leading-relaxed" style="background-color:var(--c4u-result-step-bg,#f8fafc);border-color:var(--c4u-border-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)">
+          <li>{singleMode ? 'Formula: Percentage = CGPA × multiplier.' : 'Formula: CGPA = Σ(Semester GPA × Credits) ÷ Σ Credits.'}</li>
+          <li>{singleMode ? 'Enter a CGPA to see the conversion.' : 'Add at least one semester with a GPA and credits to see the full solution.'}</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result actions -->
+  <div class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t flex flex-col sm:flex-row items-center gap-2 sm:gap-3" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <button
+      type="button"
+      id="cgpa-copy-btn"
+      class="w-full sm:w-auto flex-1 min-h-[44px] px-4 py-2.5 text-xs font-bold text-[#0078d4] border rounded-[8px] transition-colors duration-200 flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#0078d4]"
+      style="background-color:var(--c4u-info-box,rgba(239,246,255,0.60));border-color:rgba(0,120,212,0.30)"
+    >
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+      </svg>
+      <span id="cgpa-copy-text">Copy Result</span>
+    </button>
+  </div>
+</div>

@@ -12,7 +12,7 @@ import { calculateBMI, calculateBMR, calculateTDEE, calculateIdealWeight, calcul
 import { calculateAge, calculateDaysBetweenDates, calculateWorkingDays, calculateAgeDifference, calculateExperience, calculateBirthdayInfo, calculateDateAddSubtract, type ExperiencePeriod } from './age-date';
 import { calculateWhatPercentageIs, calculateAverage, simplifyRatio, calculateSquareRoot, calculatePercentageIncrease, calculateFraction, evaluateExpression, calculateProbability, calculateGCDMulti, calculateLCMMulti, calculateStatistics, calculateQuadratic, calculateArea, calculateExponent, calculatePercentageDecrease, calculatePercentChange, calculatePercentDifference, calculateReversePercentage, calculatePercentageOfNumber } from './math';
 import { calculateProfitMargin, calculateTax, calculateROI, calculateBreakEven, calculateDiscount, calculateInvoice, calculatePaybackPeriod } from './business';
-import { calculateMarksPercentage, calculateCGPAToPercentage, calculateTargetExamScore, calculateGPAFromEntries, calculateExamScore, calculateAdvancedExamScore, calculateUPSCPrelims } from './education';
+import { calculateMarksPercentage, calculateTargetExamScore, computeGpa, computeCgpa, calculateExamScore, calculateAdvancedExamScore, calculateUPSCPrelims, computeWeightedGrade, computeFinalGradePlan, type GradeComponentInput } from './education';
 import { convertLength, convertWeight, convertTemperature, convertDataStorage } from './conversions';
 import { calculateTip, calculateFuelCost, calculateElectricityCost, calculateTimeDuration, calculateHoursBetween, calculateFuelMileage, calculateCookingConversion } from './everyday';
 
@@ -526,31 +526,49 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
         primaryResult: `${res.mean}`,
         breakdown: [
           { label: 'Median', value: `${res.median}` },
-          { label: 'Total Sum', value: `${res.sum}` },
-          { label: 'Count of Numbers', value: `${res.count}` },
+          { label: 'Total Sum', value: `${res.sum}`, highlight: true },
+          { label: 'Count of Numbers', value: `${res.count}`, highlight: true },
           { label: 'Range (Min - Max)', value: `${res.min} - ${res.max}` }
         ],
         steps: [
-          `Summed ${res.count} values: ${res.sum}`,
-          `Divided sum by count: ${res.sum} / ${res.count} = ${res.mean}`
+          `Counted the values: there are ${res.count} numbers in your set.`,
+          `Added all values: ${nums.join(' + ')} = ${res.sum} (the total sum).`,
+          `Divided the sum by the count: ${res.sum} ÷ ${res.count} = ${res.mean} (the average).`
         ]
       };
     }
 
     case 'ratio-calculator': {
-      const a = Number(values.partA) || 16;
-      const b = Number(values.partB) || 24;
+      const rawA = String(values.partA ?? '').trim();
+      const rawB = String(values.partB ?? '').trim();
+      const a = rawA === '' || !Number.isFinite(Number(rawA)) ? 16 : Number(rawA);
+      const b = rawB === '' || !Number.isFinite(Number(rawB)) ? 24 : Number(rawB);
       const res = simplifyRatio(a, b);
+      if (b === 0) {
+        return {
+          primaryLabel: 'Simplified Ratio',
+          primaryResult: `${a} : 0`,
+          breakdown: [
+            { label: 'Original Ratio', value: `${a} : ${b}` },
+            { label: 'Note', value: 'Second term is zero', highlight: true }
+          ],
+          steps: ['A ratio with a zero second term cannot be reduced further.']
+        };
+      }
       return {
         primaryLabel: 'Simplified Ratio',
         primaryResult: res.simplified,
         breakdown: [
           { label: 'Original Ratio', value: `${a} : ${b}` },
-          { label: 'Decimal Equivalent', value: `${b !== 0 ? (a / b).toFixed(4) : 'N/A'}` }
+          { label: 'Greatest Common Divisor (GCD)', value: `${res.divisor}`, highlight: true },
+          { label: 'Simplified Ratio', value: res.simplified, highlight: true },
+          { label: 'Decimal Equivalent', value: `${res.decimal}` }
         ],
         steps: [
-          `Found greatest common divisor (GCD) of ${a} and ${b}.`,
-          `Divided both terms by GCD to yield irreducible ratio.`
+          `Find the greatest common divisor (GCD) of ${a} and ${b}: GCD = ${res.divisor}.`,
+          `Divide the first term by the GCD: ${a} ÷ ${res.divisor} = ${res.factorA}.`,
+          `Divide the second term by the GCD: ${b} ÷ ${res.divisor} = ${res.factorB}.`,
+          `Simplified ratio: ${res.simplified} (as a decimal, ${a} ÷ ${b} = ${res.decimal}).`
         ]
       };
     }
@@ -897,28 +915,51 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
         primaryResult: `${res.percentage}%`,
         breakdown: [
           { label: 'Letter Grade', value: res.letterGrade, highlight: true },
-          { label: 'Marks Ratio', value: res.fraction }
+          { label: 'Marks Ratio', value: res.fraction },
+          { label: 'Marks Scored', value: `${scored}` },
+          { label: 'Total Maximum Marks', value: `${total}` }
         ],
         steps: [
-          `Divided marks scored by total: (${scored} / ${total}) × 100 = ${res.percentage}%.`
+          `Divide the marks scored by the total maximum marks: ${scored} ÷ ${total} = ${Number((scored / total).toFixed(4))}.`,
+          `Multiply by 100 to get the percentage: ${Number((scored / total).toFixed(4))} × 100 = ${res.percentage}%.`,
+          `As a fraction this is ${res.fraction}; the letter grade for ${res.percentage}% is ${res.letterGrade} on the standard A/B/C/D/F scale (check your institution's cutoffs).`
         ]
       };
     }
 
-    case 'cgpa-calculator':
-    case 'percentage-to-cgpa-calculator': {
-      const cgpa = Number(values.cgpa) || 8.4;
-      const res = calculateCGPAToPercentage(cgpa);
+    case 'cgpa-calculator': {
+      const scale = (values.gradingScale || 'scale-10.0-cbse') as string;
+      const customMultiplier = Number(values.customMultiplier) || 9.5;
+
+      const entries = String(values.semesters || 'Semester 1: 7.8, 20 | Semester 2: 8.2, 20 | Semester 3: 8.6, 22 | Semester 4: 8.9, 22')
+        .split('|')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const semesters = entries.map((entry, i) => {
+        const [name, rest] = entry.split(':').map(s => s.trim());
+        const [gpaStr, creditsStr] = (rest || '').split(',').map(s => s.trim());
+        return {
+          id: `sem-${i}`,
+          name: name || `Semester ${i + 1}`,
+          gpa: Number(gpaStr),
+          credits: Number(creditsStr)
+        };
+      });
+
+      const res = computeCgpa(semesters, scale, customMultiplier);
       return {
-        primaryLabel: 'Equivalent Percentage',
-        primaryResult: `${res.percentage}%`,
+        primaryLabel: 'Cumulative CGPA',
+        primaryResult: `${res.cgpa} / ${res.scaleMax} → ${res.percentage}%`,
         breakdown: [
-          { label: 'Academic Division', value: res.classification, highlight: true },
-          { label: 'Evaluation Base Scale', value: '10.0' }
+          { label: 'Total Credits', value: `${res.totalCredits}` },
+          { label: 'Equivalent Percentage', value: `${res.percentage}%`, highlight: true },
+          { label: 'Academic Division', value: res.division },
+          { label: 'Semesters Combined', value: `${res.semesterCount}` }
         ],
         steps: [
-          `Applied AICTE/CBSE standard conversion: Percentage = CGPA × 9.5`,
-          `= ${cgpa} × 9.5 = ${res.percentage}%.`
+          `CGPA = Σ(Semester GPA × Credits) ÷ Σ Credits = ${res.weightedGpaSum} ÷ ${res.totalCredits} = ${res.cgpa}.`,
+          `Percentage = ${res.cgpa} × ${res.multiplier} = ${res.percentage}% (${res.division}).`
         ]
       };
     }
@@ -945,14 +986,14 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const raw = String(values.componentEntries || '85: 20, 78: 30, 92: 50');
       const targetGrade = Number(values.targetGrade) || 85;
 
-      const components = raw.split(/[,;]/).map(entry => {
+      const components: GradeComponentInput[] = raw.split(/[,;]/).map(entry => {
         const parts = entry.trim().split(':');
         if (parts.length !== 2) return null;
         const score = Number(parts[0].trim());
         const weight = Number(parts[1].trim());
         if (isNaN(score) || isNaN(weight) || score < 0 || score > 100 || weight < 0) return null;
-        return { score, weight };
-      }).filter((c): c is { score: number; weight: number } => c !== null);
+        return { name: `Component`, score, weight };
+      }).filter((c): c is GradeComponentInput => c !== null);
 
       if (components.length === 0) {
         return {
@@ -963,49 +1004,64 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
         };
       }
 
-      const totalWeight = components.reduce((sum, c) => sum + c.weight, 0);
-      const weightedSum = components.reduce((sum, c) => sum + c.score * c.weight, 0);
-      const weightedGrade = totalWeight > 0 ? weightedSum / totalWeight : 0;
-
-      const remainingWeight = 100 - totalWeight;
-      const neededOnRemaining = remainingWeight > 0
-        ? (targetGrade * 100 - weightedSum) / remainingWeight
-        : (weightedGrade >= targetGrade ? 0 : -1);
+      const result = computeWeightedGrade(components);
+      const plan = computeFinalGradePlan(result.weightedPointsSum, targetGrade, result.remainingWeight);
 
       return {
         primaryLabel: 'Weighted Course Grade',
-        primaryResult: `${weightedGrade.toFixed(2)}%`,
+        primaryResult: `${result.weightedGrade.toFixed(2)}% (${result.letter})`,
         breakdown: [
-          { label: 'Total Weight Entered', value: `${totalWeight}%` },
-          { label: 'Weighted Score Sum', value: `${weightedSum.toFixed(2)}` },
-          { label: 'Components Count', value: `${components.length}` },
+          { label: 'Total Weight Entered', value: `${result.totalWeight}%` },
+          { label: 'Weighted Points Earned', value: `${result.weightedPointsSum.toFixed(2)} / 100` },
+          { label: 'Components Count', value: `${result.components.length}` },
           { label: 'Target Grade', value: `${targetGrade}%`, highlight: true },
-          { label: 'Needed on Remaining', value: remainingWeight > 0 ? `${neededOnRemaining.toFixed(2)}%` : 'All components complete', highlight: true }
+          { label: 'Remaining Weight', value: `${result.remainingWeight}%` },
+          { label: 'Needed on Remaining', value: plan.complete ? (plan.alreadyReached ? 'Target already met' : 'Course complete') : `${plan.requiredAverage.toFixed(2)}%`, highlight: true }
         ],
         steps: [
-          `Parsed ${components.length} component(s): ${components.map(c => `${c.score}@${c.weight}%`).join(', ')}.`,
-          `Total weight entered: ${totalWeight}%.`,
-          `Weighted grade = ${weightedSum.toFixed(2)} ÷ ${totalWeight} = ${weightedGrade.toFixed(2)}%.`,
-          `Remaining weight: ${remainingWeight}%. Needed on remaining to reach ${targetGrade}%: ${remainingWeight > 0 ? neededOnRemaining.toFixed(2) + '%' : 'N/A'}.`
+          `Parsed ${result.components.length} component(s): ${result.components.map(c => `${c.score}@${c.weight}%`).join(', ')}.`,
+          `Total weight entered: ${result.totalWeight}%.`,
+          ...result.components.map(c => `${c.name}: ${c.score} × ${c.weight}% = ${c.weightedPoints.toFixed(2)} points.`),
+          `Weighted points sum: ${result.weightedPointsSum.toFixed(2)}.`,
+          `Weighted grade = ${result.weightedPointsSum.toFixed(2)} ÷ ${result.totalWeight} × 100 = ${result.weightedGrade.toFixed(2)}% (${result.letter}).`,
+          plan.message
         ]
       };
     }
 
     case 'gpa-calculator': {
-      const gradingScale = (values.gradingScale || 'scale-4.0') as string;
-      const res = calculateGPAFromEntries(values.courseEntries || 'A: 3, B: 4, A: 4, C: 3', gradingScale);
+      const gradingScale = (values.gradingScale || 'scale-4.0-pm') as string;
+      const targetGpa = values.targetGpa !== undefined && values.targetGpa !== ''
+        ? Number(values.targetGpa)
+        : 3.5;
+      const futureCredits = values.futureCredits !== undefined && values.futureCredits !== ''
+        ? Number(values.futureCredits)
+        : 15;
+
+      const pairs = String(values.courseEntries || 'A: 3, B+: 4, A-: 3, B: 3')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const courses = pairs.map((pair, i) => {
+        const [grade, credits] = pair.split(':').map(s => s.trim());
+        return { id: `row-${i}`, name: `Course ${i + 1}`, grade: grade || '', credits: Number(credits) };
+      });
+
+      const res = computeGpa(courses, gradingScale, targetGpa, futureCredits);
+      const target = res.target;
       return {
         primaryLabel: 'Grade Point Average (GPA)',
-        primaryResult: `${res.gpa} / 4.00`,
+        primaryResult: `${res.gpa} / ${res.scaleMax}`,
         breakdown: [
           { label: 'Total Credits', value: `${res.totalCredits}` },
           { label: 'Quality Points', value: `${res.qualityPoints}`, highlight: true },
-          { label: 'Valid Courses', value: `${res.validCourses}` },
-          { label: 'Percentage Equivalent (4.0)', value: `${res.percentageEquivalent}%` }
+          { label: 'Percentage Equivalent', value: `${res.percentageEquivalent}%` },
+          { label: 'Grading Scale', value: res.scaleLabel }
         ],
         steps: [
           `GPA = Quality Points (${res.qualityPoints}) ÷ Total Credits (${res.totalCredits}) = ${res.gpa}.`,
-          res.ignoredCourses.length > 0 ? `Ignored unrecognised entries: ${res.ignoredCourses.join(', ')}.` : 'All course entries were recognised.'
+          target ? target.message : 'Enter a target GPA and remaining credits to plan your future courses.'
         ]
       };
     }
@@ -1091,18 +1147,55 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
 
     case 'temperature-converter': {
       const val = parseNum(values.value, 100);
-      const from = (values.fromUnit || 'celsius') as any;
-      const to = (values.toUnit || 'fahrenheit') as any;
+      const from = (values.fromUnit || 'celsius') as 'celsius' | 'fahrenheit' | 'kelvin';
+      const to = (values.toUnit || 'fahrenheit') as 'celsius' | 'fahrenheit' | 'kelvin';
       const conv = convertTemperature(val, from, to);
+      const sym = (u: string) => (u === 'celsius' ? '°C' : u === 'fahrenheit' ? '°F' : 'K');
+
+      const steps: string[] = [];
+      let formula = '';
+      // Normalize through Celsius, then to target, showing the actual substituted values.
+      let celsius = val;
+      if (from === 'fahrenheit') {
+        steps.push(`Convert to Celsius first: (°F − 32) × 5/9 = (${val} − 32) × 5/9 = ${Number(((val - 32) * 5 / 9).toFixed(2))} °C.`);
+        celsius = (val - 32) * 5 / 9;
+      } else if (from === 'kelvin') {
+        steps.push(`Convert Kelvin to Celsius: °C = K − 273.15 = ${val} − 273.15 = ${Number((val - 273.15).toFixed(2))} °C.`);
+        celsius = val - 273.15;
+      }
+
+      if (from === 'kelvin' && to === 'celsius') {
+        formula = '°C = K − 273.15';
+      } else if (from === 'celsius' && to === 'kelvin') {
+        formula = 'K = °C + 273.15';
+      } else if (from === 'celsius' && to === 'fahrenheit') {
+        formula = '°F = (°C × 9/5) + 32';
+      } else if (from === 'fahrenheit' && to === 'celsius') {
+        formula = '°C = (°F − 32) × 5/9';
+      } else if (from === 'fahrenheit' && to === 'kelvin') {
+        formula = 'K = (°F − 32) × 5/9 + 273.15';
+      } else if (from === 'kelvin' && to === 'fahrenheit') {
+        formula = '°F = (K − 273.15) × 9/5 + 32';
+      }
+
+      if (to === 'celsius') {
+        steps.push(`Result in Celsius: ${Number(celsius.toFixed(2))} °C.`);
+      } else if (to === 'kelvin') {
+        steps.push(`Convert Celsius to Kelvin: K = °C + 273.15 = ${Number(celsius.toFixed(2))} + 273.15 = ${conv} K.`);
+      } else if (to === 'fahrenheit') {
+        steps.push(`Convert Celsius to Fahrenheit: °F = (°C × 9/5) + 32 = (${Number(celsius.toFixed(2))} × 1.8) + 32 = ${conv} °F.`);
+      }
+      steps.push(`Final result: ${val} ${sym(from)} = ${conv} ${sym(to)}.`);
+
       return {
         primaryLabel: 'Converted Temperature',
-        primaryResult: `${conv}°`,
+        primaryResult: `${conv} ${sym(to)}`,
         breakdown: [
-          { label: 'Input Value', value: `${val}° ${from}` }
+          { label: 'Input Value', value: `${val} ${sym(from)}` },
+          { label: 'Formula Used', value: formula || `${sym(from)} → ${sym(to)}` },
+          { label: 'Converted Value', value: `${conv} ${sym(to)}`, highlight: true }
         ],
-        steps: [
-          `Applied standard thermodynamic conversion formula.`
-        ]
+        steps
       };
     }
 
@@ -1111,14 +1204,29 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const from = values.fromUnit || 'GB';
       const to = values.toUnit || 'MB';
       const conv = convertDataStorage(val, from, to);
+      // Binary factors used by the engine. Units map to 1024^index, so the
+      // from→to factor is always an exact power of 1024 (or its reciprocal).
+      const order = ['B', 'KB', 'MB', 'GB', 'TB'];
+      const exp = order.indexOf(from) - order.indexOf(to);
+      // Render the factor exactly (e.g. "1024" or "1/1024") so the displayed
+      // equation is true; rounding the factor produced false equalities.
+      const factorLabel = exp >= 0 ? String(1024 ** exp) : `1/${1024 ** -exp}`;
+      const decimalFactorLabel = exp >= 0 ? String(1000 ** exp) : `1/${1000 ** -exp}`;
+      const decimalConv = val * (1000 ** exp);
       return {
-        primaryLabel: 'Converted Data Size',
+        primaryLabel: 'Converted Data Size (binary, 1024)',
         primaryResult: `${conv.toLocaleString()} ${to}`,
         breakdown: [
-          { label: 'Original Data Size', value: `${val} ${from}` }
+          { label: 'Original Data Size', value: `${val} ${from}` },
+          { label: 'Standard Used', value: 'Binary (1 unit = 1024)', highlight: true },
+          { label: 'Binary Result', value: `${conv.toLocaleString()} ${to}`, highlight: true },
+          { label: 'Decimal (1000-based) Equivalent', value: `${Number(decimalConv.toFixed(4)).toLocaleString()} ${to}` }
         ],
         steps: [
-          `Evaluated in binary storage standard (1024 bytes/KB).`
+          `This converter uses the binary standard, where 1 KB = 1,024 bytes, 1 MB = 1,024 KB, 1 GB = 1,024 MB and 1 TB = 1,024 GB.`,
+          `Relationship: 1 ${from} = ${factorLabel} ${to} (binary).`,
+          `Multiply: ${val} ${from} × ${factorLabel} = ${conv.toLocaleString()} ${to}.`,
+          `Decimal comparison: drive makers use 1,000-based units, so 1 ${from} = ${decimalFactorLabel} ${to}, i.e. ${val} ${from} = ${Number(decimalConv.toFixed(4)).toLocaleString()} ${to}. Never mix the two standards.`
         ]
       };
     }

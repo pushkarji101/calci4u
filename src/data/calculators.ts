@@ -40,6 +40,8 @@ export interface Calculator {
   useCases?: string[];
   /** Optional concise meta description (140–155 chars) used instead of the generated one. */
   seoDescription?: string;
+  /** Optional SEO title used instead of the default generated title. */
+  seoTitle?: string;
 }
 
 export const calculators: Calculator[] = [
@@ -531,22 +533,38 @@ export const calculators: Calculator[] = [
     id: 'average-calculator',
     slug: 'average-calculator',
     title: 'Average Calculator',
-    shortDescription: 'Compute arithmetic mean, median, sum, and count from any series of comma-separated numbers.',
-    fullDescription: 'Enter any sequence of numbers to instantaneously calculate the arithmetic mean, median midpoint, minimum, maximum, and total count.',
+    shortDescription: 'Calculate the average (mean) of any set of numbers with the sum, count, median and range shown step by step.',
+    fullDescription: 'Enter a list of numbers separated by commas or spaces to instantly get the arithmetic mean (average). This average calculator also shows the total sum, the count of values, the median, and the minimum and maximum — with the full sum ÷ count working.',
     categoryId: 'mathematics',
     categoryName: 'Mathematics Calculators',
     inputs: [
       { name: 'numbers', label: 'Number Set (comma or space separated)', type: 'text', defaultValue: '10, 20, 30, 40, 50', helpText: 'Enter numbers like 14, 28, 42, 56' }
     ],
-    formula: 'Mean = Sum(x) / Count(n)',
-    formulaExplanation: 'Sums all valid numeric inputs and divides by the total quantity of entries.',
-    example: 'For the set {10, 20, 30, 40, 50}, the sum is 150, count is 5, and the mean average is 30.',
-    limitations: 'Extreme outliers can skew arithmetic mean; review the median value for skewed distributions.',
-    relatedCalculatorSlugs: ['percentage-calculator', 'ratio-calculator'],
+    formula: 'Average (Mean) = Sum of all values ÷ Count of values',
+    formulaExplanation: 'Add every number in the set to get the sum, count how many numbers there are, then divide the sum by the count. The result is the arithmetic mean.',
+    example: 'For the set 10, 20, 30, 40, 50: the sum is 150 and the count is 5, so the average is 150 ÷ 5 = 30. The median (middle value) is also 30.',
+    limitations: 'Extreme outliers can pull the mean away from the typical value; review the median for skewed data. Non-numeric entries are ignored.',
+    seoTitle: 'Average Calculator – Calculate the Mean of Numbers | Calci4U',
+    seoDescription: 'Calculate the average (mean) of any numbers instantly. See the sum, count, median and range with the full sum ÷ count step-by-step working.',
+    relatedCalculatorSlugs: ['statistics-calculator', 'percentage-calculator', 'ratio-calculator'],
+    howItWorks: 'The average calculator adds all your numbers together to get the sum, counts how many values you entered, and divides the sum by the count. It also reports the median and range so you can judge whether the mean is representative.',
+    useCases: ['Averaging test, quiz or assignment scores', 'Finding the mean of monthly expenses or measurements', 'Computing an overall rating from multiple reviews', 'Quick sanity checks on a data set before deeper statistics'],
     faqs: [
       {
         question: 'What is the difference between mean and median?',
-        answer: 'Mean is the mathematical average of all numbers, while median is the exact middle number when values are sorted.'
+        answer: 'Mean is the arithmetic average of all numbers, while median is the exact middle number when values are sorted.'
+      },
+      {
+        question: 'How do you calculate the average of numbers?',
+        answer: 'Add all the numbers together, count how many there are, and divide the sum by the count. For 10, 20 and 30, the average is (10 + 20 + 30) ÷ 3 = 20.'
+      },
+      {
+        question: 'How do I average more than two numbers?',
+        answer: 'Enter every value separated by commas or spaces. The calculator sums them all and divides by the total count, however many numbers there are.'
+      },
+      {
+        question: 'Should I use the average calculator or the statistics calculator?',
+        answer: 'Use the average calculator for mean, median and range. Use the statistics calculator when you also need variance, standard deviation and quartiles.'
       }
     ]
   },
@@ -554,23 +572,39 @@ export const calculators: Calculator[] = [
     id: 'ratio-calculator',
     slug: 'ratio-calculator',
     title: 'Ratio Calculator',
-    shortDescription: 'Simplify ratios to lowest terms and compute proportional scaling factors.',
-    fullDescription: 'Enter any two numbers to find their irreducible simplified ratio, greatest common divisor (GCD), and decimal fraction.',
+    shortDescription: 'Simplify ratios to their lowest terms with the GCD method and see equivalent ratios, decimals and step-by-step working.',
+    fullDescription: 'Enter any two numbers to reduce their ratio to the simplest form. This ratio calculator finds the greatest common divisor (GCD), divides both terms by it, and shows the decimal value plus equivalent ratios — ideal for recipes, aspect ratios, scale drawings and proportion problems.',
     categoryId: 'mathematics',
     categoryName: 'Mathematics Calculators',
     inputs: [
       { name: 'partA', label: 'Value A', type: 'number', defaultValue: 16, min: 1, max: 1000000, step: 1 },
       { name: 'partB', label: 'Value B', type: 'number', defaultValue: 24, min: 1, max: 1000000, step: 1 }
     ],
-    formula: 'Ratio = A / GCD(A, B) : B / GCD(A, B)',
-    formulaExplanation: 'Reduces terms using Euclid’s algorithm for finding the greatest common divisor.',
-    example: 'A ratio of 16 : 24 simplifies down to 2 : 3 (divisor 8).',
-    limitations: 'Inputs should be positive integers for exact integer ratio factorization.',
-    relatedCalculatorSlugs: ['percentage-calculator', 'average-calculator'],
+    formula: 'Simplified Ratio = A ÷ GCD(A, B) : B ÷ GCD(A, B)',
+    formulaExplanation: 'Find the greatest common divisor (GCD) of the two numbers using Euclid’s algorithm, then divide both terms by it. Dividing both terms by the same number produces an equivalent ratio in its lowest terms.',
+    example: 'For 16 : 24, the GCD is 8. Dividing both terms by 8 gives 16 ÷ 8 = 2 and 24 ÷ 8 = 3, so 16 : 24 simplifies to 2 : 3. As a decimal, 16 ÷ 24 = 0.6667. Equivalent ratios include 4 : 6, 8 : 12 and 32 : 48.',
+    limitations: 'Inputs are treated as positive numbers for exact integer ratio factorisation. A zero second term (A : 0) is shown as-is and cannot be reduced.',
+    seoTitle: 'Ratio Calculator – Simplify Ratios & Equivalent Ratios | Calci4U',
+    seoDescription: 'Simplify any ratio to its lowest terms with the GCD method. See equivalent ratios, decimal values and step-by-step working for aspect ratios, recipes and proportions.',
+    relatedCalculatorSlugs: ['percentage-calculator', 'average-calculator', 'fraction-calculator'],
+    howItWorks: 'The ratio calculator finds the greatest common divisor of your two numbers, divides both terms by it, and writes the reduced ratio. Because both terms are divided by the same number, the value of the ratio is unchanged — only its form is simpler.',
+    useCases: ['Simplifying aspect ratios such as 1920:1080 for screens and images', 'Scaling recipe ingredient proportions up or down', 'Reducing map scales and scale-drawing ratios', 'Checking equivalent ratios in proportion and similarity problems'],
     faqs: [
       {
         question: 'What is an aspect ratio?',
         answer: 'An aspect ratio expresses proportional width to height, such as 16:9 for widescreen displays or 4:3 for standard screens.'
+      },
+      {
+        question: 'How do you simplify a ratio?',
+        answer: 'Find the greatest common divisor (GCD) of the two numbers and divide both terms by it. For example, 16:24 has a GCD of 8, so it simplifies to 2:3.'
+      },
+      {
+        question: 'What are equivalent ratios?',
+        answer: 'Equivalent ratios describe the same relationship, such as 1:2, 2:4 and 5:10. Multiply or divide both terms by the same non-zero number to get an equivalent ratio.'
+      },
+      {
+        question: 'How do I convert a ratio to a decimal?',
+        answer: 'Divide the first term by the second. For 3:4 the decimal is 3 ÷ 4 = 0.75.'
       }
     ]
   },
@@ -801,8 +835,8 @@ export const calculators: Calculator[] = [
     id: 'marks-percentage-calculator',
     slug: 'marks-percentage-calculator',
     title: 'Marks Percentage Calculator',
-    shortDescription: 'Calculate academic percentage, fraction score, and letter grade classification.',
-    fullDescription: 'Convert exam scores into overall percentage and standard letter grades (A+, A, B, C, D, F) for report cards and college admissions.',
+    shortDescription: 'Calculate percentage from marks scored out of total marks, with the fraction, step-by-step working and letter-grade interpretation.',
+    fullDescription: 'Convert exam or subject marks into a percentage. Enter the marks you scored and the maximum marks to get the percentage, the score as a fraction, and the matching letter grade — for report cards, results and admissions.',
     categoryId: 'education',
     categoryName: 'Education Calculators',
     isPopular: true,
@@ -811,15 +845,31 @@ export const calculators: Calculator[] = [
       { name: 'marksScored', label: 'Marks Scored', type: 'number', defaultValue: 435, min: 0, max: 5000, step: 0.5 },
       { name: 'totalMarks', label: 'Total Maximum Marks', type: 'number', defaultValue: 500, min: 1, max: 5000, step: 1 }
     ],
-    formula: 'Percentage % = (Marks Scored / Total Marks) × 100',
-    formulaExplanation: 'Standard academic evaluation dividing raw score by maximum achievable points.',
-    example: 'Scoring 435 out of 500 marks equals 87.0% (Grade A).',
-    limitations: 'Different universities may establish custom letter grade cutoffs.',
-    relatedCalculatorSlugs: ['cgpa-calculator', 'exam-score-calculator', 'percentage-calculator'],
+    formula: 'Percentage % = (Marks Scored ÷ Total Marks) × 100',
+    formulaExplanation: 'Divide the marks you scored by the maximum marks, then multiply by 100. The same value expressed as a fraction (marks scored / total marks) is the unmultiplied form.',
+    example: 'Scoring 435 out of 500: (435 ÷ 500) × 100 = 87% (letter grade B on the standard A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60 scale).',
+    limitations: 'Different universities and boards set their own letter-grade cutoffs, so the letter shown is a guide only. Verify against your official grading policy.',
+    seoTitle: 'Marks Percentage Calculator – Marks to Percentage & Grade | Calci4U',
+    seoDescription: 'Calculate percentage from marks scored out of total marks. See the fraction, step-by-step working and letter grade for report cards, results and admissions.',
+    relatedCalculatorSlugs: ['grade-calculator', 'cgpa-calculator', 'exam-score-calculator', 'percentage-calculator'],
+    howItWorks: 'The marks percentage calculator divides your scored marks by the maximum marks and multiplies by 100. It also shows the raw fraction so you can see the relationship between the marks and the percentage.',
+    useCases: ['Converting subject or exam marks into a percentage for a report card', 'Aggregating marks across multiple subjects', 'Checking the percentage needed for a pass or distinction', 'Comparing results across subjects with different maximum marks'],
     faqs: [
+      {
+        question: 'How do you calculate percentage from marks?',
+        answer: 'Divide the marks scored by the total maximum marks and multiply by 100. For 435 out of 500, (435 ÷ 500) × 100 = 87%.'
+      },
       {
         question: 'How do you calculate percentage across 5 subjects?',
         answer: 'Sum the marks scored across all 5 subjects, divide by total possible marks (e.g. 500), and multiply by 100.'
+      },
+      {
+        question: 'What is the difference between a percentage and a grade?',
+        answer: 'A percentage is the numeric score out of 100; a letter grade is a band that percentage falls into (for example A for 90–100%). The cutoffs vary by institution.'
+      },
+      {
+        question: 'How is this different from the Grade Calculator?',
+        answer: 'This tool converts marks into a single percentage and letter grade. The Grade Calculator combines several weighted components (assignments, exams) into an overall course grade.'
       }
     ]
   },
@@ -827,23 +877,53 @@ export const calculators: Calculator[] = [
     id: 'cgpa-calculator',
     slug: 'cgpa-calculator',
     title: 'CGPA Calculator',
-    shortDescription: 'Convert Cumulative Grade Point Average (CGPA) to percentage and academic division.',
-    fullDescription: 'Converts 10.0 scale collegiate CGPA into official percentage equivalent following standard CBSE / AICTE guidelines.',
+    shortDescription: 'Combine semester GPAs into a cumulative CGPA, then convert it to an equivalent percentage using CBSE/AICTE, 4.0, 7.0, 5.0, or a custom multiplier.',
+    fullDescription: 'Free CGPA calculator. Enter each semester\'s GPA and credits to get your cumulative credit-weighted CGPA across your whole programme, then see its equivalent percentage and academic division using your institution\'s scale — including the CBSE/AICTE 9.5× rule.',
     categoryId: 'education',
     categoryName: 'Education Calculators',
     isPopular: true,
+    isRecommended: true,
     inputs: [
-      { name: 'cgpa', label: 'Enter CGPA (10.0 Scale)', type: 'number', defaultValue: 8.4, min: 1, max: 10, step: 0.1 }
+      { name: 'semesters', label: 'Semester GPAs (Name: GPA, Credits)', type: 'text', defaultValue: 'Semester 1: 7.8, 20 | Semester 2: 8.2, 20 | Semester 3: 8.6, 22 | Semester 4: 8.9, 22', helpText: 'Each semester as Name: GPA, Credits separated by |' },
+      { name: 'gradingScale', label: 'Grading Scale', type: 'select', defaultValue: 'scale-10.0-cbse', options: [
+        { label: '10.0 Scale × 9.5 (CBSE/AICTE)', value: 'scale-10.0-cbse' },
+        { label: '10.0 Scale × 10', value: 'scale-10.0-x10' },
+        { label: '4.0 Scale', value: 'scale-4.0' },
+        { label: '7.0 Scale', value: 'scale-7.0' },
+        { label: '5.0 Scale', value: 'scale-5.0' },
+        { label: 'Custom Multiplier', value: 'custom' }
+      ] },
+      { name: 'customMultiplier', label: 'Custom Multiplier', type: 'number', defaultValue: 9.5, min: 0.1, max: 50, step: 0.1, helpText: 'Used only when Custom Multiplier scale is selected' }
     ],
-    formula: 'Equivalent Percentage % = CGPA × 9.5',
-    formulaExplanation: 'The Central Board of Secondary Education (CBSE) standard formula derived from historical percentile distribution.',
-    example: 'A CGPA of 8.4 translates to (8.4 × 9.5) = 79.8% (First Class with Distinction).',
-    limitations: 'Some private universities use a direct 10x multiplier instead of 9.5x. Consult your official transcript handbook.',
-    relatedCalculatorSlugs: ['marks-percentage-calculator', 'exam-score-calculator'],
+    formula: 'CGPA = Σ(Semester GPA × Credits) ÷ Σ Credits  |  Percentage = CGPA × Multiplier (scale-dependent)',
+    formulaExplanation: 'Each semester GPA is multiplied by its credits to get quality points, summed, and divided by total credits to give a cumulative credit-weighted CGPA. The percentage equivalent is then CGPA × 9.5 (CBSE/AICTE) or (CGPA ÷ Scale Max) × 100 for other scales.',
+    example: 'Four semesters (7.8, 8.2, 8.6, 8.9 with 20, 20, 22, 22 credits) → (156 + 164 + 189.2 + 195.8) ÷ 84 = 705 ÷ 84 = 8.39 CGPA → 8.39 × 9.5 = 79.71% (First Class with Distinction).',
+    limitations: 'Semesters with zero or negative credits are ignored. Some universities use their own conversion formula; verify against your official transcript or academic handbook.',
+    seoDescription: 'Free CGPA calculator. Combine semester GPAs into a cumulative CGPA and convert it to a percentage using CBSE/AICTE 9.5×, 4.0, 7.0, 5.0, or a custom multiplier.',
+    relatedCalculatorSlugs: ['gpa-calculator', 'cgpa-to-percentage-calculator', 'marks-percentage-calculator', 'grade-calculator'],
+    howItWorks: 'The calculator treats each semester GPA like a weighted component: multiply it by the semester\'s credits, sum the quality points, and divide by total credits for your cumulative CGPA. It then converts that CGPA to a percentage using your selected scale.',
+    useCases: [
+      'Combining multiple semester GPAs into a cumulative college CGPA',
+      'Converting a CGPA to an equivalent percentage for job or university applications',
+      'Checking your academic division or classification',
+      'Applying a custom multiplier used by a specific university'
+    ],
     faqs: [
       {
-        question: 'Why does CBSE use a 9.5 multiplier?',
-        answer: 'The 9.5 multiplier was statistically calculated by analyzing the average percentage of candidates who scored between 91-100 marks.'
+        question: 'Why does CBSE multiply by 9.5?',
+        answer: 'The 9.5 multiplier was statistically derived from the average percentage of candidates who scored between 91 and 100 marks.'
+      },
+      {
+        question: 'How do I combine multiple semesters?',
+        answer: 'Enter each semester\'s GPA and the credits it carried. The calculator weights each semester by its credits, so a heavier semester influences the cumulative CGPA more strongly.'
+      },
+      {
+        question: 'Is 8.4 CGPA the same as 79.8%?',
+        answer: 'On the CBSE/AICTE 10.0 scale, yes: 8.4 × 9.5 = 79.8%, which is First Class with Distinction under common Indian classifications.'
+      },
+      {
+        question: 'What if my university uses a different conversion?',
+        answer: 'Choose the Custom Multiplier scale and enter the factor your institution uses (for example 10 for a direct 10× rule).'
       }
     ]
   },
@@ -881,32 +961,37 @@ export const calculators: Calculator[] = [
     id: 'grade-calculator',
     slug: 'grade-calculator',
     title: 'Grade Calculator',
-    shortDescription: 'Calculate weighted course grade from multiple assignments, exams, and their weightings.',
-    fullDescription: 'Track your academic performance across multiple graded components. Enter each assignment, quiz, midterm, or final with its score and weight to compute your current weighted grade, and see what you need on remaining assessments to reach your target course grade.',
+    shortDescription: 'Weighted grade calculator: combine assignments, exams and their weights to get your course grade and the score needed on remaining work.',
+    fullDescription: 'Free weighted grade calculator for students. Add each assignment, quiz, project, midterm or final with the score you earned and its percentage weight, then see your weighted course grade, its letter grade, and exactly what average you need on remaining work to reach your target — with a full step-by-step solution.',
     categoryId: 'education',
     categoryName: 'Education Calculators',
     isRecentlyAdded: true,
     inputs: [
-      { name: 'componentEntries', label: 'Components (Score: Weight)', type: 'text', defaultValue: '85: 20, 78: 30, 92: 50', helpText: 'Enter comma-separated pairs like 85: 20, 70: 30, 90: 50' },
+      { name: 'componentEntries', label: 'Components (Score: Weight)', type: 'text', defaultValue: '90: 20, 80: 30, 85: 40', helpText: 'Enter comma-separated pairs like 90: 20, 80: 30, 85: 40' },
       { name: 'targetGrade', label: 'Target Course Grade', type: 'number', defaultValue: 85, min: 0, max: 100, step: 0.5, unit: '%' }
     ],
-    formula: 'Weighted Grade = Σ(Score × Weight) ÷ Σ Weights | Needed on Remaining = [Target × TotalWeight − CurrentWeightedSum] ÷ RemainingWeight',
-    formulaExplanation: 'Each component score is multiplied by its percentage weight, summed, and divided by total weight to get the weighted average. The remaining assessment requirement isolates the unknown final component score needed to reach your target.',
-    example: 'Components 85 (20%), 78 (30%), 92 (50%) → weighted grade = (85×0.20 + 78×0.30 + 92×0.50) = 86.1%. If all components are complete and your target is 88%, you are 1.9% below target.',
-    limitations: 'Assumes weights sum to 100% for a complete course. Does not account for curve grading, extra credit, dropped lowest scores, or pass/fail components.',
-    relatedCalculatorSlugs: ['marks-percentage-calculator', 'cgpa-calculator', 'gpa-calculator', 'exam-score-calculator'],
+    formula: 'Weighted Grade = Σ(Score × Weight) ÷ Σ Weights | Required Average = (Target − Points Earned) ÷ Remaining Weight × 100',
+    formulaExplanation: 'Each component score (0–100) is multiplied by its weight expressed as a percentage, so a score of 90 at 20% weight contributes 90 × 0.20 = 18 points. Add every component\'s points, then divide by the total weight entered to get the weighted average. For final-grade planning, the average needed on remaining work isolates the unknown remaining score.',
+    example: 'Homework 90% at 20%, Midterm 80% at 30%, Project 85% at 40% (90% of weight graded) → 18 + 24 + 34 = 76 points; weighted grade = 76 ÷ 90 × 100 = 84.44% (letter B). With 10% remaining and an 85% target you need (85 − 76) ÷ 10 × 100 = 90% on the remaining work.',
+    limitations: 'Letter grades use common US cutoffs (A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F below 60) and may differ by institution. Does not account for curve grading, extra credit, dropped lowest scores, or pass/fail components.',
+    seoDescription: 'Free weighted grade calculator. Enter assignment and exam scores with their weights to get your course grade, letter grade, and the score needed on remaining work to reach your target.',
+    relatedCalculatorSlugs: ['marks-percentage-calculator', 'exam-score-calculator', 'gpa-calculator', 'cgpa-calculator'],
     faqs: [
       {
         question: 'How is this different from the Exam Score Calculator?',
         answer: 'The Exam Score Calculator finds what you need on ONE final exam given your current course grade. The Grade Calculator combines MULTIPLE weighted components (assignments, quizzes, exams) into one overall course grade.'
       },
       {
-        question: 'Do component weights need to add to 100%?',
-        answer: 'For a complete course grade, yes. If your components sum to less than 100%, the result reflects only the graded portion completed so far.'
+        question: 'What is a weighted grade?',
+        answer: 'A weighted grade is an average where each component counts by a different percentage. Each score is multiplied by its weight, the products are added, and the sum is divided by the total weight.'
       },
       {
-        question: 'What if the required exam score exceeds 100%?',
-        answer: 'If the calculation returns over 100%, it means the target grade is mathematically impossible without extra credit.'
+        question: 'Do component weights need to add to 100%?',
+        answer: 'For a complete course grade, yes. If your components sum to less than 100%, the result reflects only the graded portion completed so far, and the planner uses the remaining weight.'
+      },
+      {
+        question: 'What if the required score exceeds 100%?',
+        answer: 'If the required average comes out above 100%, the target grade is mathematically impossible without extra credit — the calculator shows the highest grade you can still reach.'
       },
       {
         question: 'Can I use this for unweighted grades?',
@@ -1061,15 +1146,35 @@ export const calculators: Calculator[] = [
         ]
       }
     ],
-    formula: '°F = (°C × 9/5) + 32 | °C = (°F - 32) × 5/9 | K = °C + 273.15',
-    formulaExplanation: 'Exact thermodynamic thermal conversion equations.',
-    example: '100°C (water boiling point) converts to 212°F.',
-    limitations: 'Cannot drop below Absolute Zero (-273.15°C or 0 Kelvin).',
-    relatedCalculatorSlugs: ['length-converter', 'weight-converter'],
+    formula: '°F = (°C × 9/5) + 32 | °C = (°F − 32) × 5/9 | K = °C + 273.15 | °C = K − 273.15',
+    formulaExplanation: 'Temperature scales have different zero points, so each conversion combines a multiplier with an offset. Celsius and Kelvin use the same degree size (K = °C + 273.15, so °C = K − 273.15); Fahrenheit uses °F = (°C × 9/5) + 32.',
+    example: 'Kelvin to Celsius: 300 K − 273.15 = 26.85 °C. Celsius to Fahrenheit: 100 °C × 9/5 + 32 = 212 °F. Celsius and Fahrenheit are equal at −40° (−40 °C = −40 °F).',
+    limitations: 'Temperature cannot drop below absolute zero (0 K = −273.15 °C = −459.67 °F). Kelvin is not written with a degree sign.',
+    seoTitle: 'Temperature Converter – Celsius, Fahrenheit & Kelvin | Calci4U',
+    seoDescription: 'Convert temperature between Celsius, Fahrenheit and Kelvin instantly, including Kelvin to Celsius (°C = K − 273.15). See the exact formula and step-by-step working.',
+    relatedCalculatorSlugs: ['length-converter', 'weight-converter', 'data-storage-converter'],
+    howItWorks: 'To convert between scales, the calculator passes through Celsius: it first converts your input to Celsius (subtracting 273.15 from Kelvin, or applying (°F − 32) × 5/9 to Fahrenheit), then converts Celsius to the target scale.',
+    useCases: ['Converting weather forecasts between °C and °F when travelling', 'Translating Kelvin readings in physics and chemistry problems', 'Setting oven and food-safe temperatures across recipes', 'Converting laboratory and scientific temperature data'],
     faqs: [
+      {
+        question: 'How do I convert Kelvin to Celsius?',
+        answer: 'Subtract 273.15 from the Kelvin value: °C = K − 273.15. For example, 300 K − 273.15 = 26.85 °C.'
+      },
+      {
+        question: 'What is the Celsius to Fahrenheit formula?',
+        answer: '°F = (°C × 9/5) + 32. To convert back: °C = (°F − 32) × 5/9.'
+      },
       {
         question: 'At what temperature are Celsius and Fahrenheit equal?',
         answer: 'Celsius and Fahrenheit are equal at -40 degrees (-40°C = -40°F).'
+      },
+      {
+        question: 'Is Kelvin written with a degree sign?',
+        answer: 'No. The kelvin is an absolute temperature scale and is written as a plain number with the unit K, for example 300 K, not 300°K.'
+      },
+      {
+        question: 'What is absolute zero?',
+        answer: 'Absolute zero is 0 K, equal to −273.15 °C or −459.67 °F, the lowest possible temperature.'
       }
     ]
   },
@@ -1077,8 +1182,8 @@ export const calculators: Calculator[] = [
     id: 'data-storage-converter',
     slug: 'data-storage-converter',
     title: 'Data Storage Converter',
-    shortDescription: 'Convert digital storage sizes across Bytes, KB, MB, GB, and TB.',
-    fullDescription: 'Calculate actual file sizes and storage drives using standard binary (1024) computing factors.',
+    shortDescription: 'Convert data sizes between KB, MB, GB and TB, with both binary (1024) and decimal (1000) results and clear unit labels.',
+    fullDescription: 'Convert digital storage and file sizes across KB, MB, GB and TB. This data storage converter uses the binary (1024) standard used by operating systems, and also shows the decimal (1000) equivalent used by drive makers, so you always know which standard applies.',
     categoryId: 'conversions',
     categoryName: 'Conversion Calculators',
     isRecentlyAdded: true,
@@ -1109,15 +1214,35 @@ export const calculators: Calculator[] = [
         ]
       }
     ],
-    formula: 'Target = Value × (From Factor / To Factor)',
-    formulaExplanation: 'Binary 1024 base scaling across computing hardware memory layers.',
-    example: '16 GB converts to 16,384 MB.',
-    limitations: 'Uses binary (1024) factor rather than decimal (1000) marketing ratings.',
-    relatedCalculatorSlugs: ['length-converter'],
+    formula: 'Target (binary) = Value × 1024^(from − to) | Decimal (1000) equivalent shown alongside',
+    formulaExplanation: 'The converter uses the binary standard where 1 KB = 1,024 bytes, 1 MB = 1,024 KB, 1 GB = 1,024 MB and 1 TB = 1,024 GB. The decimal standard used by drive makers is 1 kB = 1,000 bytes, 1 MB = 1,000 kB, 1 GB = 1,000 MB and 1 TB = 1,000 GB.',
+    example: '16 GB = 16 × 1,024 = 16,384 MB in binary (the value operating systems report). In decimal, 16 GB = 16,000 MB. 1 TB = 1,024 GB binary but 1,000 GB decimal.',
+    limitations: 'The interactive result uses binary (1024) units. Operating-system labels like “GB” are technically gibibytes (GiB); decimal (1000) values are provided for comparison only — never mix the two standards in one calculation.',
+    seoTitle: 'Data Storage Converter – TB to GB, GB to TB (1024 vs 1000) | Calci4U',
+    seoDescription: 'Convert data sizes between KB, MB, GB and TB. See binary (1024) results used by operating systems and the decimal (1000) equivalent used by drive makers, clearly labelled.',
+    relatedCalculatorSlugs: ['length-converter', 'weight-converter'],
+    howItWorks: 'The data storage converter applies the binary (1024) standard that operating systems use, and also reports the decimal (1000) equivalent. Because a “GB” in an OS is really a gibibyte (GiB), it always labels which standard a result belongs to.',
+    useCases: ['Working out how much free space a file needs', 'Explaining why a 1 TB drive shows as roughly 931 GB in your OS', 'Comparing advertised vs usable storage on phones and SSDs', 'Converting download and backup sizes between units'],
     faqs: [
       {
+        question: 'How many GB are in a TB?',
+        answer: 'In binary (the standard operating systems use), 1 TB = 1,024 GB. In decimal (used by drive makers), 1 TB = 1,000 GB.'
+      },
+      {
+        question: 'How many MB are in a GB?',
+        answer: 'In binary computing, 1 GB = 1,024 MB. In decimal terms, 1 GB = 1,000 MB.'
+      },
+      {
         question: 'Why does a 1TB hard drive show as ~931GB on Windows?',
-        answer: 'Hard drive manufacturers market in decimal (1000^4 bytes), whereas operating systems calculate in binary (1024^4 bytes).'
+        answer: 'Hard drive manufacturers market in decimal (1000^4 bytes), whereas operating systems calculate in binary (1024^4 bytes). 1,000,000,000,000 ÷ 1024^4 ≈ 931 GiB.'
+      },
+      {
+        question: 'What is the difference between GB and GiB?',
+        answer: 'GB (decimal) is 1,000,000,000 bytes; GiB (binary) is 1,073,741,824 bytes. Operating systems label GiB as “GB”, which is why a drive shows less than advertised.'
+      },
+      {
+        question: 'Should I use 1000 or 1024?',
+        answer: 'Use 1024 for RAM, file sizes and anything an operating system reports; use 1000 for advertised drive and network capacities. State which standard you are using.'
       }
     ]
   },
@@ -1583,32 +1708,52 @@ export const calculators: Calculator[] = [
     id: 'gpa-calculator',
     slug: 'gpa-calculator',
     title: 'GPA Calculator',
-    shortDescription: 'Calculate weighted Grade Point Average (GPA) from course grades and credits on configurable grading scales.',
-    fullDescription: 'Compute your semester or cumulative GPA by entering course grades and credit hours. Choose your university\'s grading scale (4.0, 4.0 with +/- , 10.0, or 5.0) so the calculation matches your institution\'s system.',
+    shortDescription: 'Weighted GPA calculator: enter course grades and credits to get your GPA, percentage equivalent, and the average you need on remaining credits to hit a target.',
+    fullDescription: 'Free GPA calculator for college and high-school students. Add each course with its letter grade and credit hours, choose your institution\'s grading scale (4.0, 4.0 with +/-, 10.0, or 5.0), and see your weighted grade point average, its percentage equivalent, a course-by-course breakdown, and exactly what average you need on future credits to reach a target GPA.',
     categoryId: 'education',
     categoryName: 'Education Calculators',
+    isPopular: true,
+    isRecommended: true,
     inputs: [
-      { name: 'gradingScale', label: 'Grading Scale', type: 'select', defaultValue: 'scale-4.0', options: [
-        { label: '4.0 Scale (Standard)', value: 'scale-4.0' },
+      { name: 'gradingScale', label: 'Grading Scale', type: 'select', defaultValue: 'scale-4.0-pm', options: [
         { label: '4.0 Scale with +/-', value: 'scale-4.0-pm' },
+        { label: '4.0 Scale (Standard)', value: 'scale-4.0' },
         { label: '10.0 Scale', value: 'scale-10.0' },
         { label: '5.0 Scale', value: 'scale-5.0' }
       ] },
-      { name: 'courseEntries', label: 'Courses (Grade: Credits)', type: 'text', defaultValue: 'A: 3, B: 4, A: 4, C: 3', helpText: 'Enter comma-separated pairs like A: 3, B+: 4, C: 3' }
+      { name: 'courseEntries', label: 'Courses (Grade: Credits)', type: 'text', defaultValue: 'A: 3, B+: 4, A-: 3, B: 3', helpText: 'Enter comma-separated pairs like A: 3, B+: 4, C: 3' },
+      { name: 'targetGpa', label: 'Target GPA (optional)', type: 'number', defaultValue: 3.5, min: 0, max: 4, step: 0.01 },
+      { name: 'futureCredits', label: 'Future Credits Remaining', type: 'number', defaultValue: 15, min: 0, max: 300, step: 1, helpText: 'Credits still to complete in your programme' }
     ],
-    formula: 'GPA = Σ(Grade Points × Credits) ÷ Σ Credits',
-    formulaExplanation: 'Each letter grade is converted to grade points according to the selected scale, multiplied by course credits, summed, and divided by total credits.',
-    example: 'Grades A (3 credits), B (4 credits), A (4 credits), C (3 credits) on the 4.0 scale → (4×3 + 3×4 + 4×4 + 2×3) ÷ 14 = 46 ÷ 14 ≈ 3.29 GPA.',
-    limitations: 'Grade-to-point mappings follow common conventions; some universities use different mappings. Unrecognised grades are ignored.',
-    relatedCalculatorSlugs: ['cgpa-to-percentage-calculator', 'marks-percentage-calculator', 'cgpa-calculator'],
+    formula: 'GPA = Σ(Grade Points × Credits) ÷ Σ Credits  |  Required Avg = [Target × (Done + Remaining) − Earned Quality] ÷ Remaining Credits',
+    formulaExplanation: 'Each letter grade is converted to grade points on the selected scale, multiplied by the course credits to get quality points. Sum every course\'s quality points and divide by total credits for the GPA. The target planner isolates the average grade point per remaining credit needed to finish with your desired GPA.',
+    example: 'Calculus (A, 4 cr), Physics (B+, 4 cr), Chemistry (A−, 3 cr), Elective (B, 3 cr) on the 4.0 +/- scale → (4.0×4 + 3.3×4 + 3.7×3 + 3.0×3) ÷ 14 = 49.3 ÷ 14 = 3.52 GPA.',
+    limitations: 'Grade-to-point mappings follow common conventions; some universities use different mappings. The percentage equivalent assumes the GPA is a fraction of the scale maximum and may differ from your institution\'s official conversion.',
+    seoDescription: 'Free GPA calculator. Enter course grades and credits to get your weighted GPA, percentage equivalent, and the average you need on remaining credits to reach a target GPA.',
+    relatedCalculatorSlugs: ['cgpa-calculator', 'grade-calculator', 'marks-percentage-calculator', 'cgpa-to-percentage-calculator'],
+    howItWorks: 'The calculator converts each letter grade into grade points using your chosen scale, multiplies by the course\'s credit hours, and sums the quality points across all courses. Dividing that sum by total credits gives your credit-weighted GPA, and dividing by the scale maximum gives a percentage equivalent.',
+    useCases: [
+      'Computing a semester or term GPA from course grades and credits',
+      'Checking your standing against a scholarship or honours GPA threshold',
+      'Planning what average you need on remaining credits to reach a target GPA',
+      'Comparing weighted GPAs across different grading scales'
+    ],
     faqs: [
       {
         question: 'What is a weighted GPA?',
-        answer: 'Courses with more credits contribute more to the GPA, so a 4-credit course affects the average twice as much as a 2-credit course.'
+        answer: 'A weighted GPA multiplies each course\'s grade points by its credits, so a 4-credit course counts twice as much as a 2-credit course. This GPA calculator is credit-weighted.'
       },
       {
-        question: 'Which scale should I choose?',
-        answer: 'Choose the scale your university uses. Most US institutions use 4.0; many Indian universities use 10.0.'
+        question: 'Which grading scale should I choose?',
+        answer: 'Pick the scale your institution uses. Most US universities use a 4.0 scale (with or without +/-); many Indian universities use a 10.0 scale. Changing the scale relabels the grades without changing your credits.'
+      },
+      {
+        question: 'How do I calculate the GPA I need on remaining courses?',
+        answer: 'Enter your target GPA and the credits you still have left. The planner works out the average grade point per remaining credit required, and the lowest single letter grade that still clears your target.'
+      },
+      {
+        question: 'How is GPA different from CGPA?',
+        answer: 'GPA usually refers to one term or semester; CGPA is the cumulative average across your whole programme. Use the CGPA calculator to combine multiple semester GPAs.'
       }
     ]
   },

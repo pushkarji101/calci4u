@@ -79,13 +79,15 @@ export function gcd(a: number, b: number): number {
   return a;
 }
 
-export function simplifyRatio(a: number, b: number): { simplified: string; factorA: number; factorB: number } {
-  if (b === 0) return { simplified: `${a} : 0`, factorA: a, factorB: 0 };
+export function simplifyRatio(a: number, b: number): { simplified: string; factorA: number; factorB: number; divisor: number; decimal: number } {
+  if (b === 0) return { simplified: `${a} : 0`, factorA: a, factorB: 0, divisor: 0, decimal: 0 };
   const divisor = gcd(a, b);
   return {
     simplified: `${a / divisor} : ${b / divisor}`,
     factorA: a / divisor,
-    factorB: b / divisor
+    factorB: b / divisor,
+    divisor,
+    decimal: Number((a / b).toFixed(6))
   };
 }
 

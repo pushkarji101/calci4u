@@ -1,0 +1,126 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import GpaCalculatorForm from '../../components/GpaCalculator/GpaCalculatorForm.astro';
+import GpaCalculatorResult from '../../components/GpaCalculator/GpaCalculatorResult.astro';
+import { calculators } from '../../data/calculators';
+import { computeGpa } from '../../utils/calculations';
+
+const calculator = calculators.find((c) => c.slug === 'gpa-calculator')!;
+
+// Default worked example: a realistic semester on the 4.0 scale.
+const defaultCourses = [
+  { id: 'calc-1', name: 'Calculus', grade: 'A', credits: 4 },
+  { id: 'calc-2', name: 'Physics', grade: 'B+', credits: 4 },
+  { id: 'calc-3', name: 'Chemistry', grade: 'A-', credits: 3 },
+  { id: 'calc-4', name: 'Elective', grade: 'B', credits: 3 }
+];
+const defaultScale = 'scale-4.0-pm';
+const defaultTarget = 3.5;
+const defaultFuture = 15;
+
+const initial = computeGpa(defaultCourses, defaultScale, defaultTarget, defaultFuture);
+---
+
+<CalculatorLayout
+  calculator={calculator}
+  title="GPA Calculator – Weighted Grade Point Average & Target Planner | Calci4U"
+  description="Free GPA calculator. Enter course grades and credits to get your weighted grade point average, percentage equivalent, and exactly what average you need on remaining credits to reach your target GPA."
+>
+  <div slot="calculator-form" class="h-full">
+    <GpaCalculatorForm
+      calculatorId={calculator.id}
+      courses={defaultCourses}
+      scaleId={defaultScale}
+      targetGpa={defaultTarget}
+      futureCredits={defaultFuture}
+    />
+  </div>
+
+  <div slot="calculator-result" class="h-full">
+    <GpaCalculatorResult
+      calculatorId={calculator.id}
+      initial={initial}
+      scaleMax={initial.scaleMax}
+      targetGpa={defaultTarget}
+      futureCredits={defaultFuture}
+    />
+  </div>
+
+  <section slot="extra-content" class="my-8 sm:my-10 space-y-6">
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">What Is a Weighted GPA?</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Your Grade Point Average (GPA) is the average of the grade points you earned, weighted by how many credits each course
+        carried. A 4-credit course therefore pulls your GPA twice as strongly as a 2-credit course. This <strong>GPA
+        calculator</strong> multiplies each course's grade points by its credits, adds those quality points, and divides by
+        your total credits — the same method universities and colleges use on official transcripts.
+      </p>
+    </article>
+
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">GPA Formula</h2>
+      <div class="p-4 rounded-[8px] font-mono text-sm font-semibold overflow-x-auto" style="background-color:var(--c4u-formula-bg,#f1f5f9);border:1px solid var(--c4u-formula-border,#e2e8f0);color:var(--c4u-formula-text,#0078d4)">GPA = Σ (Grade Points × Credits) ÷ Σ Credits</div>
+      <p class="mt-3 text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Each letter grade is converted to grade points using your chosen scale (4.0, 4.0 with +/-, 10.0, or 5.0). A grade of
+        A on a 4.0 scale is worth 4 points; on a 10.0 scale it is worth 9 points. Multiply by the course's credits to get its
+        quality points, sum every course's quality points, then divide by total credits.
+      </p>
+    </article>
+
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">How to Use This GPA Calculator</h2>
+      <ol class="text-sm leading-relaxed list-decimal pl-5 space-y-1.5" style="color:var(--c4u-text-muted,#616161)">
+        <li>Select the grading scale your institution uses (4.0, 4.0 with +/-, 10.0, or 5.0).</li>
+        <li>Add a row for each course and pick the letter grade you earned.</li>
+        <li>Enter the course's credit hours (usually shown on your course outline or transcript).</li>
+        <li>Use <strong>Add Course</strong> until every course is listed.</li>
+        <li>Read your weighted GPA, percentage equivalent, and the course-by-course quality points.</li>
+        <li>Enter a target GPA and your remaining credits to see the average you need on future work.</li>
+      </ol>
+    </article>
+
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">Worked Example</h2>
+      <p class="text-sm leading-relaxed mb-2" style="color:var(--c4u-text-muted,#616161)">
+        On the 4.0 scale with +/-, suppose Calculus (A, 4 credits), Physics (B+, 4 credits), Chemistry (A−, 3 credits), and an
+        Elective (B, 3 credits):
+      </p>
+      <ul class="text-sm leading-relaxed list-disc pl-5 space-y-1 font-mono" style="color:var(--c4u-text-dark,#262626)">
+        <li>Calculus: 4.0 × 4 = 16.0 quality points</li>
+        <li>Physics: 3.3 × 4 = 13.2 quality points</li>
+        <li>Chemistry: 3.7 × 3 = 11.1 quality points</li>
+        <li>Elective: 3.0 × 3 = 9.0 quality points</li>
+        <li>Total: 49.3 quality points ÷ 14 credits = 3.52 GPA</li>
+      </ul>
+    </article>
+
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">Target GPA Planner</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        The target planner answers the question every student asks: <em>“What do I need on my remaining courses to reach a
+        given GPA?”</em> It accounts for the credits you have already completed and the credits still to come, then tells you
+        the average grade point per remaining credit required — and the lowest single letter grade that still clears your
+        target. If the target is mathematically unreachable from your current standing, it says so honestly rather than
+        giving false hope.
+      </p>
+      <div class="mt-2 p-4 rounded-[8px] font-mono text-sm font-semibold overflow-x-auto" style="background-color:var(--c4u-formula-bg,#f1f5f9);border:1px solid var(--c4u-formula-border,#e2e8f0);color:var(--c4u-formula-text,#0078d4)">Required Avg = [Target × (Done Credits + Remaining Credits) − Earned Quality] ÷ Remaining Credits</div>
+    </article>
+
+    <article class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <h2 class="text-xl font-bold mb-3" style="color:var(--c4u-text,#0e1726)">GPA vs. CGPA</h2>
+      <p class="text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        A <strong>GPA</strong> (Grade Point Average) usually refers to a single term or semester, while a <strong>CGPA</strong>
+        (Cumulative Grade Point Average) spans your entire programme. This calculator handles both: run it once per semester
+        for your GPA, or use the <a href="/calculators/cgpa-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline font-semibold">CGPA calculator</a>
+        to combine multiple semester GPAs into a cumulative result.
+      </p>
+    </article>
+  </section>
+</CalculatorLayout>
+
+<script>
+  import { initGpaCalculator } from '../../client/gpa-calculator';
+  document.addEventListener('DOMContentLoaded', () => {
+    initGpaCalculator();
+  });
+</script>

@@ -10,8 +10,14 @@ interface Props {
   calculator: Calculator;
   title?: string;
   description?: string;
+  initialResult?: {
+    primaryLabel: string;
+    primaryResult: string;
+    breakdown: { label: string; value: string; highlight?: boolean }[];
+    steps: string[];
+  };
 }
-const { calculator, title, description } = Astro.props;
+const { calculator, title, description, initialResult } = Astro.props;
 const category = getCategoryById(calculator.categoryId);
 const ogImage = category?.ogImage || 'https://calci4u.com/og-image.svg';
 
@@ -38,6 +44,21 @@ const webAppSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": `${calculator.title} - Free Online Calculator | Calci4U`,
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": `https://calci4u.com/calculators/${calculator.slug}/`
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Calci4U",
+    "url": "https://calci4u.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Calci4U",
+    "url": "https://calci4u.com",
+    "logo": "https://calci4u.com/favicon.svg"
+  },
   "operatingSystem": "All",
   "applicationCategory": categoryMapping[calculator.categoryId] || "UtilitiesApplication",
   "url": `https://calci4u.com/calculators/${calculator.slug}/`,
@@ -53,7 +74,7 @@ const webAppSchema = {
 ---
 
 <MainLayout
-  title={title || `${calculator.title} Online – Calculate Instantly | Calci4U`}
+  title={title || calculator.seoTitle || `${calculator.title} Online – Calculate Instantly | Calci4U`}
   description={description || calculator.seoDescription || `${calculator.shortDescription} Includes step-by-step formula, concrete example calculation, and frequently asked questions.`}
   canonicalPath={`/calculators/${calculator.slug}/`}
   ogImage={ogImage}
@@ -87,6 +108,46 @@ const webAppSchema = {
       {calculator.fullDescription}
     </p>
   </header>
+
+  <!-- AEO Quick Answer Block: server-rendered default result for answer engines -->
+  {initialResult && (
+    <section id="quick-answer" class="my-6 sm:my-8 rounded-[12px] border p-4 sm:p-6 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="text-lg" aria-hidden="true">💡</span>
+        <h2 class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">
+          Quick Answer
+        </h2>
+        <span class="text-xs text-[#0078d4] dark:text-[#58a6ff] font-semibold" style="color:var(--c4u-text,#0e1726)">
+          Default example result — enter your own values for a live calculation
+        </span>
+      </div>
+
+      <div class="p-4 rounded-[8px] border text-center" style="background-color:var(--c4u-info-box,rgba(239,246,255,0.40));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+        <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">
+          {initialResult.primaryLabel}
+        </span>
+        <span class="text-2xl sm:text-3xl font-extrabold text-[#0078d4] block font-mono tracking-tight" style="color:var(--c4u-text,#0e1726)">
+          {initialResult.primaryResult}
+        </span>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+          Result shown uses the calculator's default input values. Your live result will update when you change the inputs.
+        </p>
+      </div>
+
+      <div class="mt-4">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="text-lg" aria-hidden="true">📐</span>
+          <span class="text-sm font-bold" style="color:var(--c4u-text,#0e1726)">Formula</span>
+        </div>
+        <div class="p-3 rounded-[8px] font-mono text-sm font-semibold overflow-x-auto border" style="background-color:var(--c4u-formula-bg,#f1f5f9);border-color:var(--c4u-formula-border,#e2e8f0);color:var(--c4u-formula-text,#0078d4)">
+          {calculator.formula}
+        </div>
+        <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+          {calculator.formulaExplanation}
+        </p>
+      </div>
+    </section>
+  )}
 
   <!-- 3, 4, 5. Interactive Calculator Grid: Input Form + Result Card -->
   <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 my-6 sm:my-8" aria-label="Interactive Calculator Tool">

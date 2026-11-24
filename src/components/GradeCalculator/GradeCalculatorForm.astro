@@ -1,0 +1,202 @@
+---
+import type { GradeComponentInput } from '../../utils/calculations/education';
+import { letterGradeForScore } from '../../utils/calculations/education';
+
+interface Props {
+  calculatorId: string;
+  components: GradeComponentInput[];
+  targetGrade: number;
+  gradingScale?: 'standard' | 'detailed';
+}
+
+const { calculatorId, components, targetGrade, gradingScale = 'standard' } = Astro.props;
+
+const totalWeight = components.reduce((sum, c) => sum + c.weight, 0);
+const suggestedRemaining = Math.max(0, Number((100 - totalWeight).toFixed(2)));
+---
+
+<div
+  class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm"
+  style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
+  data-grade-form
+  data-calc-id={calculatorId}
+>
+  <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+      <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">1</span>
+      <span>Weighted Grade Inputs</span>
+    </h2>
+    <span class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">Weights in %</span>
+  </div>
+
+  <!-- Grading scale -->
+  <div class="mb-4">
+    <label for="grade-scale" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">
+      Grading Scale
+    </label>
+    <select
+      id="grade-scale"
+      class="c4u-select w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-colors duration-200 cursor-pointer"
+      style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+    >
+      <option value="standard" selected={gradingScale === 'standard'}>Standard (A, B, C, D, F)</option>
+      <option value="detailed" selected={gradingScale === 'detailed'}>Detailed (A, A−, B+, B, …)</option>
+    </select>
+    <p class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">
+      Letter grades shown are the standard US cutoffs (A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F &lt; 60). Your institution may differ.
+    </p>
+  </div>
+
+  <!-- Component rows -->
+  <div class="mb-2 flex items-center justify-between">
+    <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-faint,#9ca3af)">Assignments / Exams</span>
+    <span class="text-[11px] font-semibold" style="color:var(--c4u-text-muted,#616161)">Score (0–100) · Weight (%)</span>
+  </div>
+
+  <div id="grade-components" class="space-y-2.5">
+    {components.map((c, i) => (
+      <div class="grade-row grid grid-cols-1 sm:grid-cols-[1fr_84px_84px_56px_40px] gap-2 items-center p-2.5 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0);background-color:var(--c4u-input-bg,rgba(249,250,251,0.55))" data-grade-row>
+        <div>
+          <label class="sr-only" for={`grade-name-${i}`}>Component name</label>
+          <input
+            id={`grade-name-${i}`}
+            data-g="name"
+            type="text"
+            value={c.name}
+            placeholder="e.g. Homework…"
+            autocomplete="off"
+            class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+            style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+          />
+        </div>
+        <div>
+          <label class="sr-only" for={`grade-score-${i}`}>Score</label>
+          <input
+            id={`grade-score-${i}`}
+            data-g="score"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="100"
+            step="0.01"
+            value={c.score}
+            placeholder="Score"
+            class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center"
+            style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+          />
+        </div>
+        <div>
+          <label class="sr-only" for={`grade-weight-${i}`}>Weight (%)</label>
+          <input
+            id={`grade-weight-${i}`}
+            data-g="weight"
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="100"
+            step="0.01"
+            value={c.weight}
+            placeholder="Weight"
+            class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center"
+            style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px"
+          />
+        </div>
+        <div class="flex sm:justify-center">
+          <output data-g="letter" class="inline-flex items-center justify-center min-w-[44px] h-9 px-2 rounded-[6px] text-sm font-bold font-mono" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)" aria-label="Letter grade">{letterGradeForScore(c.score, gradingScale === 'detailed')}</output>
+        </div>
+        <div class="flex sm:justify-end">
+          <button
+            type="button"
+            data-g="remove"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-[8px] border text-[#b91c1c] hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c] transition-colors duration-200"
+            style="border-color:var(--c4u-border,#e2e8f0)"
+            aria-label="Remove component"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <button
+    type="button"
+    id="grade-add-component"
+    class="mt-3 w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] border border-dashed transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] inline-flex items-center justify-center gap-1.5"
+    style="border-color:rgba(0,120,212,0.45);color:var(--c4u-step-text,#0078d4);background-color:var(--c4u-info-box,rgba(239,246,255,0.35))"
+  >
+    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+    </svg>
+    <span>Add Component</span>
+  </button>
+
+  <p id="grade-weight-hint" class="mt-2 text-[11px] font-semibold" role="status" aria-live="polite" style="color:var(--c4u-text-muted,#616161)">
+    Total weight entered: {totalWeight}% · {suggestedRemaining > 0 ? `${suggestedRemaining}% remaining` : 'all weight allocated'}
+  </p>
+
+  <!-- Final Grade Planning -->
+  <fieldset class="mt-5 pt-5 border-t" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <legend class="text-sm font-bold mb-3 flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+      <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">3</span>
+      <span>Final Grade Planning</span>
+    </legend>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label for="grade-target" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">Desired Final Grade (%)</label>
+        <input
+          id="grade-target"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          max="100"
+          step="0.01"
+          value={targetGrade}
+          class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+          style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:46px"
+        />
+      </div>
+      <div>
+        <label for="grade-remaining" class="block text-xs sm:text-sm font-semibold mb-1" style="color:var(--c4u-text-dark,#262626)">Remaining Weight (%)</label>
+        <input
+          id="grade-remaining"
+          type="number"
+          inputmode="decimal"
+          min="0"
+          max="100"
+          step="0.01"
+          value={suggestedRemaining}
+          class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none"
+          style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:46px"
+        />
+        <p class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">Auto-set to 100 − entered weight. Edit if your syllabus weights differ.</p>
+      </div>
+    </div>
+    <p id="grade-error" class="hidden mt-2 text-[11px] font-semibold text-amber-600 dark:text-amber-400" role="alert" aria-live="polite"></p>
+  </fieldset>
+</div>
+
+<!-- Row template for the client-side "Add Component" action -->
+<template id="grade-row-template">
+  <div class="grade-row grid grid-cols-1 sm:grid-cols-[1fr_84px_84px_56px_40px] gap-2 items-center p-2.5 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0);background-color:var(--c4u-input-bg,rgba(249,250,251,0.55))" data-grade-row>
+    <div>
+      <input data-g="name" type="text" placeholder="e.g. Quiz…" autocomplete="off" aria-label="Component name" class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px" />
+    </div>
+    <div>
+      <input data-g="score" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0" placeholder="Score" aria-label="Score (0 to 100)" class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px" />
+    </div>
+    <div>
+      <input data-g="weight" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="0" placeholder="Weight" aria-label="Weight (%)" class="c4u-input w-full px-3 py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none text-center" style="background-color:var(--c4u-input-bg,#ffffff);border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:44px" />
+    </div>
+    <div class="flex sm:justify-center">
+      <output data-g="letter" class="inline-flex items-center justify-center min-w-[44px] h-9 px-2 rounded-[6px] text-sm font-bold font-mono" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)" aria-label="Letter grade">—</output>
+    </div>
+    <div class="flex sm:justify-end">
+      <button type="button" data-g="remove" class="inline-flex items-center justify-center w-10 h-10 rounded-[8px] border text-[#b91c1c] hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b91c1c] transition-colors duration-200" style="border-color:var(--c4u-border,#e2e8f0)" aria-label="Remove component">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+</template>

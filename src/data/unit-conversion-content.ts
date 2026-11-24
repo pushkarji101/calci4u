@@ -167,6 +167,214 @@ const FT2_TO_M2: ConversionContent = {
   ]
 };
 
+const KELVIN_TO_CELSIUS: ConversionContent = {
+  slug: 'kelvin-to-celsius',
+  fromUnit: {
+    title: 'Kelvin',
+    meaning: 'The SI base unit of thermodynamic temperature. 0 K is absolute zero, and one kelvin is the same size as one degree Celsius.',
+    symbol: 'K',
+    relations: ['0 K = −273.15 °C (absolute zero)', '273.15 K = 0 °C (water freezes)', '310.15 K ≈ 37 °C (body temperature)'],
+    uses: ['Physics and engineering calculations', 'Thermodynamics and chemistry', 'Scientific research and labs', 'Low-temperature and cryogenic work']
+  },
+  toUnit: {
+    title: 'Celsius',
+    meaning: 'A temperature scale on which water freezes at 0° and boils at 100° at standard atmospheric pressure.',
+    symbol: '°C',
+    relations: ['0 °C = 273.15 K', '100 °C = 373.15 K', '°C = K − 273.15'],
+    uses: ['Weather and daily temperatures', 'Cooking and food safety', 'Health and medicine', 'Science and engineering']
+  },
+  quickAnswer: '°C = K − 273.15. To convert Kelvin to Celsius, subtract 273.15 from the Kelvin reading.',
+  quickAnswerDetail: 'For example, 300 K − 273.15 = 26.85 °C. Kelvin and Celsius use the same degree size, so you only apply the 273.15 offset — there is no multiplier.',
+  formula: '°C = K − 273.15',
+  reverseFormula: 'K = °C + 273.15',
+  formulaExplanation: 'The Kelvin scale starts at absolute zero (0 K), while Celsius starts at the freezing point of water (0 °C = 273.15 K). Because both scales use the same size degree, converting only requires shifting by 273.15: subtract it for Kelvin to Celsius, add it for Celsius to Kelvin.',
+  exampleSteps: [
+    'Identify the formula: °C = K − 273.15.',
+    'Substitute the Kelvin value: 300 − 273.15.',
+    'Subtract: 300 − 273.15 = 26.85.',
+    'Result: 300 K = 26.85 °C.'
+  ],
+  exampleResultLine: '300 K − 273.15 = 26.85 °C',
+  applications: [
+    { title: 'Science & Engineering', description: 'Convert thermodynamic and laboratory temperature readings between Kelvin and Celsius.' },
+    { title: 'Weather & Travel', description: 'Understand scientific or international data reported in Kelvin.' },
+    { title: 'Cooking & Food Safety', description: 'Translate temperature guidance between °C and K when following technical sources.' },
+    { title: 'Health & Medicine', description: 'Read clinical and research temperatures recorded on either scale.' }
+  ],
+  practicalExample: {
+    title: 'Convert room temperature of 293.15 K',
+    description: 'A comfortable room at 293.15 K converted into degrees Celsius:',
+    steps: [
+      'Apply the formula: °C = K − 273.15.',
+      'Substitute: 293.15 − 273.15.',
+      'Result: 293.15 K = 20 °C.'
+    ],
+    resultLine: '293.15 K − 273.15 = 20 °C'
+  },
+  accuracy: [
+    '273.15 is exact: the Celsius and Kelvin scales are defined so that 0 °C equals exactly 273.15 K.',
+    'A temperature difference of 1 K is exactly equal to a difference of 1 °C.',
+    'Kelvin is an absolute scale, so there are no negative kelvin values; the lowest possible temperature is 0 K.'
+  ],
+  commonMistakes: [
+    { title: 'Writing 300°K', description: 'The kelvin is not written with a degree sign. Write 300 K, not 300°K.' },
+    { title: 'Multiplying instead of offsetting', description: 'Kelvin and Celsius share the same degree size, so you subtract 273.15 — you do not multiply by a ratio.' },
+    { title: 'Reversing the offset', description: 'Subtract 273.15 to go from K to °C; add 273.15 to go from °C to K.' }
+  ],
+  faqs: [
+    { question: 'How do I convert Kelvin to Celsius?', answer: 'Subtract 273.15 from the Kelvin value: °C = K − 273.15. For example, 300 K − 273.15 = 26.85 °C.' },
+    { question: 'How do I convert Celsius to Kelvin?', answer: 'Add 273.15 to the Celsius value: K = °C + 273.15. For example, 25 °C + 273.15 = 298.15 K.' },
+    { question: 'What is 0 K in Celsius?', answer: '0 K is absolute zero, which equals −273.15 °C.' },
+    { question: 'Is a change of 1 K the same as a change of 1 °C?', answer: 'Yes. The scales have the same degree size, so a temperature difference of 1 K equals a difference of 1 °C.' },
+    { question: 'Is Kelvin written with a degree symbol?', answer: 'No. Kelvin is written as a plain number followed by K, for example 300 K.' },
+    { question: 'What is 273.15 K in Celsius?', answer: '273.15 K = 0 °C, the freezing point of water at standard pressure.' }
+  ],
+  related: [
+    { label: 'Celsius to Kelvin', href: '/unit-converter/temperature/celsius-to-kelvin/' },
+    { label: 'Celsius to Fahrenheit', href: '/unit-converter/temperature/celsius-to-fahrenheit/' },
+    { label: 'Fahrenheit to Celsius', href: '/unit-converter/temperature/fahrenheit-to-celsius/' },
+    { label: 'All Temperature Conversions', href: '/unit-converter/temperature/' }
+  ]
+};
+
+const TERABYTE_TO_GIGABYTE: ConversionContent = {
+  slug: 'terabyte-to-gigabyte',
+  fromUnit: {
+    title: 'Terabyte',
+    meaning: 'A unit of digital information. In binary (used by operating systems) 1 TB = 1,024 GB; in decimal (used by drive makers) 1 TB = 1,000 GB.',
+    symbol: 'TB',
+    relations: ['1 TB = 1,024 GB (binary, 1024-based)', '1 TB = 1,000 GB (decimal, 1000-based)', '1 TB = 1,048,576 MB (binary)'],
+    uses: ['Hard drive and SSD capacities', 'Data centre storage', 'Large backups and archives', 'External and cloud storage']
+  },
+  toUnit: {
+    title: 'Gigabyte',
+    meaning: 'A unit of digital information equal to 1,024 megabytes in binary, or 1,000 megabytes in decimal.',
+    symbol: 'GB',
+    relations: ['1 GB = 1,024 MB (binary)', '1 GB = 1,000 MB (decimal)', '1 TB = 1,024 GB (binary)'],
+    uses: ['File and video sizes', 'RAM and smartphone storage', 'Download and data-plan sizes', 'Game and app installs']
+  },
+  quickAnswer: '1 TB = 1,024 GB in binary (what your operating system reports) or 1,000 GB in decimal (how drive makers label capacity).',
+  quickAnswerDetail: 'This converter uses the binary standard, so 1 TB = 1,024 GB. For example, 2 TB = 2,048 GB (binary) = 2,000 GB (decimal). Always check which standard applies.',
+  formula: 'GB = TB × 1,024 (binary) | GB = TB × 1,000 (decimal)',
+  reverseFormula: 'TB = GB ÷ 1,024 (binary) | TB = GB ÷ 1,000 (decimal)',
+  formulaExplanation: 'A terabyte is 1,024 gigabytes in the binary standard (1,024-based) used by operating systems, and 1,000 gigabytes in the decimal standard (1,000-based) used by drive manufacturers. Multiply by 1,024 for binary or 1,000 for decimal.',
+  exampleSteps: [
+    'Choose the standard: binary (1 TB = 1,024 GB) or decimal (1 TB = 1,000 GB).',
+    'Binary: GB = TB × 1,024, so 1 × 1,024 = 1,024 GB.',
+    'Decimal: GB = TB × 1,000, so 1 × 1,000 = 1,000 GB.',
+    'Result: 1 TB = 1,024 GB (binary) or 1,000 GB (decimal).'
+  ],
+  exampleResultLine: '1 TB × 1,024 = 1,024 GB (binary) · 1 TB × 1,000 = 1,000 GB (decimal)',
+  applications: [
+    { title: 'Devices & Upgrades', description: 'Compare advertised drive capacity with the usable space your operating system shows.' },
+    { title: 'Backups & Cloud', description: 'Plan how many gigabytes a terabyte backup will occupy.' },
+    { title: 'File Sizes', description: 'Convert large archive and disk-image sizes into gigabytes.' },
+    { title: 'Network & Transfers', description: 'Estimate transfer sizes when tools report terabytes but plans use gigabytes.' }
+  ],
+  practicalExample: {
+    title: 'How much usable space is a 1 TB SSD?',
+    description: 'A 1 TB SSD sold using decimal capacity, read by an operating system that uses binary units:',
+    steps: [
+      'Advertised decimal capacity: 1 TB = 1,000 GB.',
+      'Operating system uses binary: 1,000,000,000,000 bytes ÷ 1024³ ≈ 931 GiB.',
+      'Result: a “1 TB” SSD shows about 931 GB in your OS.'
+    ],
+    resultLine: '1 TB (decimal) ≈ 931 GB (binary GiB)'
+  },
+  accuracy: [
+    'The binary factor 1,024 = 2^10 and the decimal factor 1,000 are both exact by definition; only the displayed result is rounded.',
+    'Operating systems label binary gigabytes as “GB” even though the precise unit is the gibibyte (GiB).',
+    'Never mix standards in one calculation — convert fully in one system.'
+  ],
+  commonMistakes: [
+    { title: 'Mixing 1000 and 1024', description: 'Multiplying by 1,024 but then dividing by 1,000 (or vice versa) gives a wrong result. Use one standard.' },
+    { title: 'Assuming a 1 TB drive has 1,024 GB usable', description: 'A “1 TB” drive is 1,000 GB decimal, which is about 931 GiB in your operating system.' },
+    { title: 'Confusing TB with TiB', description: 'TB is decimal (1,000 GB); TiB is binary (1,024 GiB). Operating systems often show TiB labelled as “TB”.' }
+  ],
+  faqs: [
+    { question: 'How many GB are in 1 TB?', answer: '1 TB = 1,024 GB in binary (operating systems) or 1,000 GB in decimal (drive makers).' },
+    { question: 'How many GB are in 2 TB?', answer: '2 TB = 2,048 GB in binary, or 2,000 GB in decimal.' },
+    { question: 'Why does my 1 TB drive show ~931 GB?', answer: 'The drive is 1,000 GB decimal; your operating system uses binary, so 10^12 ÷ 1024^3 ≈ 931 GiB, shown as “GB”.' },
+    { question: 'What is the difference between TB and TiB?', answer: 'TB (decimal) is 1,000 GB; TiB (binary) is 1,024 GiB. They differ by about 10%.' },
+    { question: 'Which standard does this converter use?', answer: 'This converter uses the binary (1024) standard that operating systems use, and shows the decimal equivalent for comparison.' }
+  ],
+  related: [
+    { label: 'Gigabyte to Terabyte', href: '/unit-converter/data-storage/gigabyte-to-terabyte/' },
+    { label: 'Gigabyte to Megabyte', href: '/unit-converter/data-storage/gigabyte-to-megabyte/' },
+    { label: 'Megabyte to Gigabyte', href: '/unit-converter/data-storage/megabyte-to-gigabyte/' },
+    { label: 'All Data Storage Conversions', href: '/unit-converter/data-storage/' }
+  ]
+};
+
+const GIGABYTE_TO_TERABYTE: ConversionContent = {
+  slug: 'gigabyte-to-terabyte',
+  fromUnit: {
+    title: 'Gigabyte',
+    meaning: 'A unit of digital information equal to 1,024 megabytes in binary, or 1,000 megabytes in decimal.',
+    symbol: 'GB',
+    relations: ['1 GB = 1,024 MB (binary)', '1 GB = 1,000 MB (decimal)', '1 GB = 1/1,024 TB (binary)'],
+    uses: ['File and video sizes', 'RAM and smartphone storage', 'Download and data-plan sizes', 'Game and app installs']
+  },
+  toUnit: {
+    title: 'Terabyte',
+    meaning: 'A unit of digital information. In binary (used by operating systems) 1 TB = 1,024 GB; in decimal (used by drive makers) 1 TB = 1,000 GB.',
+    symbol: 'TB',
+    relations: ['1 TB = 1,024 GB (binary)', '1 TB = 1,000 GB (decimal)', '1 TB = 1,048,576 MB (binary)'],
+    uses: ['Hard drive and SSD capacities', 'Data centre storage', 'Large backups and archives', 'External and cloud storage']
+  },
+  quickAnswer: '1 GB = 1/1,024 TB ≈ 0.0009765625 TB in binary, or 1/1,000 = 0.001 TB in decimal.',
+  quickAnswerDetail: 'This converter uses the binary standard, so 1,024 GB = 1 TB. For example, 1,024 GB = 1 TB (binary) = 1.024 TB (decimal).',
+  formula: 'TB = GB ÷ 1,024 (binary) | TB = GB ÷ 1,000 (decimal)',
+  reverseFormula: 'GB = TB × 1,024 (binary) | GB = TB × 1,000 (decimal)',
+  formulaExplanation: 'A terabyte is 1,024 gigabytes in the binary standard (1,024-based) used by operating systems, and 1,000 gigabytes in the decimal standard (1,000-based) used by drive manufacturers. Divide by 1,024 for binary or 1,000 for decimal.',
+  exampleSteps: [
+    'Choose the standard: binary (1 TB = 1,024 GB) or decimal (1 TB = 1,000 GB).',
+    'Binary: TB = GB ÷ 1,024, so 1,024 ÷ 1,024 = 1 TB.',
+    'Decimal: TB = GB ÷ 1,000, so 1,024 ÷ 1,000 = 1.024 TB.',
+    'Result: 1,024 GB = 1 TB (binary) or 1.024 TB (decimal).'
+  ],
+  exampleResultLine: '1,024 GB ÷ 1,024 = 1 TB (binary) · 1,024 GB ÷ 1,000 = 1.024 TB (decimal)',
+  applications: [
+    { title: 'Devices & Upgrades', description: 'Estimate how many terabytes a large pile of gigabyte-sized files occupies.' },
+    { title: 'Backups & Cloud', description: 'Combine many gigabyte backups into a terabyte total.' },
+    { title: 'File Sizes', description: 'Express large data collections in terabytes for readability.' },
+    { title: 'Network & Transfers', description: 'Convert gigabyte quotas into terabytes for capacity planning.' }
+  ],
+  practicalExample: {
+    title: 'Convert 500 GB of photos to terabytes',
+    description: 'A 500 GB photo library expressed in terabytes:',
+    steps: [
+      'Apply the binary formula: TB = GB ÷ 1,024.',
+      'Substitute: 500 ÷ 1,024 = 0.48828125.',
+      'Result: 500 GB = 0.488 TB (binary), or 0.5 TB (decimal).'
+    ],
+    resultLine: '500 GB ÷ 1,024 = 0.488 TB (binary) · 500 GB ÷ 1,000 = 0.5 TB (decimal)'
+  },
+  accuracy: [
+    'The binary factor 1,024 = 2^10 and the decimal factor 1,000 are both exact by definition; only the displayed result is rounded.',
+    'Operating systems label binary terabytes as “TB” even though the precise unit is the tebibyte (TiB).',
+    'Never mix standards in one calculation — convert fully in one system.'
+  ],
+  commonMistakes: [
+    { title: 'Mixing 1000 and 1024', description: 'Multiplying by 1,024 but then dividing by 1,000 (or vice versa) gives a wrong result. Use one standard.' },
+    { title: 'Assuming 1,000 GB = 1 TB in your OS', description: 'Your operating system uses binary, so it shows 1,024 GB as 1 TB; 1,000 GB appears as about 0.976 TB.' },
+    { title: 'Confusing GB with GiB', description: 'GB is decimal (1,000 MB); GiB is binary (1,024 MiB). Operating systems often show GiB labelled as “GB”.' }
+  ],
+  faqs: [
+    { question: 'How many TB are in 1,024 GB?', answer: '1,024 GB = 1 TB in binary (operating systems), or 1.024 TB in decimal.' },
+    { question: 'How many TB are in 500 GB?', answer: '500 GB = 0.488 TB in binary, or 0.5 TB in decimal.' },
+    { question: 'How do I convert GB to TB?', answer: 'Divide by 1,024 for binary (1,024 ÷ 1,024 = 1 TB) or by 1,000 for decimal.' },
+    { question: 'What is the difference between GB and GiB?', answer: 'GB (decimal) is 1,000 MB; GiB (binary) is 1,024 MiB. Operating systems often show GiB labelled as “GB”.' },
+    { question: 'Which standard does this converter use?', answer: 'This converter uses the binary (1024) standard that operating systems use, and shows the decimal equivalent for comparison.' }
+  ],
+  related: [
+    { label: 'Terabyte to Gigabyte', href: '/unit-converter/data-storage/terabyte-to-gigabyte/' },
+    { label: 'Megabyte to Gigabyte', href: '/unit-converter/data-storage/megabyte-to-gigabyte/' },
+    { label: 'Kilobyte to Byte', href: '/unit-converter/data-storage/kilobyte-to-byte/' },
+    { label: 'All Data Storage Conversions', href: '/unit-converter/data-storage/' }
+  ]
+};
+
 interface UnitFact {
   meaning: string;
   uses: string[];
@@ -365,6 +573,9 @@ export function getConversionContent(
   slug = `${from.key}-to-${to.key}`
 ): ConversionContent {
   if (slug === 'square-foot-to-square-meter') return FT2_TO_M2;
+  if (slug === 'kelvin-to-celsius') return KELVIN_TO_CELSIUS;
+  if (slug === 'terabyte-to-gigabyte') return TERABYTE_TO_GIGABYTE;
+  if (slug === 'gigabyte-to-terabyte') return GIGABYTE_TO_TERABYTE;
 
   const isTemperature = from.isTemperature || to.isTemperature;
   const example = CATEGORY_EXAMPLES[category.key] ?? { value: 10, note: 'a measured value' };

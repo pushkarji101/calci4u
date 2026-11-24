@@ -6,9 +6,7 @@ export default defineConfig({
   site: 'https://calci4u.com',
   trailingSlash: 'always',
   integrations: [
-    sitemap({
-      lastmod: new Date('2026-11-17')
-    })
+    sitemap({})
   ],
   vite: {
     plugins: [tailwindcss()],

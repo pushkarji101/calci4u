@@ -5,9 +5,10 @@ import { calculators } from '../../data/calculators';
 interface Props {
   category: Category;
   shortDescription?: string;
+  hideCta?: boolean;
 }
 
-const { category, shortDescription } = Astro.props;
+const { category, shortDescription, hideCta = false } = Astro.props;
 
 const categoryCalculators = calculators.filter(c => c.categoryId === category.id);
 const description = shortDescription ?? category.description;
@@ -33,11 +34,13 @@ const description = shortDescription ?? category.description;
       </span>
     </div>
   </div>
-  <p class="text-[13px] leading-relaxed mb-4 line-clamp-1" style="color:var(--c4u-text-muted,#616161)">
+  <p class={`text-[13px] leading-relaxed line-clamp-1 ${hideCta ? '' : 'mb-4'}`} style="color:var(--c4u-text-muted,#616161)">
     {description}
   </p>
-  <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline">
-    <span>Explore Category</span>
-    <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-  </span>
+  {!hideCta && (
+    <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline">
+      <span>Explore Category</span>
+      <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+    </span>
+  )}
 </a>

@@ -9,20 +9,16 @@ export function getStaticPaths() {
   return calculators.map((calc) => ({
     params: { slug: calc.slug },
     props: {
-      calculator: calc,
-      lastmod: calc.isRecentlyAdded ? '2026-11-15' : '2026-10-01'
+      calculator: calc
     }
   }));
 }
 
 interface Props {
   calculator: Calculator;
-  lastmod: string;
 }
 
-const { calculator, lastmod } = Astro.props;
-
-export { lastmod };
+const { calculator } = Astro.props;
 
 // Build default input values for server-side initial result (Google crawlability)
 const defaultValues: Record<string, any> = {};
@@ -33,7 +29,7 @@ calculator.inputs.forEach((input) => {
 const initialResult = executeCalculator(calculator.slug, defaultValues);
 ---
 
-<CalculatorLayout calculator={calculator}>
+<CalculatorLayout calculator={calculator} initialResult={initialResult}>
   <div slot="calculator-form" class="h-full" data-calculator data-slug={calculator.slug} data-calc-id={calculator.id}>
     <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} />
   </div>

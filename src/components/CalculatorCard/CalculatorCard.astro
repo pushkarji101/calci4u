@@ -9,6 +9,7 @@ interface Props {
   showCategory?: boolean;
   showPopularBadge?: boolean;
   showNewBadge?: boolean;
+  hideCta?: boolean;
 }
 
 const {
@@ -17,7 +18,8 @@ const {
   ctaLabel = 'Open Calculator',
   showCategory = false,
   showPopularBadge = false,
-  showNewBadge = false
+  showNewBadge = false,
+  hideCta = false
 } = Astro.props;
 
 const icon = getCalculatorIcon(calculator.slug);
@@ -72,14 +74,16 @@ const displayDescription = description ?? calculator.shortDescription;
   </div>
 
   <p
-    class="text-[12px] sm:text-[13px] leading-relaxed mb-3 line-clamp-1"
+    class={`text-[12px] sm:text-[13px] leading-relaxed line-clamp-1 ${hideCta ? '' : 'mb-3'}`}
     style="color:var(--c4u-text-muted,#616161)"
   >
     {displayDescription}
   </p>
 
-  <span class="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline">
-    <span>{ctaLabel}</span>
-    <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-  </span>
+  {!hideCta && (
+    <span class="inline-flex items-center gap-1 text-[12px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline">
+      <span>{ctaLabel}</span>
+      <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+    </span>
+  )}
 </a>
