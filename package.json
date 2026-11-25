@@ -9,7 +9,7 @@
     "preview": "wrangler dev",
     "astro": "astro",
     "check": "astro check",
-    "deploy": "wrangler deploy"
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

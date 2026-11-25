@@ -1599,10 +1599,12 @@ export const calculators: Calculator[] = [
     id: 'fraction-calculator',
     slug: 'fraction-calculator',
     title: 'Fraction Calculator',
-    shortDescription: 'Add, subtract, multiply, and divide fractions, with results simplified to lowest terms.',
-    fullDescription: 'Perform arithmetic on two proper or improper fractions. Results are automatically simplified using the greatest common divisor and shown as a simplified fraction, mixed number, and decimal.',
+    shortDescription: 'Add, subtract, multiply, and divide any number of fractions with exact results, step-by-step working, and visual learning aids.',
+    fullDescription: 'Build equations with as many fraction terms as you need — proper fractions, improper fractions, mixed numbers, whole numbers, decimals, and negatives — combined with addition, subtraction, multiplication, and division. Calculations use exact rational arithmetic (no floating-point rounding), respect standard operator precedence and parentheses, and are simplified automatically with the greatest common divisor. Every result shows the simplified fraction, mixed number, decimal value, and percentage, along with a detailed step-by-step solution and optional visual fraction models.',
     categoryId: 'mathematics',
     categoryName: 'Mathematics Calculators',
+    isPopular: true,
+    isRecommended: true,
     inputs: [
       { name: 'numeratorA', label: 'First Fraction — Numerator', type: 'number', defaultValue: 1, min: -1000000, max: 1000000, step: 1 },
       { name: 'denominatorA', label: 'First Fraction — Denominator', type: 'number', defaultValue: 2, min: -1000000, max: 1000000, step: 1 },
@@ -1615,19 +1617,35 @@ export const calculators: Calculator[] = [
         { label: 'Division', value: 'divide' }
       ] }
     ],
-    formula: 'a/b + c/d = (a×d + c×b) / (b×d)  |  a/b × c/d = (a×c) / (b×d)',
-    formulaExplanation: 'Addition and subtraction use a common denominator (b×d); multiplication multiplies numerators and denominators; division multiplies by the reciprocal. Results are reduced by the GCD to lowest terms.',
-    example: '1/2 + 1/3 = (1×3 + 1×2) / (2×3) = 5/6 ≈ 0.8333.',
-    limitations: 'Denominators cannot be zero. Division by a fraction with a zero numerator is undefined.',
+    formula: 'Expressions are evaluated with standard precedence: parentheses first, then multiplication and division (left to right), then addition and subtraction (left to right). Every fraction is reduced to lowest terms using the greatest common divisor (GCD), and common denominators use the least common multiple (LCM).',
+    formulaExplanation: 'Example: 1/2 + 1/3 × 3/4 is calculated as 1/2 + (1/3 × 3/4) = 1/2 + 1/4 = 3/4. Addition and subtraction convert fractions to equivalent fractions with the least common denominator before combining numerators. Division multiplies by the reciprocal.',
+    example: '1/2 + 1/3 = 5/6 ≈ 0.8333… (83.33…%). Try (1/2 + 1/3) × 3/4 = 5/8 to see parentheses and precedence in action.',
+    limitations: 'Denominators cannot be zero, and division by zero is undefined. All arithmetic is exact with arbitrarily large integers; decimal and percentage displays round repeating values and show an ellipsis (…).',
+    seoTitle: 'Fraction Calculator – Add, Subtract, Multiply & Divide Fractions | Calci4U',
+    seoDescription: 'Calculate sums, differences, products and quotients of any number of fractions with exact results. Shows simplified fractions, mixed numbers, decimals, percentages and step-by-step working.',
     relatedCalculatorSlugs: ['percentage-calculator', 'ratio-calculator', 'average-calculator'],
+    howItWorks: 'Enter fraction terms directly as stacked numerators over denominators, choose an operator between each term, and add as many terms as you like. The calculator parses the full expression, respects parentheses and operator precedence, and computes with exact rational arithmetic. Every step — common denominators, reciprocals, simplification by GCD — is shown in the detailed solution.',
+    useCases: ['Adding or subtracting multiple fractions with different denominators', 'Multiplying and dividing proper, improper, and mixed fractions', 'Converting between fractions, mixed numbers, decimals, and percentages', 'Checking homework and showing the full mathematical working'],
     faqs: [
       {
-        question: 'What is an improper fraction?',
-        answer: 'A fraction where the numerator is greater than the denominator, e.g., 7/4. It can be written as the mixed number 1 3/4.'
+        question: 'How many fractions can I calculate at once?',
+        answer: 'As many as you need. The equation builder lets you add, remove, and reorder an unlimited number of fraction terms, each with its own operator.'
       },
       {
-        question: 'How are results simplified?',
-        answer: 'We divide the numerator and denominator by their greatest common divisor (GCD) to reach lowest terms.'
+        question: 'Are the results exact?',
+        answer: 'Yes. All fraction arithmetic is performed with exact integer numerators and denominators, so there is no floating-point rounding error. Results are simplified to lowest terms automatically.'
+      },
+      {
+        question: 'Does it handle mixed numbers and decimals?',
+        answer: 'Yes. You can enter whole numbers, mixed numbers (e.g. 1 3/4), negative fractions, and decimal values. Results are shown as a simplified fraction, mixed number, decimal, and percentage.'
+      },
+      {
+        question: 'What about parentheses and order of operations?',
+        answer: 'Parentheses are evaluated first, then multiplication and division from left to right, then addition and subtraction from left to right — exactly as in standard mathematics.'
+      },
+      {
+        question: 'What happens if a denominator is zero?',
+        answer: 'A denominator of zero (or division by zero) is invalid and the calculator shows a clear error instead of a misleading result.'
       }
     ]
   },
@@ -1688,6 +1706,10 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Both clock times are converted to minutes from midnight. If the end time is earlier than the start time, it is treated as running past midnight (next day). Break minutes are subtracted from the raw duration.',
     example: '9:00 AM to 5:00 PM with a 30-minute break = 7 hours 30 minutes (7.50 hours).',
     limitations: 'Assumes a single continuous shift spanning at most 24 hours. Overnight shifts roll over to the next day.',
+    seoTitle: 'Hours Calculator – Calculate Work Hours, Breaks and Earnings | Calci4U',
+    seoDescription: 'Calculate working hours between start and end times with optional break deduction. Supports overnight shifts, paid/unpaid breaks, overtime and earnings estimation.',
+    howItWorks: 'Enter your start time and end time, then optionally enter a break duration. The calculator finds the total time between the two clock times, subtracts unpaid break time, and shows net working hours in hours-minutes and decimal hours. End times earlier than the start time are treated as overnight shifts rolling past midnight.',
+    useCases: ['Tracking daily work hours for timesheets', 'Calculating shift duration including overnight shifts', 'Estimating earnings from hourly rate and hours worked', 'Deducting paid or unpaid lunch breaks from work time'],
     relatedCalculatorSlugs: ['time-calculator', 'working-days-calculator', 'electricity-bill-calculator'],
     faqs: [
       {

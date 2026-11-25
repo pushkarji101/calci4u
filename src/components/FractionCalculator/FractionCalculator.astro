@@ -1,0 +1,78 @@
+---
+interface Props {}
+
+const DEFAULT_TERMS = [
+  { whole: '', num: '1', den: '2' },
+  { whole: '', num: '1', den: '3' },
+] as const;
+
+const termsHtml = DEFAULT_TERMS.map((t, i) => {
+  const moveAction = i === 0 ? 'move-down' : 'move-up';
+  const moveLabel = i === 0 ? '↓' : '↑';
+  return `
+  <div data-term data-term-id="t${i + 1}" data-open="false" data-close="false"
+    class="c4u-fc-term"
+    style="display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--c4u-border,#d1d5db);border-radius:8px;background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));color:var(--c4u-text,#0e1726)">
+    <button type="button" data-action="toggle-paren-open" class="c4u-fc-paren" aria-label="Add opening parenthesis before this term" title="(" style="background:var(--c4u-bg-muted,#f1f5f9);border:1px solid var(--c4u-border,#d1d5db);border-radius:4px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer">(</button>
+    <input data-part="whole" type="number" aria-label="Whole number" value="${t.whole}" step="1"
+      class="c4u-fc-input c4u-fc-whole" style="width:44px;text-align:center">
+    <span class="c4u-fc-frac-stack" style="display:inline-flex;flex-direction:column;align-items:center;gap:0">
+      <input data-part="num" type="number" aria-label="Numerator" value="${t.num}" step="1"
+        class="c4u-fc-input c4u-fc-num" style="width:44px;text-align:center;border-bottom:none;border-radius:4px 4px 0 0;padding-top:6px;padding-bottom:2px">
+      <div class="c4u-fc-line" style="border-bottom:2px solid var(--c4u-text-muted,#616161);width:42px;margin:0"></div>
+      <input data-part="den" type="number" aria-label="Denominator" value="${t.den}" step="1"
+        class="c4u-fc-input c4u-fc-den" style="width:44px;text-align:center;border-radius:0 0 4px 4px;padding-top:2px;padding-bottom:6px">
+    </span>
+    <button type="button" data-action="toggle-paren-close" class="c4u-fc-paren" aria-label="Add closing parenthesis after this term" title=")" style="background:var(--c4u-bg-muted,#f1f5f9);border:1px solid var(--c4u-border,#d1d5db);border-radius:4px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;cursor:pointer">)</button>
+    <button type="button" data-action="clear-term" class="c4u-fc-btn-clear" aria-label="Clear this term" title="Clear" style="padding:2px 6px;font-size:11px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);cursor:pointer;border-radius:4px">clear</button>
+    <button type="button" data-action="remove-term" class="c4u-fc-btn-remove" aria-label="Remove this term" title="Remove" style="padding:2px 6px;font-size:11px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);cursor:pointer;border-radius:4px">−</button>
+    <button type="button" data-action="${moveAction}" class="c4u-fc-btn-move" aria-label="Move term ${moveLabel === '↓' ? 'down' : 'up'}" title="${moveLabel}" style="padding:2px 6px;font-size:13px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);cursor:pointer;border-radius:4px">${moveLabel}</button>
+    <select data-part="operator" class="c4u-fc-operator" aria-label="Operator between terms" style="width:52px;padding:6px 8px;font-size:13px;border:1px solid var(--c4u-border,#d1d5db);border-radius:6px;background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));color:var(--c4u-text,#0e1726);cursor:pointer">
+      <option value="+">+</option>
+      <option value="-">−</option>
+      <option value="*">×</option>
+      <option value="/">÷</option>
+    </select>
+  </div>
+  `;
+}).join('');
+---
+
+<section data-fc-builder class="c4u-fc-builder" aria-label="Fraction equation builder" style="display:flex;flex-direction:column;gap:12px;min-width:0">
+  <div class="c4u-fc-builder-header" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <div>
+      <h2 class="c4u-fc-builder-title" style="font-size:16px;font-weight:800;color:var(--c4u-text,#0e1726);margin:0 0 2px">Build your equation</h2>
+      <p class="c4u-fc-builder-sub" style="font-size:12px;color:var(--c4u-text-muted,#616161);margin:0">Add as many fraction terms as you need. Each term has its own operator.</p>
+    </div>
+    <button type="button" data-action="clear-all" class="c4u-fc-btn c4u-fc-btn--reset" style="font-size:12px;padding:6px 12px">Clear All</button>
+  </div>
+
+  <div class="c4u-fc-expression-wrap" data-expression-container style="overflow-x:auto;border:1px solid var(--c4u-border,#e2e8f0);border-radius:10px;padding:14px 12px;background-color:var(--c4u-bg-card,#ffffff);min-width:0">
+    <div data-terms class="c4u-fc-terms" style="display:inline-flex;align-items:center;gap:8px;min-width:100%" set:html={termsHtml}></div>
+  </div>
+
+  <p data-val-msg class="c4u-fc-val-msg" style="font-size:12px;font-weight:700;color:#a80000;display:none;margin:4px 0 0" role="alert" aria-live="polite"></p>
+
+  <div class="c4u-fc-builder-controls" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+    <button type="button" data-action="add-fraction" class="c4u-fc-btn-add" style="background:var(--c4u-brand-primary,#0078d4);color:#ffffff;border:none;border-radius:8px;padding:10px 16px;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
+      <span aria-hidden="true">+</span> Add Fraction
+    </button>
+    <button type="button" data-action="add-parentheses" class="c4u-fc-btn" style="border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer">Add Parentheses</button>
+    <button type="button" data-action="undo" class="c4u-fc-btn" disabled style="border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer">Undo</button>
+    <button type="button" data-action="redo" class="c4u-fc-btn" disabled style="border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600;cursor:pointer">Redo</button>
+  </div>
+
+  <div class="c4u-fc-examples" style="margin-top:16px">
+    <h3 class="c4u-fc-examples-title" style="font-size:12px;text-transform:uppercase;color:var(--c4u-text-muted,#616161);margin-bottom:8px">Example expressions</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">
+      <button type="button" data-example="1/2 + 1/3" class="c4u-fc-example" style="padding:5px 10px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:6px;font-size:12px;cursor:pointer">1/2 + 1/3</button>
+      <button type="button" data-example="3/4 - 1/2" class="c4u-fc-example" style="padding:5px 10px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:6px;font-size:12px;cursor:pointer">3/4 − 1/2</button>
+      <button type="button" data-example="2/3 * 3/4" class="c4u-fc-example" style="padding:5px 10px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:6px;font-size:12px;cursor:pointer">2/3 × 3/4</button>
+      <button type="button" data-example="1/2 / 1/4" class="c4u-fc-example" style="padding:5px 10px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:6px;font-size:12px;cursor:pointer">1/2 ÷ 1/4</button>
+      <button type="button" data-example="1/2 + 1/3 + 1/4" class="c4u-fc-example" style="padding:5px 10px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:6px;font-size:12px;cursor:pointer">1/2 + 1/3 + 1/4</button>
+      <button type="button" data-example="1/2 + 1/3 * 3/4" class="c4u-fc-example" style="padding:5px 10px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:6px;font-size:12px;cursor:pointer">1/2 + 1/3 × 3/4</button>
+      <button type="button" data-example="(1/2 + 1/3) * 3/4" class="c4u-fc-example" style="padding:5px 10px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:6px;font-size:12px;cursor:pointer">(1/2 + 1/3) × 3/4</button>
+      <button type="button" data-example="2/3 - 1/4 + 5/6" class="c4u-fc-example" style="padding:5px 10px;border:1px solid var(--c4u-border,#d1d5db);background:var(--c4u-bg-card,#ffffff);color:var(--c4u-text,#0e1726);border-radius:6px;font-size:12px;cursor:pointer">2/3 − 1/4 + 5/6</button>
+    </div>
+  </div>
+</section>

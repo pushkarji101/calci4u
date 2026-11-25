@@ -6,12 +6,16 @@ import { calculators, type Calculator } from '../../data/calculators';
 import { executeCalculator } from '../../utils/calculations';
 
 export function getStaticPaths() {
-  return calculators.map((calc) => ({
-    params: { slug: calc.slug },
-    props: {
-      calculator: calc
-    }
-  }));
+  // The fraction calculator has a dedicated static route so it can use a
+  // fully custom equation-builder UI; exclude it from the dynamic route.
+  return calculators
+    .filter((calc) => calc.slug !== 'fraction-calculator')
+    .map((calc) => ({
+      params: { slug: calc.slug },
+      props: {
+        calculator: calc
+      }
+    }));
 }
 
 interface Props {

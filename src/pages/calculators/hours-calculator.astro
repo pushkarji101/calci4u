@@ -1,0 +1,139 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import { calculators } from '../../data/calculators';
+import { executeCalculator } from '../../utils/calculations';
+
+const calculator = calculators.find((c) => c.slug === 'hours-calculator')!;
+const defaultValues: Record<string, any> = {};
+calculator.inputs.forEach((input) => {
+  defaultValues[input.name] = input.defaultValue;
+});
+const initialResult = executeCalculator(calculator.slug, defaultValues);
+---
+
+<CalculatorLayout calculator={calculator} initialResult={initialResult}>
+  <div slot="calculator-form" class="h-full" data-hours-calculator>
+    <!-- Mode Tabs -->
+    <div class="c4u-panel rounded-[12px] border p-2 sm:p-3 mb-6" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex gap-2" role="tablist" aria-label="Hours calculator mode">
+        <button type="button" id="tab-basic" role="tab" aria-selected="true" aria-controls="panel-basic" class="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-bold rounded-[8px] transition-colors" style="background-color:#0078d4;color:#ffffff">
+          Basic Hours
+        </button>
+        <button type="button" id="tab-pay" role="tab" aria-selected="false" aria-controls="panel-pay" class="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-bold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">
+          Hours &amp; Pay
+        </button>
+      </div>
+    </div>
+
+    <!-- BASIC INPUTS -->
+    <div id="panel-basic" role="tabpanel" aria-labelledby="tab-basic">
+      <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+          <div>
+            <label for="b-start" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Start Time</label>
+            <input type="time" id="b-start" value="09:00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+          </div>
+          <div>
+            <label for="b-end" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">End Time</label>
+            <input type="time" id="b-end" value="17:00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+          </div>
+          <div>
+            <label for="b-break" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Break Duration (minutes)</label>
+            <input type="number" id="b-break" value="30" min="0" max="1440" step="5" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3 pt-5 border-t" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+          <button type="button" id="b-reset" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAY INPUTS -->
+    <div id="panel-pay" role="tabpanel" aria-labelledby="tab-pay" hidden>
+      <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
+          <div>
+            <label for="p-start" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Start Time</label>
+            <input type="time" id="p-start" value="09:00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+          </div>
+          <div>
+            <label for="p-end" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">End Time</label>
+            <input type="time" id="p-end" value="17:00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+          </div>
+          <div>
+            <label for="p-break" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Break Duration (minutes)</label>
+            <input type="number" id="p-break" value="30" min="0" max="1440" step="5" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+          </div>
+          <div>
+            <label for="p-breaktype" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Break Type</label>
+            <select id="p-breaktype" class="c4u-select w-full px-3.5 py-2.5 text-sm border rounded-[8px] cursor-pointer" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px">
+              <option value="paid" selected>Paid Break</option>
+              <option value="unpaid">Unpaid Break</option>
+            </select>
+          </div>
+          <div>
+            <label for="p-rate" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Hourly Pay Rate</label>
+            <input type="number" id="p-rate" value="200" min="0" step="0.01" placeholder="0.00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+          </div>
+          <div>
+            <label for="p-currency" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Currency</label>
+            <select id="p-currency" class="c4u-select w-full px-3.5 py-2.5 text-sm border rounded-[8px] cursor-pointer" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px">
+              <option value="INR" selected>INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="GBP">GBP (£)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="CAD">CAD ($)</option>
+              <option value="AUD">AUD ($)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- More Options (collapsed by default) -->
+        <details class="mt-2 border-t pt-3" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+          <summary class="cursor-pointer text-xs font-bold" style="color:var(--c4u-text,#0e1726)">More Options</summary>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
+            <div>
+              <label for="p-ot-threshold" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Overtime After (hours)</label>
+              <input type="number" id="p-ot-threshold" value="8" min="0" step="0.5" class="c4u-input w-full px-3 py-2 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:40px" />
+              <p class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">Overtime applies to paid hours beyond this threshold.</p>
+            </div>
+            <div>
+              <label for="p-ot-mult" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Overtime Multiplier</label>
+              <select id="p-ot-mult" class="c4u-select w-full px-3 py-2 text-sm border rounded-[8px] cursor-pointer" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:40px">
+                <option value="1.5" selected>1.5x</option>
+                <option value="2">2x</option>
+                <option value="custom">Custom</option>
+              </select>
+              <input type="number" id="p-ot-custom" value="1.5" min="1" step="0.1" class="c4u-input w-full px-3 py-2 text-sm border rounded-[8px] hidden" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:40px" />
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3 mt-6">
+        <button type="button" id="p-reset" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div slot="calculator-result" class="h-full">
+    <!-- BASIC RESULT -->
+    <div id="b-result" class="mt-6 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div id="b-result-body" class="space-y-3" style="color:var(--c4u-text-muted,#616161)">Enter values to see result.</div>
+    </div>
+
+    <!-- PAY RESULT -->
+    <div id="p-result" class="mt-6 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm hidden" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div id="p-result-body" class="space-y-3" style="color:var(--c4u-text-muted,#616161)">Enter values to see result.</div>
+    </div>
+  </div>
+</CalculatorLayout>
+
+<script>
+  import { initHoursCalculator } from '../../client/hours-calculator';
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('[data-hours-calculator]') as HTMLElement | null;
+    if (container) initHoursCalculator(container);
+  });
+</script>
