@@ -1,0 +1,147 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import { calculators } from '../../data/calculators';
+import { executeCalculator } from '../../utils/calculations';
+
+const calculator = calculators.find((c) => c.slug === 'fraction-calculator')!;
+const defaultValues: Record<string, any> = {};
+calculator.inputs.forEach((input) => {
+  defaultValues[input.name] = input.defaultValue;
+});
+const initialResult = executeCalculator(calculator.slug, defaultValues);
+---
+
+<CalculatorLayout calculator={calculator} initialResult={initialResult}>
+  <div slot="calculator-form" class="h-full" data-fraction-calc>
+    <!-- Mode toggle: Normal vs Mixed fraction input -->
+    <div class="c4u-panel rounded-[12px] border p-2 sm:p-3 mb-6" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div role="tablist" aria-label="Fraction input mode" class="flex gap-1">
+        <button type="button" id="mode-normal" role="tab" aria-selected="true" aria-controls="panel-normal" class="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-bold rounded-[8px] transition-colors" style="background-color:#0078d4;color:#ffffff">
+          Normal Fraction
+        </button>
+        <button type="button" id="mode-mixed" role="tab" aria-selected="false" aria-controls="panel-mixed" class="flex-1 min-h-[44px] px-4 py-2.5 text-sm font-bold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">
+          Mixed Fraction
+        </button>
+      </div>
+    </div>
+
+    <p id="calc-error" class="text-xs font-bold text-[#a80000] mb-4 hidden" role="alert" aria-live="polite">Invalid input — denominator cannot be zero.</p>
+
+    <!-- Expression builder -->
+    <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm mb-6" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 mb-5">
+        <div class="flex items-center gap-8 sm:gap-10 min-w-0">
+          <!-- Fraction 1 -->
+          <div class="c4u-fraction-term flex items-center gap-3 sm:gap-4 min-w-[150px]">
+            <div class="flex flex-col items-center gap-1">
+              <label for="f1-whole" class="text-[10px] font-bold uppercase tracking-wider hidden sm:block" style="color:var(--c4u-text-muted,#616161)">Whole</label>
+              <input type="number" id="f1-whole" value="1" step="1" min="-1000000" max="1000000" class="c4u-fc-whole w-16 h-10 text-center border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);font-weight:700" aria-label="Whole number" />
+              <label for="f1-num" class="text-[10px] font-bold uppercase tracking-wider mb-[-2px]" style="color:var(--c4u-text-muted,#616161)">Numerator</label>
+              <div class="c4u-frac-stack relative flex flex-col items-center">
+                <input type="number" id="f1-num" value="1" step="1" min="-1000000" max="1000000" class="c4u-fc-input w-16 h-10 text-center border-b-0 rounded-t-[8px] pb-1" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);font-weight:700;border-bottom:none" aria-label="Numerator" />
+                <div class="c4u-frac-bar w-16 mx-0" style="border-top:2px solid var(--c4u-text-muted,#616161);"></div>
+                <input type="number" id="f1-den" value="2" step="1" min="-1000000" max="1000000" class="c4u-fc-input w-16 h-10 text-center border-t-0 rounded-b-[8px] pt-1" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);font-weight:700" aria-label="Denominator" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Operation -->
+          <div class="flex flex-col items-center gap-2">
+            <label class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Operation</label>
+            <select id="operation" class="w-16 h-10 text-center border rounded-[8px] cursor-pointer font-bold" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726)">
+              <option value="+">+</option>
+              <option value="−">−</option>
+              <option value="×">×</option>
+              <option value="÷">÷</option>
+            </select>
+          </div>
+
+          <!-- Fraction 2 -->
+          <div class="c4u-fraction-term flex items-center gap-3 sm:gap-4 min-w-[150px]">
+            <div class="flex flex-col items-center gap-1">
+              <label for="f2-whole" class="text-[10px] font-bold uppercase tracking-wider hidden sm:block" style="color:var(--c4u-text-muted,#616161)">Whole</label>
+              <input type="number" id="f2-whole" value="1" step="1" min="-1000000" max="1000000" class="c4u-fc-whole w-16 h-10 text-center border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);font-weight:700" aria-label="Whole number" />
+              <label for="f2-num" class="text-[10px] font-bold uppercase tracking-wider mb-[-2px]" style="color:var(--c4u-text-muted,#616161)">Numerator</label>
+              <div class="c4u-frac-stack relative flex flex-col items-center">
+                <input type="number" id="f2-num" value="1" step="1" min="-1000000" max="1000000" class="c4u-fc-input w-16 h-10 text-center border-b-0 rounded-t-[8px] pb-1" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);font-weight:700;border-bottom:none" aria-label="Numerator" />
+                <div class="c4u-frac-bar w-16 mx-0" style="border-top:2px solid var(--c4u-text-muted,#616161);"></div>
+                <input type="number" id="f2-den" value="3" step="1" min="-1000000" max="1000000" class="c4u-fc-input w-16 h-10 text-center border-t-0 rounded-b-[8px] pt-1" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);font-weight:700" aria-label="Denominator" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-2 w-full sm:w-auto">
+          <button type="button" id="reset-calc" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel-normal" role="tabpanel" aria-labelledby="mode-normal" class="mb-2">
+      <p class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">Normal mode treats each value as a plain fraction <span class="font-mono font-bold" style="color:var(--c4u-text,#0e1726)">numerator/denominator</span>. The whole-number field is hidden.</p>
+    </div>
+    <div id="panel-mixed" role="tabpanel" aria-labelledby="mode-mixed" class="mb-2 hidden">
+      <p class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">Mixed mode treats each value as <span class="font-mono font-bold" style="color:var(--c4u-text,#0e1726)">whole numerator/denominator</span> (e.g. <span class="font-mono font-bold" style="color:var(--c4u-text,#0e1726)">1 3/4</span>).</p>
+    </div>
+  </div>
+
+  <div slot="calculator-result" class="h-full">
+    <!-- Result card -->
+    <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <span class="text-lg" aria-hidden="true">🧮</span>
+          <h2 class="text-base font-bold" style="color:var(--c4u-text,#0e1726)">Result</h2>
+        </div>
+      </div>
+
+      <!-- Primary simplified fraction -->
+      <div class="p-6 sm:p-8 rounded-[12px] border text-center mb-4" style="background-color:var(--c4u-info-box,rgba(239,246,255,0.40));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+        <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">Simplified Fraction</span>
+        <output id="primary-output" class="text-4xl sm:text-5xl font-extrabold text-[#0078d4] block font-mono tracking-tight" style="color:var(--c4u-text,#0e1726)">5/6</output>
+      </div>
+
+      <!-- Representations: mixed, decimal, percentage -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-5">
+        <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
+          <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Mixed Number</span>
+          <span id="mixed-output" class="flex-1 text-sm font-bold font-mono text-right" style="color:var(--c4u-text,#0e1726)">5/6</span>
+        </div>
+        <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
+          <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Decimal Value</span>
+          <span id="decimal-output" class="flex-1 text-sm font-bold font-mono text-right" style="color:var(--c4u-text,#0e1726)">0.8333…</span>
+        </div>
+        <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
+          <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Percentage</span>
+          <span id="percent-output" class="flex-1 text-sm font-bold font-mono text-right" style="color:var(--c4u-text,#0e1726)">83.33%</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button type="button" id="copy-result" class="flex-1 sm:flex-auto min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] transition-colors" style="background-color:#0078d4;color:#ffffff">Copy Result</button>
+        <button type="button" id="share-result" class="flex-1 sm:flex-auto min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">Share</button>
+        <button type="button" id="print-result" class="flex-1 sm:flex-auto min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">Print</button>
+      </div>
+
+      <!-- Step-by-step working -->
+      <details id="steps-details" class="border border-t-0 rounded-b-[8px]" style="border-color:var(--c4u-border,#e2e8f0)">
+        <summary class="list-none cursor-pointer px-3 py-2.5 rounded-[8px] hover:bg-[#f1f5f9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]" style="outline:none">
+          <span class="text-xs font-bold" style="color:var(--c4u-text,#0e1726)">Show Step-by-Step Working</span>
+          <span class="ml-1 text-xs" aria-hidden="true">▾</span>
+        </summary>
+        <div id="steps-output" class="p-3 sm:p-4 space-y-2" style="color:var(--c4u-text,#0e1726;background-color:var(--c4u-result-step-bg,#f8fafc))">
+          <div class="text-xs text-center" style="color:var(--c4u-text-muted,#616161)">Change any input to see the step-by-step working.</div>
+        </div>
+      </details>
+    </div>
+  </div>
+</CalculatorLayout>
+
+<script>
+  import { initFractionCalculator } from '../../client/fraction-calculator';
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('[data-fraction-calc]') as HTMLElement | null;
+    if (container) initFractionCalculator(container);
+  });
+</script>
