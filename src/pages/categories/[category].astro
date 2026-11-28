@@ -12,23 +12,6 @@ export function getStaticPaths() {
     props: { category: cat }
   }));
 
-  // Support common keyword aliases (e.g., /health, /conversion)
-  const healthCat = categories.find(c => c.id === 'health-fitness');
-  if (healthCat) {
-    paths.push({
-      params: { category: 'health' },
-      props: { category: healthCat }
-    });
-  }
-
-  const convCat = categories.find(c => c.id === 'conversions');
-  if (convCat) {
-    paths.push({
-      params: { category: 'conversion' },
-      props: { category: convCat }
-    });
-  }
-
   return paths;
 }
 
@@ -106,7 +89,7 @@ const collectionSchema = {
       "@type": "ListItem",
       "position": idx + 1,
       "name": calc.title,
-      "url": `https://calci4u.com/calculators/${calc.slug}/`,
+      "url": `https://calci4u.com${calc.urlPath ?? `/calculators/${calc.slug}/`}`,
       "description": calc.shortDescription
     }))
   }

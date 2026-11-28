@@ -1,0 +1,65 @@
+---
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import RatioCalculatorForm from '../../components/RatioCalculator/RatioCalculatorForm.astro';
+import RatioCalculatorResult from '../../components/RatioCalculator/RatioCalculatorResult.astro';
+import RatioEducation from '../../components/RatioEducation/RatioEducation.astro';
+import { calculators } from '../../data/calculators';
+import { solveRatio } from '../../utils/calculations/ratio';
+
+const calculator = calculators.find((c) => c.slug === 'ratio-calculator')!;
+const canonicalUrl = `https://calci4u.com/calculators/${calculator.slug}/`;
+
+const defaultA = calculator.inputs.find((input) => input.name === 'partA')?.defaultValue ?? 24;
+const defaultB = calculator.inputs.find((input) => input.name === 'partB')?.defaultValue ?? 36;
+const defaultSolution = solveRatio('simplify', { a: defaultA, b: defaultB });
+const initialResult = {
+  primaryLabel: defaultSolution.label,
+  primaryResult: defaultSolution.result,
+  breakdown: defaultSolution.breakdown,
+  steps: defaultSolution.steps
+};
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: calculator.seoTitle || calculator.title,
+  description: calculator.seoDescription || calculator.shortDescription,
+  inLanguage: 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': 'https://calci4u.com/#website',
+    name: 'Calci4U',
+    url: 'https://calci4u.com/'
+  },
+  about: {
+    '@type': 'Thing',
+    name: 'Ratios and proportions'
+  }
+};
+
+---
+
+<CalculatorLayout calculator={calculator} initialResult={initialResult} showStandardContent={false}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+  </Fragment>
+
+  <div slot="calculator-form" class="h-full" data-ratio-calculator>
+    <RatioCalculatorForm />
+  </div>
+
+  <div slot="calculator-result" class="h-full">
+    <RatioCalculatorResult initialResult={defaultSolution} />
+  </div>
+
+  <RatioEducation slot="educational" />
+</CalculatorLayout>
+
+<script>
+  import { initRatioCalculator } from '../../client/ratio-calculator';
+  document.addEventListener('DOMContentLoaded', () => {
+    initRatioCalculator();
+  });
+</script>

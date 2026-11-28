@@ -1,0 +1,37 @@
+---
+import Breadcrumbs from '../Breadcrumbs/Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  intro: string;
+  ctaLabel: string;
+  categoryName: string;
+  breadcrumbs: { name: string; url: string }[];
+}
+
+const { title, intro, ctaLabel, categoryName, breadcrumbs } = Astro.props;
+---
+
+<div id="hours-route-header">
+  <Breadcrumbs items={breadcrumbs} />
+
+  <header class="my-6 sm:my-8 space-y-4">
+    <div class="flex items-center gap-2">
+      <span class="inline-block px-3 py-1 text-xs font-bold text-[#0078d4] dark:text-[#58a6ff] rounded-[50px] border" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
+        {categoryName}
+      </span>
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-balance" style="color:var(--c4u-text,#0e1726)">
+      {title}
+    </h1>
+
+    <p class="text-sm sm:text-base max-w-3xl leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      {intro}
+    </p>
+
+    <a href="#calculator" class="inline-block min-w-fit px-6 py-3 text-sm font-bold rounded-[8px] transition-colors" style="background-color:#0078d4;color:#ffffff">
+      {ctaLabel}
+    </a>
+  </header>
+</div>

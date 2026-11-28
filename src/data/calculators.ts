@@ -42,6 +42,8 @@ export interface Calculator {
   seoDescription?: string;
   /** Optional SEO title used instead of the default generated title. */
   seoTitle?: string;
+  /** Optional canonical route override for calculators with a dedicated landing page. */
+  urlPath?: string;
 }
 
 export const calculators: Calculator[] = [
@@ -49,36 +51,125 @@ export const calculators: Calculator[] = [
   {
     id: 'emi-calculator',
     slug: 'emi-calculator',
-    title: 'EMI Calculator',
-    shortDescription: 'Calculate equated monthly installments (EMI), total interest, and amortization schedule for loans.',
-    fullDescription: 'Estimate your monthly home loan, car loan, or personal loan EMI in seconds. Compare tenures and interest rates to find an installment plan that fits your budget.',
+    title: 'EMI Calculator – Calculate Your Monthly Loan Payments',
+    shortDescription: 'Calculate equated monthly installments (EMI), total interest, and amortization schedule for loans in multiple currencies worldwide.',
+    fullDescription: 'Estimate your monthly home loan, car loan, or personal loan EMI in seconds. Supports 30+ currencies including INR, USD, EUR, GBP, CAD, AUD, AED, SAR, JPY, SGD and more. Compare tenures and interest rates to find an installment plan that fits your budget.',
     categoryId: 'finance',
     categoryName: 'Finance & Money Calculators',
     isPopular: true,
     isRecommended: true,
     inputs: [
-      { name: 'principal', label: 'Loan Amount', type: 'number', defaultValue: 1000000, min: 10000, max: 100000000, step: 10000, unit: '₹' },
-      { name: 'interestRate', label: 'Annual Interest Rate', type: 'number', defaultValue: 8.5, min: 1, max: 36, step: 0.1, unit: '%' },
+      { name: 'currency', label: 'Currency', type: 'select', defaultValue: 'INR', options: [
+          { label: 'India — INR (₹)', value: 'INR' },
+          { label: 'United States — USD ($)', value: 'USD' },
+          { label: 'United Kingdom — GBP (£)', value: 'GBP' },
+          { label: 'Europe — EUR (€)', value: 'EUR' },
+          { label: 'Canada — CAD (C$)', value: 'CAD' },
+          { label: 'Australia — AUD (A$)', value: 'AUD' },
+          { label: 'UAE — AED (د.إ)', value: 'AED' },
+          { label: 'Saudi Arabia — SAR (﷼)', value: 'SAR' },
+          { label: 'Japan — JPY (¥)', value: 'JPY' },
+          { label: 'Singapore — SGD (S$)', value: 'SGD' },
+          { label: 'Switzerland — CHF', value: 'CHF' },
+          { label: 'China — CNY (¥)', value: 'CNY' },
+          { label: 'Hong Kong — HKD (HK$)', value: 'HKD' },
+          { label: 'New Zealand — NZD (NZ$)', value: 'NZD' },
+          { label: 'South Africa — ZAR (R)', value: 'ZAR' },
+          { label: 'Brazil — BRL (R$)', value: 'BRL' },
+          { label: 'Mexico — MXN (MX$)', value: 'MXN' },
+          { label: 'South Korea — KRW (₩)', value: 'KRW' },
+          { label: 'Turkey — TRY (₺)', value: 'TRY' },
+          { label: 'Poland — PLN (zł)', value: 'PLN' },
+          { label: 'Thailand — THB (฿)', value: 'THB' },
+          { label: 'Malaysia — MYR (RM)', value: 'MYR' },
+          { label: 'Indonesia — IDR (Rp)', value: 'IDR' },
+          { label: 'Philippines — PHP (₱)', value: 'PHP' },
+          { label: 'Vietnam — VND (₫)', value: 'VND' },
+          { label: 'Israel — ILS (₪)', value: 'ILS' },
+          { label: 'Sweden — SEK (kr)', value: 'SEK' },
+          { label: 'Norway — NOK (kr)', value: 'NOK' },
+          { label: 'Denmark — DKK (kr)', value: 'DKK' },
+        ], helpText: 'Select your preferred currency. Number formatting will automatically adapt to the selected currency\'s locale.' },
+      { name: 'principal', label: 'Loan Amount', type: 'number', defaultValue: 1000000, min: 1000, max: 1000000000, step: 1000, unit: '₹' },
+      { name: 'interestRate', label: 'Annual Interest Rate', type: 'number', defaultValue: 8.5, min: 0.1, max: 36, step: 0.1, unit: '%' },
       { name: 'tenureYears', label: 'Loan Tenure', type: 'number', defaultValue: 10, min: 1, max: 30, step: 1, unit: 'Years' }
     ],
-    formula: 'E = P × r × (1 + r)^n / ((1 + r)^n - 1)',
-    formulaExplanation: 'Where E is the monthly installment, P is the principal loan amount, r is the monthly interest rate (annual rate / 12 / 100), and n is the total number of monthly payments (tenure in years × 12).',
-    example: 'For a ₹10,00,000 loan at 8.5% interest rate over 10 years (120 months), your monthly EMI is approximately ₹12,399, resulting in ₹4,87,838 total interest.',
-    limitations: 'Calculations assume a fixed interest rate and monthly reducing balance. Processing fees, prepayment penalties, and floating rate revisions are not factored into the basic EMI formula.',
-    relatedCalculatorSlugs: ['loan-calculator', 'mortgage-calculator', 'compound-interest-calculator'],
+    formula: 'EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)',
+    formulaExplanation: 'Where EMI is the monthly installment, P is the principal loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the total number of monthly payments (tenure in years × 12).',
+    example: 'For a loan of 10,00,000 at 8.5% annual interest over 10 years (120 months), the monthly EMI is approximately 12,399, with total interest of 4,87,838 and total repayment of 14,87,838.',
+    limitations: 'Calculations assume a fixed interest rate and monthly reducing balance. Processing fees, prepayment penalties, insurance, and floating rate revisions are not factored into the basic EMI formula. Currency selection affects number formatting only — no exchange rate conversion is performed.',
+    relatedCalculatorSlugs: ['loan-calculator', 'mortgage-calculator', 'compound-interest-calculator', 'home-affordability-calculator'],
     faqs: [
       {
-        question: 'What is an EMI?',
-        answer: 'An Equated Monthly Installment (EMI) is a fixed payment amount made by a borrower to a lender at a specified date each calendar month to clear both interest and principal over time.'
+        question: 'What is an EMI calculator?',
+        answer: 'An EMI calculator is a free online tool that helps you compute your Equated Monthly Installment for any loan. Enter the loan amount, interest rate, and tenure to instantly see your monthly payment, total interest payable, and total repayment amount.'
       },
       {
-        question: 'How does reducing tenure impact total interest?',
-        answer: 'Shortening loan tenure increases your monthly EMI but substantially slashes the total interest paid over the life of the loan.'
+        question: 'How is EMI calculated?',
+        answer: 'EMI is calculated using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n − 1), where P is the principal loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the total number of monthly installments (tenure in years × 12).'
       },
       {
-        question: 'Can EMI change over the loan period?',
-        answer: 'Yes, if you hold a floating-rate loan, central bank interest rate revisions will alter either your EMI amount or the loan tenure.'
+        question: 'Is this EMI calculator free to use?',
+        answer: 'Yes, Calci4U\'s EMI calculator is completely free to use. No registration, sign-up, or payment is required. You can perform unlimited calculations.'
+      },
+      {
+        question: 'What is the EMI formula?',
+        answer: 'The standard EMI formula is: EMI = P × r × (1 + r)^n / ((1 + r)^n − 1). This formula calculates the fixed monthly payment that covers both principal and interest over the loan tenure using the reducing balance method.'
+      },
+      {
+        question: 'Can I calculate home loan EMI with this calculator?',
+        answer: 'Yes. This calculator works for home loans, personal loans, car loans, education loans, and any other loan with fixed monthly installments. Simply enter your loan amount, interest rate, and repayment period.'
+      },
+      {
+        question: 'Can I calculate personal loan EMI?',
+        answer: 'Absolutely. Personal loans typically have higher interest rates (10–24%) and shorter tenures (1–5 years). Enter your personal loan details to get an accurate EMI estimate.'
+      },
+      {
+        question: 'How does interest rate affect EMI?',
+        answer: 'Interest rate has a direct impact on EMI. A higher interest rate increases your monthly EMI and significantly raises the total interest paid over the loan tenure. Even a 0.5% difference can change your EMI by a noticeable amount.'
+      },
+      {
+        question: 'Does a longer loan tenure reduce EMI?',
+        answer: 'Yes, extending the loan tenure lowers your monthly EMI because the principal is spread over more months. However, a longer tenure dramatically increases the total interest you pay over the life of the loan.'
+      },
+      {
+        question: 'What is the difference between principal and interest in EMI?',
+        answer: 'Each EMI payment consists of two parts: principal repayment (reduces your outstanding loan balance) and interest payment (the cost of borrowing). In early months, the interest portion is higher; over time, the principal portion increases.'
+      },
+      {
+        question: 'Can I use this calculator in USD or other currencies?',
+        answer: 'Yes. Select your preferred currency from the dropdown (30+ currencies supported including USD, EUR, GBP, CAD, AUD, AED, SAR, JPY, SGD, and more). The calculator will format numbers according to that currency\'s locale conventions.'
+      },
+      {
+        question: 'Does the calculator support INR and other currencies?',
+        answer: 'Yes. The calculator supports 30+ currencies with proper locale-aware number formatting. Indian numbering (1,00,000) is used for INR, while international grouping (100,000) is used for USD, EUR, GBP, etc.'
+      },
+      {
+        question: 'How do I calculate total loan interest?',
+        answer: 'Total interest = (Monthly EMI × Number of months) − Principal loan amount. Our calculator automatically shows this breakdown along with the total repayment amount (principal + interest).'
+      },
+      {
+        question: 'Can I calculate EMI without registration?',
+        answer: 'Yes. No account creation, email, or login is required. The calculator works instantly in your browser with full functionality.'
+      },
+      {
+        question: 'Is EMI calculated monthly?',
+        answer: 'Yes, EMI (Equated Monthly Installment) is by definition a monthly payment. The calculator computes the fixed amount you pay each month for the entire loan tenure.'
+      },
+      {
+        question: 'Are EMI calculator results accurate?',
+        answer: 'Results are mathematically accurate based on the standard reducing balance formula. However, actual lender terms may include processing fees, insurance, prepayment charges, or floating rates that can affect your final EMI. Always confirm with your lender.'
       }
+    ],
+    seoTitle: 'EMI Calculator – Calculate Monthly Loan Payments Online | Calci4U',
+    seoDescription: 'Calculate monthly loan EMI, interest, and total repayment instantly with our free EMI Calculator. Supports multiple currencies and loan amounts.',
+    howItWorks: 'The EMI calculator uses the standard reducing balance formula used by banks worldwide. You provide three inputs: the loan amount (principal), the annual interest rate, and the loan tenure in years. The calculator converts the annual rate to a monthly rate, determines the total number of monthly payments, and applies the formula to compute your fixed monthly installment. It also breaks down the total interest and total repayment amount so you can compare different loan scenarios.',
+    useCases: [
+      'Compare home loan offers from different banks before applying',
+      'Plan your monthly budget around a car loan or personal loan',
+      'Evaluate the impact of prepayment by testing shorter tenures',
+      'Estimate education loan repayments for study abroad planning',
+      'Check affordability before committing to a two-wheeler or consumer durable loan'
     ]
   },
   {
@@ -572,39 +663,59 @@ export const calculators: Calculator[] = [
     id: 'ratio-calculator',
     slug: 'ratio-calculator',
     title: 'Ratio Calculator',
-    shortDescription: 'Simplify ratios to their lowest terms with the GCD method and see equivalent ratios, decimals and step-by-step working.',
-    fullDescription: 'Enter any two numbers to reduce their ratio to the simplest form. This ratio calculator finds the greatest common divisor (GCD), divides both terms by it, and shows the decimal value plus equivalent ratios — ideal for recipes, aspect ratios, scale drawings and proportion problems.',
+    shortDescription: 'Simplify, compare, scale and convert ratios with exact step-by-step working.',
+    fullDescription: 'A free ratio calculator for students and everyday use. Simplify two-, three- and four-part ratios, solve A:B = C:D for a missing value, generate equivalent ratios, compare proportions, convert ratios to percentages or fractions, and divide any amount in a ratio. Every result includes the formula and clear working.',
     categoryId: 'mathematics',
     categoryName: 'Mathematics Calculators',
     inputs: [
-      { name: 'partA', label: 'Value A', type: 'number', defaultValue: 16, min: 1, max: 1000000, step: 1 },
-      { name: 'partB', label: 'Value B', type: 'number', defaultValue: 24, min: 1, max: 1000000, step: 1 }
+      { name: 'partA', label: 'Value A', type: 'number', defaultValue: 24 },
+      { name: 'partB', label: 'Value B', type: 'number', defaultValue: 36 }
     ],
-    formula: 'Simplified Ratio = A ÷ GCD(A, B) : B ÷ GCD(A, B)',
-    formulaExplanation: 'Find the greatest common divisor (GCD) of the two numbers using Euclid’s algorithm, then divide both terms by it. Dividing both terms by the same number produces an equivalent ratio in its lowest terms.',
-    example: 'For 16 : 24, the GCD is 8. Dividing both terms by 8 gives 16 ÷ 8 = 2 and 24 ÷ 8 = 3, so 16 : 24 simplifies to 2 : 3. As a decimal, 16 ÷ 24 = 0.6667. Equivalent ratios include 4 : 6, 8 : 12 and 32 : 48.',
-    limitations: 'Inputs are treated as positive numbers for exact integer ratio factorisation. A zero second term (A : 0) is shown as-is and cannot be reduced.',
-    seoTitle: 'Ratio Calculator – Simplify Ratios & Equivalent Ratios | Calci4U',
-    seoDescription: 'Simplify any ratio to its lowest terms with the GCD method. See equivalent ratios, decimal values and step-by-step working for aspect ratios, recipes and proportions.',
-    relatedCalculatorSlugs: ['percentage-calculator', 'average-calculator', 'fraction-calculator'],
-    howItWorks: 'The ratio calculator finds the greatest common divisor of your two numbers, divides both terms by it, and writes the reduced ratio. Because both terms are divided by the same number, the value of the ratio is unchanged — only its form is simpler.',
-    useCases: ['Simplifying aspect ratios such as 1920:1080 for screens and images', 'Scaling recipe ingredient proportions up or down', 'Reducing map scales and scale-drawing ratios', 'Checking equivalent ratios in proportion and similarity problems'],
+    formula: 'Simplify: A ÷ GCD(A,B) : B ÷ GCD(A,B) | Proportion: A × D = B × C',
+    formulaExplanation: 'Ratios are simplified by dividing every term by their greatest common divisor. Proportions are solved with cross-multiplication, and percentage shares use each part divided by the sum of all parts. Calculations use exact rational arithmetic so decimals do not drift.',
+    example: '24 : 36 simplifies to 2 : 3 (GCD 12). In a proportion, 3 : 4 = 600 : 800. Dividing 10,000 in the ratio 3 : 2 gives 6,000 and 4,000.',
+    limitations: 'A zero second term is valid as a ratio but has no decimal value. Percentage shares and divided amounts require non-negative parts with at least one positive part. Negative terms are supported algebraically. Inputs are limited to 26 significant digits and exponents up to 10^18.',
+    seoTitle: 'Ratio Calculator – Simplify & Solve Ratios | Calci4U',
+    seoDescription: 'Free online ratio calculator with steps: simplify ratios, find missing values, generate equivalents, convert to percentages and divide amounts.',
+    relatedCalculatorSlugs: ['percentage-calculator', 'fraction-calculator', 'lcm-gcd-calculator', 'split-bill-calculator'],
+    howItWorks: 'Choose a mode, enter your numbers and the calculator converts each value to an exact rational number. It simplifies with the greatest common divisor, solves proportions with cross-multiplication, and shows every step. Decimals and large numbers stay precise.',
+    useCases: ['Reduce classroom, recipe or survey counts to simplest ratios', 'Find a missing value in A:B = C:D', 'Scale a drawing, map or mixture up and down', 'Convert a ratio into percentage shares or fractions', 'Split money, materials or work in a given ratio'],
     faqs: [
       {
-        question: 'What is an aspect ratio?',
-        answer: 'An aspect ratio expresses proportional width to height, such as 16:9 for widescreen displays or 4:3 for standard screens.'
+        question: 'What is a ratio calculator?',
+        answer: 'A ratio calculator compares quantities and performs ratio tasks such as simplifying, finding a missing value, generating equivalent ratios, comparing proportions and dividing amounts. Calci4U shows the formula and steps for each result.'
       },
       {
         question: 'How do you simplify a ratio?',
-        answer: 'Find the greatest common divisor (GCD) of the two numbers and divide both terms by it. For example, 16:24 has a GCD of 8, so it simplifies to 2:3.'
+        answer: 'Find the greatest common divisor (GCD) of the terms and divide each term by it. For example, GCD(24, 36) = 12, so 24 : 36 simplifies to 2 : 3.'
       },
       {
         question: 'What are equivalent ratios?',
-        answer: 'Equivalent ratios describe the same relationship, such as 1:2, 2:4 and 5:10. Multiply or divide both terms by the same non-zero number to get an equivalent ratio.'
+        answer: 'Equivalent ratios express the same relationship, such as 2 : 3, 4 : 6 and 8 : 12. Multiply or divide every term by the same non-zero number to create one.'
       },
       {
-        question: 'How do I convert a ratio to a decimal?',
-        answer: 'Divide the first term by the second. For 3:4 the decimal is 3 ÷ 4 = 0.75.'
+        question: 'How do I find a missing ratio value?',
+        answer: 'Write the proportion A : B = C : D and cross-multiply: A × D = B × C. For 3 : 4 = 600 : D, D = (4 × 600) ÷ 3 = 800.'
+      },
+      {
+        question: 'How do I convert a ratio to a percentage?',
+        answer: 'Add the ratio parts to get the whole, then divide each part by that total and multiply by 100. The ratio 2 : 3 becomes 40% : 60%.'
+      },
+      {
+        question: 'How do I convert a ratio to a fraction?',
+        answer: 'Write A : B as A/B and reduce by the GCD. To express each part of 2 : 3 as a fraction of the whole, use 2/5 and 3/5.'
+      },
+      {
+        question: 'Can a ratio have three or four numbers?',
+        answer: 'Yes. A three-number ratio such as 12 : 18 : 30 simplifies to 2 : 3 : 5, and 10 : 20 : 30 : 40 simplifies to 1 : 2 : 3 : 4.'
+      },
+      {
+        question: 'How do I divide an amount in a ratio?',
+        answer: 'Add the ratio parts, divide the amount by that sum to find one part, then multiply by each term. Dividing 10,000 in a 3 : 2 ratio gives 6,000 and 4,000.'
+      },
+      {
+        question: 'Can ratios contain zero or negative numbers?',
+        answer: 'Zero is allowed as a term, but a zero denominator has no decimal value. Negative terms work algebraically (for example, −2 : 4 = −1 : 2), while percentage shares and divided amounts require non-negative values.'
       }
     ]
   },
@@ -1623,7 +1734,7 @@ export const calculators: Calculator[] = [
     limitations: 'Denominators cannot be zero, and division by zero is undefined. All arithmetic is exact with arbitrarily large integers; decimal and percentage displays round repeating values and show an ellipsis (…).',
     seoTitle: 'Fraction Calculator – Add, Subtract, Multiply & Divide Fractions | Calci4U',
     seoDescription: 'Calculate sums, differences, products and quotients of any number of fractions with exact results. Shows simplified fractions, mixed numbers, decimals, percentages and step-by-step working.',
-    relatedCalculatorSlugs: ['percentage-calculator', 'ratio-calculator', 'average-calculator'],
+    relatedCalculatorSlugs: ['percentage-calculator', 'lcm-gcd-calculator', 'average-calculator'],
     howItWorks: 'Enter fraction terms directly as stacked numerators over denominators, choose an operator between each term, and add as many terms as you like. The calculator parses the full expression, respects parentheses and operator precedence, and computes with exact rational arithmetic. Every step — common denominators, reciprocals, simplification by GCD — is shown in the detailed solution.',
     useCases: ['Adding or subtracting multiple fractions with different denominators', 'Multiplying and dividing proper, improper, and mixed fractions', 'Converting between fractions, mixed numbers, decimals, and percentages', 'Checking homework and showing the full mathematical working'],
     faqs: [
@@ -1692,11 +1803,12 @@ export const calculators: Calculator[] = [
   {
     id: 'hours-calculator',
     slug: 'hours-calculator',
-    title: 'Hours Calculator',
+    title: 'Hour Calculator',
     shortDescription: 'Calculate hours and minutes between two clock times, with optional break deduction.',
     fullDescription: 'Find the exact duration between a start time and end time. Deduct break time (e.g., lunch) to get net working hours. Useful for timesheets, shift planning, and work-hour tracking.',
     categoryId: 'everyday-life',
     categoryName: 'Everyday Life Calculators',
+    urlPath: '/hour-calculator/',
     inputs: [
       { name: 'startTime', label: 'Start Time', type: 'time', defaultValue: '09:00' },
       { name: 'endTime', label: 'End Time', type: 'time', defaultValue: '17:00' },
@@ -1706,19 +1818,71 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Both clock times are converted to minutes from midnight. If the end time is earlier than the start time, it is treated as running past midnight (next day). Break minutes are subtracted from the raw duration.',
     example: '9:00 AM to 5:00 PM with a 30-minute break = 7 hours 30 minutes (7.50 hours).',
     limitations: 'Assumes a single continuous shift spanning at most 24 hours. Overnight shifts roll over to the next day.',
-    seoTitle: 'Hours Calculator – Calculate Work Hours, Breaks and Earnings | Calci4U',
-    seoDescription: 'Calculate working hours between start and end times with optional break deduction. Supports overnight shifts, paid/unpaid breaks, overtime and earnings estimation.',
-    howItWorks: 'Enter your start time and end time, then optionally enter a break duration. The calculator finds the total time between the two clock times, subtracts unpaid break time, and shows net working hours in hours-minutes and decimal hours. End times earlier than the start time are treated as overnight shifts rolling past midnight.',
+    seoTitle: 'Hour Calculator – Calculate Hours Between Two Times | Calci4U',
+    seoDescription: 'Calculate hours between two times, subtract breaks, and get net working hours in hours, minutes, and decimal format. Free and overnight-shift ready.',
+    howItWorks: 'Enter your start time and end time, then optionally enter a break duration. The calculator finds the total time between the two clock times, subtracts unpaid break time, and shows net working hours in hours-minutes and decimal hours. End times earlier than the start time are treated as overnight shifts rolling past midnight. Add an hourly rate to estimate earnings, with optional overtime.',
     useCases: ['Tracking daily work hours for timesheets', 'Calculating shift duration including overnight shifts', 'Estimating earnings from hourly rate and hours worked', 'Deducting paid or unpaid lunch breaks from work time'],
-    relatedCalculatorSlugs: ['time-calculator', 'working-days-calculator', 'electricity-bill-calculator'],
+    relatedCalculatorSlugs: ['time-calculator', 'working-days-calculator', 'date-difference-calculator', 'salary-calculator'],
     faqs: [
       {
-        question: 'What if I work past midnight?',
-        answer: 'Entering an end time earlier than the start time automatically treats it as the next day.'
+        question: 'How do I calculate working hours?',
+        answer: 'Enter your start time and end time, then your break duration. The calculator subtracts the break from the total time between the two clock times to give your net working hours.'
       },
       {
-        question: 'Is the break deducted from the total?',
-        answer: 'Yes, the break duration is subtracted to give net working hours.'
+        question: 'How do I calculate hours between two times?',
+        answer: 'Both times are converted to minutes from midnight. The difference is the raw duration; subtract any unpaid break to get net working hours.'
+      },
+      {
+        question: 'Is this hour calculator free?',
+        answer: 'Yes. The hour calculator is free to use with no registration and no usage limits.'
+      },
+      {
+        question: 'How do I subtract lunch breaks?',
+        answer: 'Enter your lunch duration in the Break Duration field. Choose "Unpaid Break" to deduct it from your working hours, or "Paid Break" to keep it counted as paid time.'
+      },
+      {
+        question: 'How do I calculate hours worked overnight?',
+        answer: 'Enter an end time that is earlier than the start time (for example, 10:00 PM to 6:00 AM). The calculator treats it as a shift that runs past midnight into the next day.'
+      },
+      {
+        question: 'How do I calculate hourly pay?',
+        answer: 'Enter your hourly pay rate and currency. The calculator multiplies your payable hours by the hourly rate to estimate your total earnings.'
+      },
+      {
+        question: 'What is the difference between paid and unpaid breaks?',
+        answer: 'A paid break counts toward your payable hours, so you are paid for that time. An unpaid break is deducted from your shift before pay is calculated.'
+      },
+      {
+        question: 'Can I calculate work hours in AM and PM?',
+        answer: 'Yes. The time inputs accept any 12-hour or 24-hour clock time, including AM and PM shifts.'
+      },
+      {
+        question: 'How do I calculate 8 hours of work?',
+        answer: 'Enter a start time and an end time exactly 8 hours apart (for example, 09:00 to 17:00), with no break, to get 8 hours of work.'
+      },
+      {
+        question: 'How do I calculate overtime?',
+        answer: 'Set the overtime threshold (default 8 hours) and multiplier (default 1.5×). Paid hours beyond the threshold are paid at the overtime rate.'
+      },
+      {
+        question: 'Can I use this calculator for timesheets?',
+        answer: 'Yes. It is well suited for logging daily shift hours, break deductions, and estimated earnings for timesheet records.'
+      },
+      {
+        question: 'How do I calculate weekly working hours?',
+        answer: 'Calculate each day\'s hours separately and add the daily net working hours together to get your weekly total.'
+      },
+      {
+        question: 'Does this calculator work on mobile?',
+        answer: 'Yes. The page is responsive and the calculator works on phones, tablets, and desktop computers.'
+      },
+      {
+        question: 'Can I calculate salary from working hours?',
+        answer: 'Enter your hourly rate and hours worked to estimate earnings. For a salary, multiply your regular weekly hours by your hourly rate and by the number of weeks.'
+      },
+      {
+        question: 'How accurate is the hour calculator?',
+        answer: 'It uses exact time arithmetic and handles overnight shifts. Results are estimates for earnings and are not an official payroll determination.'
       }
     ]
   },

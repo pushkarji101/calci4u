@@ -1,0 +1,74 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import HoursCalculatorApp from '../../components/HoursCalculator/HoursCalculatorApp.astro';
+import HoursCalculatorHeader from '../../components/HoursCalculator/HoursCalculatorHeader.astro';
+import HoursCalculatorPayContent from '../../components/HoursCalculator/HoursCalculatorPayContent.astro';
+
+const pageTitle = 'Work Hours Calculator – Employee Hours & Pay Calculator | Calci4U';
+const pageDescription = 'Calculate employee work hours, paid or unpaid breaks, overtime, and estimated hourly pay. Free time card calculator with total payable hours and wage breakdown.';
+const canonicalPath = '/work-hours-calculator/';
+const canonicalUrl = `https://calci4u.com${canonicalPath}`;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Everyday Life', url: '/categories/everyday-life/' },
+  { name: 'Work Hours Calculator', url: '/work-hours-calculator/' }
+];
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: canonicalUrl,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Calci4U',
+    url: 'https://calci4u.com/'
+  },
+  about: {
+    '@type': 'Thing',
+    name: 'Work Hours Calculator'
+  },
+  mainEntity: {
+    '@type': 'WebApplication',
+    name: 'Work Hours Calculator',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    url: canonicalUrl,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'INR'
+    }
+  }
+};
+---
+
+<MainLayout title={pageTitle} description={pageDescription} canonicalPath={canonicalPath} ogType="website">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+  </Fragment>
+
+  <HoursCalculatorHeader
+    title="Work Hours Calculator"
+    intro="Calculate employee working hours, apply paid or unpaid breaks, add overtime, and estimate wages from an hourly rate. Built for timesheets, payroll checks, and freelance billing."
+    ctaLabel="Use Work Hours Calculator"
+    categoryName="Everyday Life Calculators"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <HoursCalculatorApp activeMode="pay" />
+
+  <HoursCalculatorPayContent />
+</MainLayout>
+
+<script>
+  import { initHoursCalculator } from '../../client/hours-calculator';
+  import { initHoursCalculatorRouter } from '../../client/hours-calculator-router';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initHoursCalculator();
+    initHoursCalculatorRouter();
+  });
+</script>

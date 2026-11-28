@@ -1,0 +1,46 @@
+---
+import { CURRENCIES } from '../../utils/currency';
+
+interface Props {
+  calculatorId: string;
+  selectedCurrency: string;
+  helpText?: string;
+}
+
+const { calculatorId, selectedCurrency, helpText } = Astro.props;
+
+const popular = CURRENCIES.filter((c) => c.isPopular);
+const others = CURRENCIES.filter((c) => !c.isPopular);
+const helpId = `help-currency-${calculatorId}`;
+---
+
+<select
+  id={`input-currency-${calculatorId}`}
+  name="currency"
+  class="c4u-select w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200 cursor-pointer"
+  style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+  autocomplete="off"
+  aria-describedby={helpText ? helpId : undefined}
+  aria-invalid="false"
+>
+  <optgroup label="Popular Currencies">
+    {popular.map((currency) => (
+      <option value={currency.code} selected={currency.code === selectedCurrency}>
+        {currency.country} — {currency.code} ({currency.symbol})
+      </option>
+    ))}
+  </optgroup>
+  <optgroup label="Other Currencies">
+    {others.map((currency) => (
+      <option value={currency.code} selected={currency.code === selectedCurrency}>
+        {currency.country} — {currency.code} ({currency.symbol})
+      </option>
+    ))}
+  </optgroup>
+</select>
+
+{helpText && (
+  <p id={helpId} class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">
+    {helpText}
+  </p>
+)}

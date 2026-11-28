@@ -7,14 +7,16 @@ export * from './education';
 export * from './conversions';
 export * from './everyday';
 
-import { calculateEMI, calculateCompoundInterest, calculateSimpleInterest, calculateMortgage, calculateSalary, calculateInvestment, calculateSIP, calculateFD, calculateRD, calculateIncomeTax, calculateEPF, calculatePF, calculateGratuity, calculatePPF, calculateNPS, calculateGoldJewellery, calculateSilverJewellery, calculateGoldLoan, calculateGoldRate, calculateCurrencyConvert, calculateCAGR, calculateRuleOf72, calculateHomeAffordability, calculateCreditCardPayoff } from './finance';
+import { calculateEMI, calculateCompoundInterest, calculateSimpleInterest, calculateMortgage, calculateSalary, calculateInvestment, calculateSIP, calculateFD, calculateRD, calculateIncomeTax, calculateEPF, calculatePF, calculateGratuity, calculatePPF, calculateNPS, calculateGoldJewellery, calculateSilverJewellery, calculateGoldLoan, calculateGoldRate, calculateCurrencyConvert, calculateCAGR, calculateRuleOf72, calculateHomeAffordability, calculateCreditCardPayoff, GRATUITY_STATUTORY_CAP } from './finance';
 import { calculateBMI, calculateBMR, calculateTDEE, calculateIdealWeight, calculateWaterIntake, calculateMaintenanceCalories, calculateBodyFat, calculateTargetHeartRate, calculatePregnancyDueDate } from './health';
 import { calculateAge, calculateDaysBetweenDates, calculateWorkingDays, calculateAgeDifference, calculateExperience, calculateBirthdayInfo, calculateDateAddSubtract, type ExperiencePeriod } from './age-date';
-import { calculateWhatPercentageIs, calculateAverage, simplifyRatio, calculateSquareRoot, calculatePercentageIncrease, calculateFraction, evaluateExpression, calculateProbability, calculateGCDMulti, calculateLCMMulti, calculateStatistics, calculateQuadratic, calculateArea, calculateExponent, calculatePercentageDecrease, calculatePercentChange, calculatePercentDifference, calculateReversePercentage, calculatePercentageOfNumber } from './math';
+import { calculateWhatPercentageIs, calculateAverage, calculateSquareRoot, calculatePercentageIncrease, calculateFraction, evaluateExpression, calculateProbability, calculateGCDMulti, calculateLCMMulti, calculateStatistics, calculateQuadratic, calculateArea, calculateExponent, calculatePercentageDecrease, calculatePercentChange, calculatePercentDifference, calculateReversePercentage, calculatePercentageOfNumber } from './math';
+import { solveRatio } from './ratio';
 import { calculateProfitMargin, calculateTax, calculateROI, calculateBreakEven, calculateDiscount, calculateInvoice, calculatePaybackPeriod } from './business';
 import { calculateMarksPercentage, calculateTargetExamScore, computeGpa, computeCgpa, calculateExamScore, calculateAdvancedExamScore, calculateUPSCPrelims, computeWeightedGrade, computeFinalGradePlan, type GradeComponentInput } from './education';
 import { convertLength, convertWeight, convertTemperature, convertDataStorage } from './conversions';
 import { calculateTip, calculateFuelCost, calculateElectricityCost, calculateTimeDuration, calculateHoursBetween, calculateFuelMileage, calculateCookingConversion } from './everyday';
+import { formatCurrency, formatNumber } from '../../utils/currency';
 
 export interface CalculationEngineResult {
   primaryResult: string;
@@ -36,39 +38,44 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
   switch (slug) {
     // 1. Finance & Money
     case 'emi-calculator': {
-      const p = Number(values.principal) || 1000000;
-      const r = Number(values.interestRate) || 8.5;
-      const n = Number(values.tenureYears) * 12 || 120;
+      const currencyCode = values.currency || 'INR';
+      // Number.isFinite keeps an explicit 0 (e.g. a 0% interest-free plan) intact
+      // instead of falling through to the default the way `||` would.
+      const p = Number.isFinite(Number(values.principal)) && Number(values.principal) > 0 ? Number(values.principal) : 1000000;
+      const r = Number.isFinite(Number(values.interestRate)) && Number(values.interestRate) >= 0 ? Number(values.interestRate) : 8.5;
+      const years = Number.isFinite(Number(values.tenureYears)) && Number(values.tenureYears) > 0 ? Number(values.tenureYears) : 10;
+      const n = years * 12;
       const res = calculateEMI(p, r, n);
       return {
         primaryLabel: 'Monthly EMI',
-        primaryResult: `₹${res.monthlyEmi.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.monthlyEmi, currencyCode),
         breakdown: [
-          { label: 'Principal Loan Amount', value: `₹${p.toLocaleString('en-IN')}` },
-          { label: 'Total Interest Payable', value: `₹${res.totalInterest.toLocaleString('en-IN')}`, highlight: true },
-          { label: 'Total Payment (Principal + Interest)', value: `₹${res.totalPayment.toLocaleString('en-IN')}` }
+          { label: 'Principal Loan Amount', value: formatCurrency(p, currencyCode) },
+          { label: 'Total Interest Payable', value: formatCurrency(res.totalInterest, currencyCode), highlight: true },
+          { label: 'Total Payment (Principal + Interest)', value: formatCurrency(res.totalPayment, currencyCode) }
         ],
         steps: [
           `Monthly interest rate (r) = ${r}% / 12 / 100 = ${(r / 1200).toFixed(6)}`,
-          `Number of monthly payments (n) = ${values.tenureYears} years × 12 = ${n} months`,
-          `Applied standard EMI formula: E = P × r × (1 + r)^n / ((1 + r)^n - 1)`,
-          `Computed monthly installment: ₹${res.monthlyEmi.toLocaleString('en-IN')}`
+          `Number of monthly payments (n) = ${years} years × 12 = ${n} months`,
+          `Applied standard EMI formula: EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)`,
+          `Computed monthly installment: ${formatCurrency(res.monthlyEmi, currencyCode)}`
         ]
       };
     }
 
     case 'loan-calculator': {
+      const currencyCode = values.currency || 'INR';
       const p = Number(values.principal) || 500000;
       const r = Number(values.interestRate) || 9.5;
       const n = Number(values.tenureYears) * 12 || 60;
       const res = calculateEMI(p, r, n);
       return {
         primaryLabel: 'Estimated Monthly Payment',
-        primaryResult: `₹${res.monthlyEmi.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.monthlyEmi, currencyCode),
         breakdown: [
-          { label: 'Loan Principal', value: `₹${p.toLocaleString('en-IN')}` },
-          { label: 'Total Interest', value: `₹${res.totalInterest.toLocaleString('en-IN')}`, highlight: true },
-          { label: 'Total Repayment Cost', value: `₹${res.totalPayment.toLocaleString('en-IN')}` }
+          { label: 'Loan Principal', value: formatCurrency(p, currencyCode) },
+          { label: 'Total Interest', value: formatCurrency(res.totalInterest, currencyCode), highlight: true },
+          { label: 'Total Repayment Cost', value: formatCurrency(res.totalPayment, currencyCode) }
         ],
         steps: [
           `Calculated amortization over ${values.tenureYears} years (${n} installments).`,
@@ -78,6 +85,7 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     }
 
     case 'compound-interest-calculator': {
+      const currencyCode = values.currency || 'INR';
       const p = Number(values.principal) || 50000;
       const r = Number(values.annualRate) || 8;
       const y = Number(values.years) || 5;
@@ -85,40 +93,42 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const res = calculateCompoundInterest(p, r, y, n);
       return {
         primaryLabel: 'Future Value',
-        primaryResult: `₹${res.futureValue.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.futureValue, currencyCode),
         breakdown: [
-          { label: 'Initial Principal', value: `₹${p.toLocaleString('en-IN')}` },
-          { label: 'Total Compound Interest', value: `₹${res.totalInterest.toLocaleString('en-IN')}`, highlight: true },
+          { label: 'Initial Principal', value: formatCurrency(p, currencyCode) },
+          { label: 'Total Compound Interest', value: formatCurrency(res.totalInterest, currencyCode), highlight: true },
           { label: 'Compounds per Year', value: `${n} times` }
         ],
         steps: [
           `Formula: A = P × (1 + r/n)^(nt)`,
           `Annual Rate: ${r}%, Compounded ${n} times annually over ${y} years.`,
-          `Effective compounding growth adds ₹${res.totalInterest.toLocaleString('en-IN')} to initial deposit.`
+          `Effective compounding growth adds ${formatCurrency(res.totalInterest, currencyCode)} to initial deposit.`
         ]
       };
     }
 
     case 'simple-interest-calculator': {
+      const currencyCode = values.currency || 'INR';
       const p = Number(values.principal) || 20000;
       const r = Number(values.rate) || 6;
       const t = Number(values.years) || 3;
       const res = calculateSimpleInterest(p, r, t);
       return {
         primaryLabel: 'Total Interest',
-        primaryResult: `₹${res.totalInterest.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.totalInterest, currencyCode),
         breakdown: [
-          { label: 'Principal Amount', value: `₹${p.toLocaleString('en-IN')}` },
-          { label: 'Total Payable Value', value: `₹${res.totalAmount.toLocaleString('en-IN')}` }
+          { label: 'Principal Amount', value: formatCurrency(p, currencyCode) },
+          { label: 'Total Payable Value', value: formatCurrency(res.totalAmount, currencyCode) }
         ],
         steps: [
           `Formula: SI = (P × R × T) / 100`,
-          `SI = (${p} × ${r} × ${t}) / 100 = ₹${res.totalInterest.toLocaleString('en-IN')}`
+          `SI = (${formatNumber(p, currencyCode)} × ${r} × ${t}) / 100 = ${formatCurrency(res.totalInterest, currencyCode)}`
         ]
       };
     }
 
     case 'mortgage-calculator': {
+      const currencyCode = values.currency || 'INR';
       const price = Number(values.homePrice) || 5000000;
       const down = Number(values.downPayment) || 1000000;
       const r = Number(values.interestRate) || 7.5;
@@ -126,79 +136,83 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const res = calculateMortgage(price, down, r, term);
       return {
         primaryLabel: 'Total Monthly Payment',
-        primaryResult: `₹${res.monthlyPayment.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.monthlyPayment, currencyCode),
         breakdown: [
-          { label: 'Principal & Interest', value: `₹${res.principalAndInterest.toLocaleString('en-IN')}` },
-          { label: 'Loan Amount (After Down Payment)', value: `₹${(price - down).toLocaleString('en-IN')}` },
-          { label: 'Total Interest Paid Over Term', value: `₹${res.totalInterest.toLocaleString('en-IN')}`, highlight: true }
+          { label: 'Principal & Interest', value: formatCurrency(res.principalAndInterest, currencyCode) },
+          { label: 'Loan Amount (After Down Payment)', value: formatCurrency(price - down, currencyCode) },
+          { label: 'Total Interest Paid Over Term', value: formatCurrency(res.totalInterest, currencyCode), highlight: true }
         ],
         steps: [
-          `Calculated down payment: ₹${down.toLocaleString('en-IN')} (${((down / price) * 100).toFixed(0)}% of home value).`,
-          `Net loan principal: ₹${(price - down).toLocaleString('en-IN')}.`,
+          `Calculated down payment: ${formatCurrency(down, currencyCode)} (${((down / price) * 100).toFixed(0)}% of home value).`,
+          `Net loan principal: ${formatCurrency(price - down, currencyCode)}.`,
           `Monthly payment amortized across ${term * 12} payments.`
         ]
       };
     }
 
     case 'salary-calculator': {
+      const currencyCode = values.currency || 'INR';
       const gross = Number(values.grossAnnual) || 900000;
       const taxRate = Number(values.taxRate) || 15;
       const res = calculateSalary(gross, taxRate);
       return {
         primaryLabel: 'Net In-Hand Monthly Salary',
-        primaryResult: `₹${res.netMonthly.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.netMonthly, currencyCode),
         breakdown: [
-          { label: 'Net Annual Take-Home', value: `₹${res.netAnnual.toLocaleString('en-IN')}` },
-          { label: 'Estimated Annual Tax', value: `₹${res.taxDeductions.toLocaleString('en-IN')}`, highlight: true },
-          { label: 'Gross Annual Salary', value: `₹${gross.toLocaleString('en-IN')}` }
+          { label: 'Net Annual Take-Home', value: formatCurrency(res.netAnnual, currencyCode) },
+          { label: 'Estimated Annual Tax', value: formatCurrency(res.taxDeductions, currencyCode), highlight: true },
+          { label: 'Gross Annual Salary', value: formatCurrency(gross, currencyCode) }
         ],
         steps: [
           `Estimated tax deductions applied at ${taxRate}%.`,
-          `Annual net compensation: ₹${res.netAnnual.toLocaleString('en-IN')}.`,
-          `Monthly take-home: ₹${res.netMonthly.toLocaleString('en-IN')}.`
+          `Annual net compensation: ${formatCurrency(res.netAnnual, currencyCode)}.`,
+          `Monthly take-home: ${formatCurrency(res.netMonthly, currencyCode)}.`
         ]
       };
     }
 
     case 'investment-calculator': {
+      const currencyCode = values.currency || 'INR';
       const monthly = Number(values.monthlyDeposit) || 5000;
       const rate = Number(values.annualRate) || 12;
       const years = Number(values.years) || 10;
       const res = calculateInvestment(monthly, rate, years);
       return {
         primaryLabel: 'Maturity Wealth Value',
-        primaryResult: `₹${res.totalValue.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.totalValue, currencyCode),
         breakdown: [
-          { label: 'Invested Amount', value: `₹${res.investedAmount.toLocaleString('en-IN')}` },
-          { label: 'Wealth Gain (Returns)', value: `₹${res.estReturns.toLocaleString('en-IN')}`, highlight: true }
+          { label: 'Invested Amount', value: formatCurrency(res.investedAmount, currencyCode) },
+          { label: 'Wealth Gain (Returns)', value: formatCurrency(res.estReturns, currencyCode), highlight: true }
         ],
         steps: [
           `Total monthly installments: ${years * 12} months.`,
-          `Compounded growth yields ₹${res.estReturns.toLocaleString('en-IN')} in total returns.`
+          `Compounded growth yields ${formatCurrency(res.estReturns, currencyCode)} in total returns.`
         ]
       };
     }
 
     case 'sip-calculator': {
+      const currencyCode = values.currency || 'INR';
       const monthly = Number(values.monthlyInvestment) || 5000;
       const rate = Number(values.expectedReturn) || 12;
       const years = Number(values.investmentPeriod) || 10;
       const res = calculateSIP(monthly, rate, years);
       return {
         primaryLabel: 'Estimated Maturity Value',
-        primaryResult: `₹${res.totalValue.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.totalValue, currencyCode),
         breakdown: [
-          { label: 'Total Amount Invested', value: `₹${res.investedAmount.toLocaleString('en-IN')}` },
-          { label: 'Estimated Wealth Gain', value: `₹${res.estReturns.toLocaleString('en-IN')}`, highlight: true }
+          { label: 'Total Amount Invested', value: formatCurrency(res.investedAmount, currencyCode) },
+          { label: 'Estimated Wealth Gain', value: formatCurrency(res.estReturns, currencyCode), highlight: true }
         ],
         steps: [
-          `Monthly SIP of ₹${monthly} for ${years} years = ${years * 12} instalments.`,
-          `Estimated wealth gain at ${rate}% p.a.: ₹${res.estReturns.toLocaleString('en-IN')}.`
+          `Monthly SIP of ${formatCurrency(monthly, currencyCode)} for ${years} years = ${years * 12} instalments.`,
+          `Estimated wealth gain at ${rate}% p.a.: ${formatCurrency(res.estReturns, currencyCode)}.`
         ]
       };
     }
 
     case 'fd-calculator': {
+      const currencyCode = values.currency || 'INR';
       const principal = Number(values.principal) || 100000;
       const rate = Number(values.interestRate) || 7;
       const years = Number(values.tenureYears) || 5;
@@ -206,40 +220,42 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const res = calculateFD(principal, rate, years, compounds);
       return {
         primaryLabel: 'Maturity Value',
-        primaryResult: `₹${res.maturityValue.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.maturityValue, currencyCode),
         breakdown: [
-          { label: 'Principal Deposit', value: `₹${principal.toLocaleString('en-IN')}` },
-          { label: 'Interest Earned', value: `₹${res.interestEarned.toLocaleString('en-IN')}`, highlight: true },
+          { label: 'Principal Deposit', value: formatCurrency(principal, currencyCode) },
+          { label: 'Interest Earned', value: formatCurrency(res.interestEarned, currencyCode), highlight: true },
           { label: 'Compounding Frequency', value: `${compounds} times per year` }
         ],
         steps: [
           `Formula: A = P × (1 + r/n)^(n×t)`,
-          `₹${principal.toLocaleString('en-IN')} at ${rate}% compounded ${compounds} times yearly for ${years} years.`,
-          `Interest earned: ₹${res.interestEarned.toLocaleString('en-IN')}.`
+          `${formatCurrency(principal, currencyCode)} at ${rate}% compounded ${compounds} times yearly for ${years} years.`,
+          `Interest earned: ${formatCurrency(res.interestEarned, currencyCode)}.`
         ]
       };
     }
 
     case 'rd-calculator': {
+      const currencyCode = values.currency || 'INR';
       const monthly = Number(values.monthlyDeposit) || 5000;
       const rate = Number(values.interestRate) || 7;
       const years = Number(values.tenureYears) || 5;
       const res = calculateRD(monthly, rate, years);
       return {
         primaryLabel: 'Maturity Value',
-        primaryResult: `₹${res.maturityValue.toLocaleString()}`,
+        primaryResult: formatCurrency(res.maturityValue, currencyCode),
         breakdown: [
-          { label: 'Total Amount Deposited', value: `₹${res.totalDeposited.toLocaleString()}` },
-          { label: 'Interest Earned', value: `₹${res.interestEarned.toLocaleString()}`, highlight: true }
+          { label: 'Total Amount Deposited', value: formatCurrency(res.totalDeposited, currencyCode) },
+          { label: 'Interest Earned', value: formatCurrency(res.interestEarned, currencyCode), highlight: true }
         ],
         steps: [
-          `Monthly deposit ₹${monthly} for ${years} years = ${years * 12} deposits (₹${res.totalDeposited.toLocaleString()} total).`,
-          `Interest earned at ${rate}% p.a.: ₹${res.interestEarned.toLocaleString()}.`
+          `Monthly deposit ${formatCurrency(monthly, currencyCode)} for ${years} years = ${years * 12} deposits (${formatCurrency(res.totalDeposited, currencyCode)} total).`,
+          `Interest earned at ${rate}% p.a.: ${formatCurrency(res.interestEarned, currencyCode)}.`
         ]
       };
     }
 
     case 'retirement-calculator': {
+      const currencyCode = values.currency || 'INR';
       const currentAge = Number(values.currentAge) || 30;
       const retirementAge = Number(values.retirementAge) || 60;
       const currentSavings = Number(values.currentSavings) || 500000;
@@ -271,26 +287,27 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
 
       return {
         primaryLabel: onTrack ? 'On Track for Retirement' : 'Retirement Shortfall',
-        primaryResult: `₹${Math.round(projectedCorpus).toLocaleString('en-IN')} projected vs ₹${Math.round(corpusNeeded).toLocaleString('en-IN')} needed`,
+        primaryResult: `${formatCurrency(Math.round(projectedCorpus), currencyCode)} projected vs ${formatCurrency(Math.round(corpusNeeded), currencyCode)} needed`,
         breakdown: [
           { label: 'Years to Retirement', value: `${yearsToRetire} years` },
-          { label: 'Projected Corpus at Retirement', value: `₹${Math.round(projectedCorpus).toLocaleString('en-IN')}` },
-          { label: 'Corpus Needed (4% Rule)', value: `₹${Math.round(corpusNeeded).toLocaleString('en-IN')}`, highlight: true },
-          { label: 'Projected Shortfall', value: `₹${Math.round(shortfall).toLocaleString('en-IN')}` },
-          { label: 'Extra Monthly Savings Needed', value: `₹${Math.round(monthlyShortfallContribution).toLocaleString('en-IN')}` }
+          { label: 'Projected Corpus at Retirement', value: formatCurrency(Math.round(projectedCorpus), currencyCode) },
+          { label: 'Corpus Needed (4% Rule)', value: formatCurrency(Math.round(corpusNeeded), currencyCode), highlight: true },
+          { label: 'Projected Shortfall', value: formatCurrency(Math.round(shortfall), currencyCode) },
+          { label: 'Extra Monthly Savings Needed', value: formatCurrency(Math.round(monthlyShortfallContribution), currencyCode) }
         ],
         steps: [
           `Years to retirement: ${retirementAge} − ${currentAge} = ${yearsToRetire} years (${months} months).`,
-          `Future value of current savings ₹${currentSavings.toLocaleString('en-IN')} at ${expectedReturn}%: ₹${Math.round(fvSavings).toLocaleString('en-IN')}.`,
-          `Future value of ₹${monthlyContribution.toLocaleString('en-IN')} monthly contributions: ₹${Math.round(fvContributions).toLocaleString('en-IN')}.`,
-          `Projected corpus: ₹${Math.round(projectedCorpus).toLocaleString('en-IN')}.`,
-          `Annual expense at retirement (inflated ${yearsToRetire} years at ${inflationRate}%): ₹${Math.round(inflatedAnnualExpense).toLocaleString('en-IN')}.`,
-          `Corpus needed (4% rule): ₹${Math.round(inflatedAnnualExpense).toLocaleString('en-IN')} ÷ 0.04 = ₹${Math.round(corpusNeeded).toLocaleString('en-IN')}.`
+          `Future value of current savings ${formatCurrency(currentSavings, currencyCode)} at ${expectedReturn}%: ${formatCurrency(Math.round(fvSavings), currencyCode)}.`,
+          `Future value of ${formatCurrency(monthlyContribution, currencyCode)} monthly contributions: ${formatCurrency(Math.round(fvContributions), currencyCode)}.`,
+          `Projected corpus: ${formatCurrency(Math.round(projectedCorpus), currencyCode)}.`,
+          `Annual expense at retirement (inflated ${yearsToRetire} years at ${inflationRate}%): ${formatCurrency(Math.round(inflatedAnnualExpense), currencyCode)}.`,
+          `Corpus needed (4% rule): ${formatCurrency(Math.round(inflatedAnnualExpense), currencyCode)} ÷ 0.04 = ${formatCurrency(Math.round(corpusNeeded), currencyCode)}.`
         ]
       };
     }
 
     case 'income-tax-calculator': {
+      const currencyCode = values.currency || 'INR';
       const income = Number(values.annualIncome) || 0;
       const fy = (values.financialYear || 'fy-2025-26') as 'fy-2025-26' | 'fy-2024-25';
       const regime = (values.regime || 'new') as 'new' | 'old';
@@ -299,19 +316,19 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const res = calculateIncomeTax(income, fy, regime, age, deductions);
       return {
         primaryLabel: 'Estimated Annual Income Tax',
-        primaryResult: `₹${Math.round(res.totalTax).toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(Math.round(res.totalTax), currencyCode),
         breakdown: [
-          { label: 'Taxable Income', value: `₹${Math.round(res.taxableIncome).toLocaleString('en-IN')}` },
-          { label: 'Tax Before Cess', value: `₹${Math.round(res.taxBeforeCess).toLocaleString('en-IN')}` },
-          { label: 'Health & Education Cess (4%)', value: `₹${Math.round(res.cess).toLocaleString('en-IN')}` },
-          { label: 'Total Tax Liability', value: `₹${Math.round(res.totalTax).toLocaleString('en-IN')}`, highlight: true },
+          { label: 'Taxable Income', value: formatCurrency(Math.round(res.taxableIncome), currencyCode) },
+          { label: 'Tax Before Cess', value: formatCurrency(Math.round(res.taxBeforeCess), currencyCode) },
+          { label: 'Health & Education Cess (4%)', value: formatCurrency(Math.round(res.cess), currencyCode) },
+          { label: 'Total Tax Liability', value: formatCurrency(Math.round(res.totalTax), currencyCode), highlight: true },
           { label: 'Effective Tax Rate', value: `${res.effectiveRate.toFixed(2)}%` },
-          { label: 'Estimated Monthly Tax', value: `₹${Math.round(res.totalTax / 12).toLocaleString('en-IN')}` }
+          { label: 'Estimated Monthly Tax', value: formatCurrency(Math.round(res.totalTax / 12), currencyCode) }
         ],
         steps: [
-          `Taxable income = Annual income − standard deduction${regime === 'old' ? ` − deductions` : ''} = ₹${Math.round(res.taxableIncome).toLocaleString('en-IN')}.`,
-          `Slab-based tax = ₹${Math.round(res.taxBeforeCess).toLocaleString('en-IN')}.`,
-          `Cess (4%) = ₹${Math.round(res.cess).toLocaleString('en-IN')} → Total tax = ₹${Math.round(res.totalTax).toLocaleString('en-IN')}.`
+          `Taxable income = Annual income − standard deduction${regime === 'old' ? ` − deductions` : ''} = ${formatCurrency(Math.round(res.taxableIncome), currencyCode)}.`,
+          `Slab-based tax = ${formatCurrency(Math.round(res.taxBeforeCess), currencyCode)}.`,
+          `Cess (4%) = ${formatCurrency(Math.round(res.cess), currencyCode)} → Total tax = ${formatCurrency(Math.round(res.totalTax), currencyCode)}.`
         ]
       };
     }
@@ -539,37 +556,19 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     }
 
     case 'ratio-calculator': {
-      const rawA = String(values.partA ?? '').trim();
-      const rawB = String(values.partB ?? '').trim();
-      const a = rawA === '' || !Number.isFinite(Number(rawA)) ? 16 : Number(rawA);
-      const b = rawB === '' || !Number.isFinite(Number(rawB)) ? 24 : Number(rawB);
-      const res = simplifyRatio(a, b);
-      if (b === 0) {
-        return {
-          primaryLabel: 'Simplified Ratio',
-          primaryResult: `${a} : 0`,
-          breakdown: [
-            { label: 'Original Ratio', value: `${a} : ${b}` },
-            { label: 'Note', value: 'Second term is zero', highlight: true }
-          ],
-          steps: ['A ratio with a zero second term cannot be reduced further.']
-        };
-      }
+      const solution = solveRatio('simplify', {
+        a: values.partA ?? values.a ?? 24,
+        b: values.partB ?? values.b ?? 36
+      });
       return {
-        primaryLabel: 'Simplified Ratio',
-        primaryResult: res.simplified,
-        breakdown: [
-          { label: 'Original Ratio', value: `${a} : ${b}` },
-          { label: 'Greatest Common Divisor (GCD)', value: `${res.divisor}`, highlight: true },
-          { label: 'Simplified Ratio', value: res.simplified, highlight: true },
-          { label: 'Decimal Equivalent', value: `${res.decimal}` }
-        ],
-        steps: [
-          `Find the greatest common divisor (GCD) of ${a} and ${b}: GCD = ${res.divisor}.`,
-          `Divide the first term by the GCD: ${a} ÷ ${res.divisor} = ${res.factorA}.`,
-          `Divide the second term by the GCD: ${b} ÷ ${res.divisor} = ${res.factorB}.`,
-          `Simplified ratio: ${res.simplified} (as a decimal, ${a} ÷ ${b} = ${res.decimal}).`
-        ]
+        primaryLabel: solution.label,
+        primaryResult: solution.valid ? solution.result : 'Enter valid ratio values',
+        breakdown: solution.breakdown.length
+          ? solution.breakdown
+          : [{ label: 'Reason', value: solution.error || 'Check your inputs', highlight: true }],
+        steps: solution.steps.length
+          ? solution.steps
+          : [solution.error || 'Enter two numbers to calculate a ratio.']
       };
     }
 
@@ -1552,6 +1551,7 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     // 9. Finance — EPF Calculator
     // ==========================================================================
     case 'epf-calculator': {
+      const currencyCode = values.currency || 'INR';
       const basic = Number(values.monthlyBasic) || 0;
       const da = Number(values.dearnessAllowance) || 0;
       const empPct = Number(values.employeeContributionPct) || 12;
@@ -1562,22 +1562,22 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const res = calculateEPF(basic, da, empPct, erPct, balance, rate, years);
       return {
         primaryLabel: 'Estimated Retirement Corpus',
-        primaryResult: `₹${Math.round(res.retirementCorpus).toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(Math.round(res.retirementCorpus), currencyCode),
         breakdown: [
-          { label: 'Monthly Basic + DA', value: `₹${Math.round(res.monthlyBase).toLocaleString('en-IN')}` },
-          { label: 'Employee Monthly Contribution', value: `₹${Math.round(res.employeeMonthly).toLocaleString('en-IN')}` },
-          { label: 'Employer Monthly Contribution', value: `₹${Math.round(res.employerMonthly).toLocaleString('en-IN')}` },
-          { label: 'Total Employee Contribution', value: `₹${Math.round(res.employeeTotal).toLocaleString('en-IN')}` },
-          { label: 'Total Employer Contribution', value: `₹${Math.round(res.employerTotal).toLocaleString('en-IN')}` },
-          { label: 'Interest Earned', value: `₹${Math.round(res.totalInterest).toLocaleString('en-IN')}`, highlight: true }
+          { label: 'Monthly Basic + DA', value: formatCurrency(Math.round(res.monthlyBase), currencyCode) },
+          { label: 'Employee Monthly Contribution', value: formatCurrency(Math.round(res.employeeMonthly), currencyCode) },
+          { label: 'Employer Monthly Contribution', value: formatCurrency(Math.round(res.employerMonthly), currencyCode) },
+          { label: 'Total Employee Contribution', value: formatCurrency(Math.round(res.employeeTotal), currencyCode) },
+          { label: 'Total Employer Contribution', value: formatCurrency(Math.round(res.employerTotal), currencyCode) },
+          { label: 'Interest Earned', value: formatCurrency(Math.round(res.totalInterest), currencyCode), highlight: true }
         ],
         steps: [
-          `Monthly contribution base (Basic + DA): ₹${Math.round(res.monthlyBase).toLocaleString('en-IN')}.`,
-          `Employee contribution at ${empPct}% = ₹${Math.round(res.employeeMonthly).toLocaleString('en-IN')}; employer at ${erPct}% = ₹${Math.round(res.employerMonthly).toLocaleString('en-IN')}.`,
-          `Total monthly contribution: ₹${Math.round(res.totalMonthly).toLocaleString('en-IN')} across ${Math.round(years * 12)} months.`,
-          `Future value of the current balance at ${rate}%: ₹${Math.round(res.futureValueBalance).toLocaleString('en-IN')}.`,
-          `Future value of monthly contributions: ₹${Math.round(res.futureValueContributions).toLocaleString('en-IN')}.`,
-          `Estimated retirement corpus = ₹${Math.round(res.retirementCorpus).toLocaleString('en-IN')}.`
+          `Monthly contribution base (Basic + DA): ${formatCurrency(Math.round(res.monthlyBase), currencyCode)}.`,
+          `Employee contribution at ${empPct}% = ${formatCurrency(Math.round(res.employeeMonthly), currencyCode)}; employer at ${erPct}% = ${formatCurrency(Math.round(res.employerMonthly), currencyCode)}.`,
+          `Total monthly contribution: ${formatCurrency(Math.round(res.totalMonthly), currencyCode)} across ${Math.round(years * 12)} months.`,
+          `Future value of the current balance at ${rate}%: ${formatCurrency(Math.round(res.futureValueBalance), currencyCode)}.`,
+          `Future value of monthly contributions: ${formatCurrency(Math.round(res.futureValueContributions), currencyCode)}.`,
+          `Estimated retirement corpus = ${formatCurrency(Math.round(res.retirementCorpus), currencyCode)}.`
         ]
       };
     }
@@ -1586,6 +1586,7 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     // 9. Finance — PF Calculator
     // ==========================================================================
     case 'pf-calculator': {
+      const currencyCode = values.currency || 'INR';
       const salary = Number(values.monthlySalary) || 0;
       const empPct = Number(values.employeeContributionPct) || 12;
       const erPct = Number(values.employerContributionPct) || 12;
@@ -1595,20 +1596,20 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const res = calculatePF(salary, empPct, erPct, existing, rate, years);
       return {
         primaryLabel: 'Total Accumulated Amount',
-        primaryResult: `₹${Math.round(res.totalAccumulated).toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(Math.round(res.totalAccumulated), currencyCode),
         breakdown: [
-          { label: 'Employee Monthly Contribution', value: `₹${Math.round(res.employeeMonthly).toLocaleString('en-IN')}` },
-          { label: 'Employer Monthly Contribution', value: `₹${Math.round(res.employerMonthly).toLocaleString('en-IN')}` },
-          { label: 'Total Contribution', value: `₹${Math.round(res.totalContribution).toLocaleString('en-IN')}` },
-          { label: 'Interest Earned', value: `₹${Math.round(res.totalInterest).toLocaleString('en-IN')}`, highlight: true }
+          { label: 'Employee Monthly Contribution', value: formatCurrency(Math.round(res.employeeMonthly), currencyCode) },
+          { label: 'Employer Monthly Contribution', value: formatCurrency(Math.round(res.employerMonthly), currencyCode) },
+          { label: 'Total Contribution', value: formatCurrency(Math.round(res.totalContribution), currencyCode) },
+          { label: 'Interest Earned', value: formatCurrency(Math.round(res.totalInterest), currencyCode), highlight: true }
         ],
         steps: [
-          `Monthly contribution base: ₹${Math.round(res.monthlySalary).toLocaleString('en-IN')}.`,
-          `Employee contribution at ${empPct}% = ₹${Math.round(res.employeeMonthly).toLocaleString('en-IN')}; employer at ${erPct}% = ₹${Math.round(res.employerMonthly).toLocaleString('en-IN')}.`,
-          `Total contributions over ${years} years: ₹${Math.round(res.totalContribution).toLocaleString('en-IN')}.`,
-          `Future value of the existing balance: ₹${Math.round(res.futureValueBalance).toLocaleString('en-IN')}.`,
-          `Future value of contributions: ₹${Math.round(res.futureValueContributions).toLocaleString('en-IN')}.`,
-          `Total accumulated = ₹${Math.round(res.totalAccumulated).toLocaleString('en-IN')}.`
+          `Monthly contribution base: ${formatCurrency(Math.round(res.monthlySalary), currencyCode)}.`,
+          `Employee contribution at ${empPct}% = ${formatCurrency(Math.round(res.employeeMonthly), currencyCode)}; employer at ${erPct}% = ${formatCurrency(Math.round(res.employerMonthly), currencyCode)}.`,
+          `Total contributions over ${years} years: ${formatCurrency(Math.round(res.totalContribution), currencyCode)}.`,
+          `Future value of the existing balance: ${formatCurrency(Math.round(res.futureValueBalance), currencyCode)}.`,
+          `Future value of contributions: ${formatCurrency(Math.round(res.futureValueContributions), currencyCode)}.`,
+          `Total accumulated = ${formatCurrency(Math.round(res.totalAccumulated), currencyCode)}.`
         ]
       };
     }
@@ -1617,6 +1618,7 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     // 9. Finance — Gratuity Calculator
     // ==========================================================================
     case 'gratuity-calculator': {
+      const currencyCode = values.currency || 'INR';
       const basic = Number(values.lastBasic) || 0;
       const da = Number(values.dearnessAllowance) || 0;
       const years = Number(values.yearsOfService) || 0;
@@ -1637,21 +1639,21 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       }
       return {
         primaryLabel: 'Estimated Gratuity Amount',
-        primaryResult: `₹${Math.round(res.statutoryCappedGratuity).toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(Math.round(res.statutoryCappedGratuity), currencyCode),
         breakdown: [
-          { label: 'Last Drawn Basic + DA', value: `₹${Math.round(res.eligibleSalary).toLocaleString('en-IN')}` },
+          { label: 'Last Drawn Basic + DA', value: formatCurrency(Math.round(res.eligibleSalary), currencyCode) },
           { label: 'Completed Years of Service', value: `${res.completedYears} years` },
-          { label: '15 Days’ Wage (Basic + DA × 15/26)', value: `₹${Math.round(res.fifteenDaysWage).toLocaleString('en-IN')}` },
-          { label: 'Statutory Ceiling', value: '₹20,00,000' },
-          { label: 'Tax-exempt Gratuity', value: `₹${Math.round(res.exemptGratuity).toLocaleString('en-IN')}`, highlight: true },
-          { label: 'Taxable Gratuity', value: `₹${Math.round(res.taxableGratuity).toLocaleString('en-IN')}` }
+          { label: '15 Days’ Wage (Basic + DA × 15/26)', value: formatCurrency(Math.round(res.fifteenDaysWage), currencyCode) },
+          { label: 'Statutory Ceiling', value: formatCurrency(GRATUITY_STATUTORY_CAP, currencyCode) },
+          { label: 'Tax-exempt Gratuity', value: formatCurrency(Math.round(res.exemptGratuity), currencyCode), highlight: true },
+          { label: 'Taxable Gratuity', value: formatCurrency(Math.round(res.taxableGratuity), currencyCode) }
         ],
         steps: [
           'Gratuity = (Basic + DA) × 15/26 × completed years of service.',
-          `Eligible salary = ₹${Math.round(res.eligibleSalary).toLocaleString('en-IN')}.`,
-          `15 days’ wage = ₹${Math.round(res.eligibleSalary).toLocaleString('en-IN')} × 15/26 = ₹${Math.round(res.fifteenDaysWage).toLocaleString('en-IN')}.`,
-          `Gratuity = ₹${Math.round(res.fifteenDaysWage).toLocaleString('en-IN')} × ${res.completedYears} = ₹${Math.round(res.gratuityAmount).toLocaleString('en-IN')}.`,
-          `Statutory ceiling of ₹20,00,000 applied → ₹${Math.round(res.statutoryCappedGratuity).toLocaleString('en-IN')}.`
+          `Eligible salary = ${formatCurrency(Math.round(res.eligibleSalary), currencyCode)}.`,
+          `15 days’ wage = ${formatCurrency(Math.round(res.eligibleSalary), currencyCode)} × 15/26 = ${formatCurrency(Math.round(res.fifteenDaysWage), currencyCode)}.`,
+          `Gratuity = ${formatCurrency(Math.round(res.fifteenDaysWage), currencyCode)} × ${res.completedYears} = ${formatCurrency(Math.round(res.gratuityAmount), currencyCode)}.`,
+          `Statutory ceiling of ${formatCurrency(GRATUITY_STATUTORY_CAP, currencyCode)} applied → ${formatCurrency(Math.round(res.statutoryCappedGratuity), currencyCode)}.`
         ]
       };
     }
@@ -1660,23 +1662,24 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     // 9. Finance — PPF Calculator
     // ==========================================================================
     case 'ppf-calculator': {
+      const currencyCode = values.currency || 'INR';
       const annual = Number(values.annualInvestment) || 150000;
       const years = Number(values.investmentPeriod) || 15;
       const rate = Number(values.interestRate) || 7.1;
       const res = calculatePPF(annual, years, rate);
       return {
         primaryLabel: 'Estimated Maturity Amount',
-        primaryResult: `₹${Math.round(res.maturityAmount).toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(Math.round(res.maturityAmount), currencyCode),
         breakdown: [
-          { label: 'Annual Investment', value: `₹${Math.round(res.annualInvestment).toLocaleString('en-IN')}` },
+          { label: 'Annual Investment', value: formatCurrency(Math.round(res.annualInvestment), currencyCode) },
           { label: 'Investment Period', value: `${res.years} years` },
-          { label: 'Total Investment', value: `₹${Math.round(res.totalInvestment).toLocaleString('en-IN')}` },
-          { label: 'Interest Earned', value: `₹${Math.round(res.interestEarned).toLocaleString('en-IN')}`, highlight: true }
+          { label: 'Total Investment', value: formatCurrency(Math.round(res.totalInvestment), currencyCode) },
+          { label: 'Interest Earned', value: formatCurrency(Math.round(res.interestEarned), currencyCode), highlight: true }
         ],
         steps: [
           'PPF interest is compounded annually and credited at the end of each financial year.',
           'Each annual subscription is treated as invested at the start of the financial year (annuity due).',
-          `Maturity = P × [((1 + r)^n − 1) / r] × (1 + r) = ₹${Math.round(res.maturityAmount).toLocaleString('en-IN')}.`
+          `Maturity = P × [((1 + r)^n − 1) / r] × (1 + r) = ${formatCurrency(Math.round(res.maturityAmount), currencyCode)}.`
         ]
       };
     }
@@ -1685,6 +1688,7 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     // 9. Finance — NPS Calculator
     // ==========================================================================
     case 'nps-calculator': {
+      const currencyCode = values.currency || 'INR';
       const monthly = Number(values.monthlyContribution) || 5000;
       const currentAge = Number(values.currentAge) || 30;
       const retirementAge = Number(values.retirementAge) || 60;
@@ -1695,20 +1699,20 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const res = calculateNPS(monthly, currentAge, retirementAge, expectedReturn, annuityPct, annuityRate, annuityYears);
       return {
         primaryLabel: 'Estimated Retirement Corpus',
-        primaryResult: `₹${Math.round(res.estimatedCorpus).toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(Math.round(res.estimatedCorpus), currencyCode),
         breakdown: [
           { label: 'Years to Retirement', value: `${res.yearsToRetirement} years` },
-          { label: 'Total Contribution', value: `₹${Math.round(res.totalContribution).toLocaleString('en-IN')}` },
-          { label: 'Estimated Interest', value: `₹${Math.round(res.estimatedInterest).toLocaleString('en-IN')}`, highlight: true },
-          { label: `Annuity Allocation (${res.annuityAllocationPct}%)`, value: `₹${Math.round(res.annuityAmount).toLocaleString('en-IN')}` },
-          { label: 'Lump-sum Withdrawal', value: `₹${Math.round(res.lumpSumAmount).toLocaleString('en-IN')}` },
-          { label: 'Estimated Monthly Pension', value: `₹${Math.round(res.monthlyPension).toLocaleString('en-IN')}`, highlight: true }
+          { label: 'Total Contribution', value: formatCurrency(Math.round(res.totalContribution), currencyCode) },
+          { label: 'Estimated Interest', value: formatCurrency(Math.round(res.estimatedInterest), currencyCode), highlight: true },
+          { label: `Annuity Allocation (${res.annuityAllocationPct}%)`, value: formatCurrency(Math.round(res.annuityAmount), currencyCode) },
+          { label: 'Lump-sum Withdrawal', value: formatCurrency(Math.round(res.lumpSumAmount), currencyCode) },
+          { label: 'Estimated Monthly Pension', value: formatCurrency(Math.round(res.monthlyPension), currencyCode), highlight: true }
         ],
         steps: [
-          `Monthly contribution ₹${Math.round(monthly).toLocaleString('en-IN')} for ${res.yearsToRetirement} years = ₹${Math.round(res.totalContribution).toLocaleString('en-IN')} invested.`,
-          `Corpus accumulated at ${expectedReturn}% p.a. (monthly compounding): ₹${Math.round(res.estimatedCorpus).toLocaleString('en-IN')}.`,
-          `${res.annuityAllocationPct}% annuitised at ${res.annuityRate}% over ${res.annuityYears} years → ₹${Math.round(res.monthlyPension).toLocaleString('en-IN')} per month.`,
-          `Remaining ₹${Math.round(res.lumpSumAmount).toLocaleString('en-IN')} is available as a lump sum.`
+          `Monthly contribution ${formatCurrency(Math.round(monthly), currencyCode)} for ${res.yearsToRetirement} years = ${formatCurrency(Math.round(res.totalContribution), currencyCode)} invested.`,
+          `Corpus accumulated at ${expectedReturn}% p.a. (monthly compounding): ${formatCurrency(Math.round(res.estimatedCorpus), currencyCode)}.`,
+          `${res.annuityAllocationPct}% annuitised at ${res.annuityRate}% over ${res.annuityYears} years → ${formatCurrency(Math.round(res.monthlyPension), currencyCode)} per month.`,
+          `Remaining ${formatCurrency(Math.round(res.lumpSumAmount), currencyCode)} is available as a lump sum.`
         ]
       };
     }
@@ -2087,6 +2091,7 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     // 15. Finance & Money — CAGR Calculator
     // ============================================================================
     case 'cagr-calculator': {
+      const currencyCode = values.currency || 'INR';
       const beginning = parseNum(values.beginningValue, 100000);
       const ending = parseNum(values.endingValue, 200000);
       const years = parseNum(values.years, 5);
@@ -2095,14 +2100,14 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
         primaryLabel: 'CAGR (Compound Annual Growth Rate)',
         primaryResult: `${res.cagrPercent.toFixed(2)}%`,
         breakdown: [
-          { label: 'Beginning Value', value: `₹${res.beginningValue.toLocaleString('en-IN')}` },
-          { label: 'Ending Value', value: `₹${res.endingValue.toLocaleString('en-IN')}`, highlight: true },
+          { label: 'Beginning Value', value: formatCurrency(res.beginningValue, currencyCode) },
+          { label: 'Ending Value', value: formatCurrency(res.endingValue, currencyCode), highlight: true },
           { label: 'Time Period', value: `${res.years} years` },
           { label: 'Total Growth', value: `${res.totalGrowthPercent.toFixed(2)}%` }
         ],
         steps: [
           `Formula: CAGR = (Ending Value / Beginning Value)^(1 / Years) − 1`,
-          `CAGR = (₹${res.endingValue.toLocaleString('en-IN')} / ₹${res.beginningValue.toLocaleString('en-IN')})^(1 / ${res.years}) − 1 = ${res.cagrPercent.toFixed(2)}%.`
+          `CAGR = (${formatCurrency(res.endingValue, currencyCode)} / ${formatCurrency(res.beginningValue, currencyCode)})^(1 / ${res.years}) − 1 = ${res.cagrPercent.toFixed(2)}%.`
         ]
       };
     }
@@ -2132,6 +2137,7 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     // 17. Finance & Money — Home Affordability Calculator
     // ============================================================================
     case 'home-affordability-calculator': {
+      const currencyCode = values.currency || 'INR';
       const income = parseNum(values.monthlyIncome, 60000);
       const debt = parseNum(values.monthlyDebt, 10000);
       const down = parseNum(values.downPayment, 500000);
@@ -2140,19 +2146,19 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
       const res = calculateHomeAffordability(income, debt, down, rate, years);
       return {
         primaryLabel: 'Maximum Affordable Home Price',
-        primaryResult: `₹${res.maxHomePrice.toLocaleString('en-IN')}`,
+        primaryResult: formatCurrency(res.maxHomePrice, currencyCode),
         breakdown: [
-          { label: 'Max Monthly Housing Payment', value: `₹${res.maxHousingPayment.toLocaleString('en-IN')}`, highlight: true },
-          { label: 'Maximum Loan Amount', value: `₹${res.maxAffordableLoan.toLocaleString('en-IN')}` },
-          { label: 'Down Payment', value: `₹${res.downPayment.toLocaleString('en-IN')}` },
+          { label: 'Max Monthly Housing Payment', value: formatCurrency(res.maxHousingPayment, currencyCode), highlight: true },
+          { label: 'Maximum Loan Amount', value: formatCurrency(res.maxAffordableLoan, currencyCode) },
+          { label: 'Down Payment', value: formatCurrency(res.downPayment, currencyCode) },
           { label: 'Loan Term', value: `${res.loanTermYears} years at ${res.annualInterestRate}%` }
         ],
         steps: [
-          `Front-end limit (28% of income): ₹${(income * 0.28).toLocaleString('en-IN')}.`,
-          `Back-end limit (36% total debt − existing debt): ₹${Math.max(0, income * 0.36 - debt).toLocaleString('en-IN')}.`,
-          `Affordable housing payment = lower of the two = ₹${res.maxHousingPayment.toLocaleString('en-IN')}.`,
-          `Maximum loan at ${res.annualInterestRate}% for ${res.loanTermYears} years = ₹${res.maxAffordableLoan.toLocaleString('en-IN')}.`,
-          `Max home price = loan + down payment = ₹${res.maxHomePrice.toLocaleString('en-IN')}.`
+          `Front-end limit (28% of income): ${formatCurrency(income * 0.28, currencyCode)}.`,
+          `Back-end limit (36% total debt − existing debt): ${formatCurrency(Math.max(0, income * 0.36 - debt), currencyCode)}.`,
+          `Affordable housing payment = lower of the two = ${formatCurrency(res.maxHousingPayment, currencyCode)}.`,
+          `Maximum loan at ${res.annualInterestRate}% for ${res.loanTermYears} years = ${formatCurrency(res.maxAffordableLoan, currencyCode)}.`,
+          `Max home price = loan + down payment = ${formatCurrency(res.maxHomePrice, currencyCode)}.`
         ]
       };
     }
@@ -2161,6 +2167,7 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
     // 18. Finance & Money — Credit Card Payoff Calculator
     // ============================================================================
     case 'credit-card-payoff-calculator': {
+      const currencyCode = values.currency || 'INR';
       const balance = parseNum(values.balance, 100000);
       const rate = parseNum(values.annualInterestRate, 18);
       const payment = parseNum(values.monthlyPayment, 5000);
@@ -2170,9 +2177,9 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
           primaryLabel: 'Payoff Time',
           primaryResult: 'Never (payment too low)',
           breakdown: [
-            { label: 'Outstanding Balance', value: `₹${res.balance.toLocaleString('en-IN')}` },
-            { label: 'Monthly Interest', value: `₹${(res.balance * res.annualInterestRate / 12 / 100).toLocaleString('en-IN')}`, highlight: true },
-            { label: 'Monthly Payment', value: `₹${res.monthlyPayment.toLocaleString('en-IN')}` }
+            { label: 'Outstanding Balance', value: formatCurrency(res.balance, currencyCode) },
+            { label: 'Monthly Interest', value: formatCurrency((res.balance * res.annualInterestRate / 12 / 100), currencyCode), highlight: true },
+            { label: 'Monthly Payment', value: formatCurrency(res.monthlyPayment, currencyCode) }
           ],
           steps: ['Your monthly payment does not cover the monthly interest, so the balance would never reduce. Increase the payment.']
         };
@@ -2181,16 +2188,16 @@ export function executeCalculator(slug: string, values: Record<string, any>): Ca
         primaryLabel: 'Months to Pay Off',
         primaryResult: `${res.monthsToPayoff} months`,
         breakdown: [
-          { label: 'Outstanding Balance', value: `₹${res.balance.toLocaleString('en-IN')}` },
+          { label: 'Outstanding Balance', value: formatCurrency(res.balance, currencyCode) },
           { label: 'Annual Interest Rate', value: `${res.annualInterestRate}%` },
-          { label: 'Monthly Payment', value: `₹${res.monthlyPayment.toLocaleString('en-IN')}`, highlight: true },
-          { label: 'Total Interest Paid', value: `₹${res.totalInterest.toLocaleString('en-IN')}` },
-          { label: 'Total Amount Paid', value: `₹${res.totalPaid.toLocaleString('en-IN')}` }
+          { label: 'Monthly Payment', value: formatCurrency(res.monthlyPayment, currencyCode), highlight: true },
+          { label: 'Total Interest Paid', value: formatCurrency(res.totalInterest, currencyCode) },
+          { label: 'Total Amount Paid', value: formatCurrency(res.totalPaid, currencyCode) }
         ],
         steps: [
           `Monthly interest rate = ${res.annualInterestRate}% ÷ 12 ÷ 100 = ${(res.annualInterestRate / 1200).toFixed(4)}.`,
           `Time to pay off ≈ ${res.monthsToPayoff} months (${Math.round(res.monthsToPayoff / 12)} years).`,
-          `Total interest paid: ₹${res.totalInterest.toLocaleString('en-IN')}; total paid: ₹${res.totalPaid.toLocaleString('en-IN')}.`
+          `Total interest paid: ${formatCurrency(res.totalInterest, currencyCode)}; total paid: ${formatCurrency(res.totalPaid, currencyCode)}.`
         ]
       };
     }

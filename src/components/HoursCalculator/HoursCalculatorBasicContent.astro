@@ -1,0 +1,275 @@
+---
+import FAQ from '../FAQ/FAQ.astro';
+import Icon from '../Icon/Icon.astro';
+
+const faqs = [
+  {
+    question: 'How do I calculate hours between two times?',
+    answer: 'Enter the start time and end time in the Hour Calculator. Both times are converted to minutes from midnight, the difference is calculated, and any break duration is subtracted to show net working hours.'
+  },
+  {
+    question: 'How do I calculate working hours and minutes?',
+    answer: 'The result is shown in two formats: hours and minutes (for example, 7h 30m) and decimal hours (7.50). This makes it easy to copy the value into a timesheet or payroll system.'
+  },
+  {
+    question: 'Can I subtract a lunch break from the total?',
+    answer: 'Yes. Enter the break duration in minutes. The calculator subtracts it from the gross time between your start and end times to produce net working time.'
+  },
+  {
+    question: 'Does the Hour Calculator handle overnight shifts?',
+    answer: 'Yes. If the end time is earlier than the start time, the calculator treats the shift as running past midnight into the next day. For example, 10:00 PM to 6:00 AM returns 8 hours.'
+  },
+  {
+    question: 'What is the difference between gross duration and net duration?',
+    answer: 'Gross duration is the full time from start to end. Net duration is the gross duration minus the break you entered. The calculator shows the net working time as the primary result.'
+  },
+  {
+    question: 'Can I use AM and PM times?',
+    answer: 'Yes. The time inputs accept any valid 12-hour or 24-hour clock time, including AM and PM. Use the time picker or type the value directly.'
+  },
+  {
+    question: 'How accurate is the time duration calculation?',
+    answer: 'The calculator uses exact minute-based arithmetic and handles shifts that cross midnight. Results are based on the times and break duration you enter.'
+  },
+  {
+    question: 'What if the break is longer than the shift?',
+    answer: 'The calculator displays a validation message and does not show a negative working time. Reduce the break duration or correct the start and end times.'
+  },
+  {
+    question: 'Is the Hour Calculator free to use?',
+    answer: 'Yes. It is free with no registration, no usage limits, and no data sent to a server. All calculations run in your browser.'
+  },
+  {
+    question: 'Can I use this calculator for a timesheet?',
+    answer: 'Yes. The Hour Calculator is designed for daily timesheets, shift planning, and work-hour tracking. It shows both hours-and-minutes and decimal-hour formats for easy entry.'
+  }
+];
+
+const examples = [
+  {
+    title: 'Standard shift',
+    detail: '9:00 AM – 5:00 PM',
+    breakDetail: '30 minute break',
+    result: '7h 30m'
+  },
+  {
+    title: 'Longer shift',
+    detail: '8:00 AM – 6:00 PM',
+    breakDetail: '1 hour break',
+    result: '9h 00m'
+  },
+  {
+    title: 'Overnight shift',
+    detail: '10:00 PM – 6:00 AM',
+    breakDetail: 'No break',
+    result: '8h 00m'
+  },
+  {
+    title: 'Decimal hours',
+    detail: '7h 30m net time',
+    breakDetail: 'For payroll entry',
+    result: '7.50'
+  }
+];
+
+const relatedLinks = [
+  { href: '/work-hours-calculator/', title: 'Work Hours Calculator', description: 'Add hourly pay, paid breaks, and overtime.' },
+  { href: '/calculators/time-calculator/', title: 'Time Duration Calculator', description: 'Add or subtract durations in hours, minutes, and seconds.' },
+  { href: '/calculators/working-days-calculator/', title: 'Working Days Calculator', description: 'Count business days between two dates.' },
+  { href: '/calculators/date-difference-calculator/', title: 'Date Difference Calculator', description: 'Measure the exact span between calendar dates.' }
+];
+---
+
+<div id="hours-route-content">
+  <section id="quick-answer" class="my-10 sm:my-12 rounded-[12px] border p-4 sm:p-6 c4u-panel" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="basic-quick-answer-heading">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="text-lg" aria-hidden="true">💡</span>
+      <h2 id="basic-quick-answer-heading" class="text-base sm:text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Quick Answer</h2>
+      <span class="text-xs font-semibold" style="color:var(--c4u-text-muted,#616161)">Default example result</span>
+    </div>
+    <div class="p-4 rounded-[8px] border text-center" style="background-color:var(--c4u-info-box,rgba(239,246,255,0.40));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+      <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">Net Duration</span>
+      <span class="text-2xl sm:text-3xl font-extrabold text-[#0078d4] block font-mono tracking-tight">7 hours 30 minutes</span>
+      <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        A 9:00 AM to 5:00 PM shift with a 30-minute break equals 7.50 decimal hours. Enter your own values for a live result.
+      </p>
+    </div>
+
+    <div class="mt-4">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-lg" aria-hidden="true">📐</span>
+        <span class="text-sm font-bold" style="color:var(--c4u-text,#0e1726)">Formula</span>
+      </div>
+      <div class="p-3 rounded-[8px] font-mono text-sm font-semibold overflow-x-auto border" style="background-color:var(--c4u-formula-bg,#f1f5f9);border-color:var(--c4u-formula-border,#e2e8f0);color:var(--c4u-formula-text,#0078d4)">
+        Net Working Hours = End Time − Start Time − Break Duration
+      </div>
+      <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Both clock times are converted to minutes from midnight. If the end time is earlier than the start time, the shift is treated as overnight and rolls into the next day.
+      </p>
+    </div>
+  </section>
+
+  <section class="my-10 sm:my-12 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="basic-what-heading">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-lg" aria-hidden="true">ℹ️</span>
+      <h2 id="basic-what-heading" class="text-xl font-bold" style="color:var(--c4u-text,#0e1726)">What Is an Hour Calculator?</h2>
+    </div>
+    <p class="text-sm sm:text-base leading-relaxed mb-4" style="color:var(--c4u-text-muted,#616161)">
+      An Hour Calculator is a free online time duration calculator that measures the difference between a start time and an end time. It converts both clock times into minutes, calculates the gross duration, subtracts any break, and displays the net working hours in both hours-and-minutes and decimal formats.
+    </p>
+    <ul class="space-y-3 text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      <li class="flex items-start gap-2">
+        <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color:var(--c4u-step-text,#0078d4)" aria-hidden="true"></span>
+        <span>Calculate the time between two clock times without manual conversion.</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color:var(--c4u-step-text,#0078d4)" aria-hidden="true"></span>
+        <span>Deduct break duration to get net working hours and minutes.</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color:var(--c4u-step-text,#0078d4)" aria-hidden="true"></span>
+        <span>Handle overnight shifts where the end time falls after midnight.</span>
+      </li>
+      <li class="flex items-start gap-2">
+        <span class="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0" style="background-color:var(--c4u-step-text,#0078d4)" aria-hidden="true"></span>
+        <span>Show decimal hours for payroll, billing, and spreadsheet entry.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="my-10 sm:my-12 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="basic-how-heading">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-lg" aria-hidden="true">⚙️</span>
+      <h2 id="basic-how-heading" class="text-xl font-bold" style="color:var(--c4u-text,#0e1726)">How to Calculate Hours Between Two Times</h2>
+    </div>
+    <ol class="list-decimal list-inside space-y-3 text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      <li>Enter your <strong>start time</strong>, for example 09:00.</li>
+      <li>Enter your <strong>end time</strong>, for example 17:00.</li>
+      <li>Enter any <strong>break duration</strong> in minutes, or leave it at zero.</li>
+      <li>Read the net working time in hours and minutes, plus the decimal-hour equivalent.</li>
+    </ol>
+
+    <div class="mt-6 p-4 rounded-[8px] font-mono text-sm font-semibold overflow-x-auto border" style="background-color:var(--c4u-formula-bg,#f1f5f9);border-color:var(--c4u-formula-border,#e2e8f0);color:var(--c4u-formula-text,#0078d4)">
+      Decimal Hours = Net Minutes ÷ 60
+    </div>
+    <p class="mt-3 text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      For example, 7 hours 30 minutes is 450 minutes. Dividing 450 by 60 gives 7.50 decimal hours, which is the format most payroll and billing systems expect.
+    </p>
+  </section>
+
+  <section class="my-10 sm:my-12 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="basic-overnight-heading">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-lg" aria-hidden="true">🌙</span>
+      <h2 id="basic-overnight-heading" class="text-xl font-bold" style="color:var(--c4u-text,#0e1726)">How Overnight Shifts Are Calculated</h2>
+    </div>
+    <p class="text-sm sm:text-base leading-relaxed mb-4" style="color:var(--c4u-text-muted,#616161)">
+      A night shift can end on the following calendar day. When the end time is earlier than the start time, the Hour Calculator adds 24 hours to the end time before subtracting the start time.
+    </p>
+    <div class="rounded-[8px] border p-4" style="border-color:var(--c4u-info-border,rgba(191,219,254,0.70));background-color:var(--c4u-info-box,rgba(239,246,255,0.40))">
+      <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text,#0e1726)"><strong>Example:</strong> 10:00 PM to 6:00 AM</p>
+      <p class="mt-2 text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        The raw duration is 8 hours. With no break entered, the net working time is 8h 00m, or 8.00 decimal hours.
+      </p>
+    </div>
+  </section>
+
+  <section class="my-10 sm:my-12 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="basic-examples-heading">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-lg" aria-hidden="true">📊</span>
+      <h2 id="basic-examples-heading" class="text-xl font-bold" style="color:var(--c4u-text,#0e1726)">Practical Hour Calculator Examples</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {examples.map((example) => (
+        <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+          <p class="text-sm font-semibold mb-1" style="color:var(--c4u-text,#0e1726)">{example.title}</p>
+          <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            <strong>{example.detail}</strong><br />
+            {example.breakDetail}<br />
+            Net: <strong>{example.result}</strong>
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="my-10 sm:my-12 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="basic-why-heading">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-lg" aria-hidden="true">✅</span>
+      <h2 id="basic-why-heading" class="text-xl font-bold" style="color:var(--c4u-text,#0e1726)">Why Use Our Hour Calculator?</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--c4u-text-muted,#616161)">Instant results</p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Results update as you change any input.</p>
+      </div>
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--c4u-text-muted,#616161)">Overnight ready</p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Shifts that cross midnight are handled correctly.</p>
+      </div>
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--c4u-text-muted,#616161)">Decimal hours</p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Copy the decimal value into payroll or billing tools.</p>
+      </div>
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--c4u-text-muted,#616161)">Break deduction</p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Subtract lunch or other breaks in minutes.</p>
+      </div>
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--c4u-text-muted,#616161)">AM/PM support</p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Works with 12-hour and 24-hour clock times.</p>
+      </div>
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:var(--c4u-text-muted,#616161)">Private by design</p>
+        <p class="text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Calculations run locally in your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="my-10 sm:my-12 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="basic-who-heading">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="text-lg" aria-hidden="true">👥</span>
+      <h2 id="basic-who-heading" class="text-xl font-bold" style="color:var(--c4u-text,#0e1726)">Who Can Use This Hour Calculator?</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-sm font-semibold mb-1" style="color:var(--c4u-text,#0e1726)">Employees</p>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Track daily hours for timesheets and payroll.</p>
+      </div>
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-sm font-semibold mb-1" style="color:var(--c4u-text,#0e1726)">Freelancers</p>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Log client hours and prepare invoices.</p>
+      </div>
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-sm font-semibold mb-1" style="color:var(--c4u-text,#0e1726)">Shift workers</p>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Calculate night shifts that cross midnight.</p>
+      </div>
+      <div class="p-4 rounded-[8px] border" style="border-color:var(--c4u-border,#e2e8f0)">
+        <p class="text-sm font-semibold mb-1" style="color:var(--c4u-text,#0e1726)">Students</p>
+        <p class="text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">Track part-time job hours and study sessions.</p>
+      </div>
+    </div>
+  </section>
+
+  <FAQ faqs={faqs} heading="Hour Calculator FAQs" id="faq-basic" structuredData={false} />
+
+  <section class="mt-10 sm:mt-12" aria-labelledby="basic-related-heading">
+    <div class="flex items-center justify-between gap-4 mb-5">
+      <div class="min-w-0">
+        <h2 id="basic-related-heading" class="text-xl font-bold" style="color:var(--c4u-text,#0e1726)">Related Time & Pay Calculators</h2>
+        <p class="text-xs sm:text-sm mt-1" style="color:var(--c4u-text-muted,#616161)">Continue with a complementary calculation.</p>
+      </div>
+      <a href="/calculators/" class="shrink-0 text-xs font-bold text-[#0078d4] dark:text-[#58a6ff] hover:underline">All Calculators <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {relatedLinks.map((link) => (
+        <a href={link.href} class="group block rounded-[12px] border p-4 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#0078d4] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+          <span class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-sm font-bold" style="color:var(--c4u-text,#0e1726)">{link.title}</span>
+            <span class="shrink-0 text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
+          </span>
+          <span class="block text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">{link.description}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</div>

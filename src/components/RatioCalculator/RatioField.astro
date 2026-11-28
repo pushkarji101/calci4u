@@ -1,0 +1,37 @@
+---
+interface Props {
+  scope: string;
+  name: string;
+  label: string;
+  value: string | number;
+  help?: string;
+  placeholder?: string;
+  disabled?: boolean;
+}
+
+const { scope, name, label, value, help = '', placeholder = 'e.g. 24 or 0.5…', disabled = false } = Astro.props;
+const id = `ratio-${scope}-${name}`;
+---
+
+<div class="ratio-field">
+  <label for={id} class="ratio-label">{label}</label>
+  <input
+    id={id}
+    name={name}
+    data-field={name}
+    data-default={String(value)}
+    type="text"
+    inputmode="decimal"
+    value={String(value)}
+    placeholder={placeholder}
+    autocomplete="off"
+    spellcheck="false"
+    aria-describedby={`${id}-help ${id}-error`}
+    aria-invalid="false"
+    disabled={disabled}
+    class="ratio-input"
+  />
+  {help && <p id={`${id}-help`} class="ratio-hint">{help}</p>}
+  {!help && <p id={`${id}-help`} class="ratio-hint" hidden></p>}
+  <p id={`${id}-error`} class="ratio-error" role="alert" aria-live="polite" hidden></p>
+</div>

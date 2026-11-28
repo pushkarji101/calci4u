@@ -10,9 +10,11 @@ interface Props {
    *  layout/style/paint of the subtree while it is off-screen.
    *  Content still renders normally when scrolled into view. */
   cv?: boolean;
+  /** Set to false when FAQPage structured data is not eligible. */
+  structuredData?: boolean;
 }
 
-const { faqs, heading = 'Frequently Asked Questions', id = 'faq', cv = false } = Astro.props;
+const { faqs, heading = 'Frequently Asked Questions', id = 'faq', cv = false, structuredData = true } = Astro.props;
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -49,5 +51,5 @@ const faqSchema = {
     }
   </div>
 
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  {structuredData && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 </section>

@@ -198,7 +198,7 @@ const aboutSchema = {
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
       {popularTools.map((calc) => (
         <a
-          href={`/calculators/${calc.slug}/`}
+          href={calc.urlPath ?? `/calculators/${calc.slug}/`}
           class="c4u-card rounded-[12px] border p-4 sm:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group relative block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
           style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
         >

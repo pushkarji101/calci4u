@@ -1,0 +1,1388 @@
+---
+/**
+ * FractionGuide — long-form educational content for the Fraction Calculator page.
+ *
+ * Rendered into CalculatorLayout's `educational` slot, directly below the tool.
+ * Everything is static HTML (no client-side rendering).
+ */
+import Icon from '../Icon/Icon.astro';
+
+/* ------------------------------------------------------------------ *
+ * Table of contents
+ * ------------------------------------------------------------------ */
+const toc = [
+  { id: 'what-is-a-fraction', label: '01. What Is a Fraction?' },
+  { id: 'types-of-fractions', label: '02. Types of Fractions' },
+  { id: 'how-to-calculate-fractions', label: '03. How to Calculate Fractions' },
+  { id: 'how-to-simplify-fractions', label: '04. How to Simplify Fractions' },
+  { id: 'add-subtract-fractions', label: '05. How to Add and Subtract Fractions' },
+  { id: 'multiply-divide-fractions', label: '06. How to Multiply and Divide Fractions' },
+  { id: 'converting-fractions', label: '07. Converting Fractions' },
+  { id: 'fractions-in-everyday-life', label: '08. Fractions in Everyday Life' },
+  { id: 'practical-fraction-examples', label: '09. Practical Fraction Examples' },
+  { id: 'fraction-faq', label: '10. Frequently Asked Questions' }
+];
+
+/* ------------------------------------------------------------------ *
+ * FAQ — single FAQPage entity for this page
+ * ------------------------------------------------------------------ */
+const faqs = [
+  {
+    question: 'What is a fraction?',
+    answer:
+      'A fraction is a number that represents a part of a whole. It is written as one number over another, separated by a fraction bar — for example 3/4. The top number (numerator) counts how many parts you have, and the bottom number (denominator) tells how many equal parts the whole is divided into.'
+  },
+  {
+    question: 'How do you calculate fractions?',
+    answer:
+      'Fractions are calculated using the four operations: addition, subtraction, multiplication, and division. Addition and subtraction require a common denominator; multiplication multiplies numerators and denominators; division multiplies by the reciprocal of the divisor. Results are simplified to lowest terms using the greatest common divisor (GCD).'
+  },
+  {
+    question: 'How do you add two fractions?',
+    answer:
+      'If the denominators are the same, add the numerators and keep the denominator. If they differ, find the least common multiple (LCM) of the denominators, convert each fraction to an equivalent fraction with that denominator, add the numerators, and simplify.'
+  },
+  {
+    question: 'How do you subtract fractions?',
+    answer:
+      'Subtraction works like addition. With the same denominator, subtract the numerators. With different denominators, convert to the least common denominator first, subtract the numerators, and simplify the result.'
+  },
+  {
+    question: 'How do you multiply fractions?',
+    answer:
+      'Multiply the numerators together and the denominators together: a/b × c/d = (a × c)/(b × d). You can simplify before multiplying by cancelling common factors, then reduce the final result by the GCD.'
+  },
+  {
+    question: 'How do you divide fractions?',
+    answer:
+      'To divide by a fraction, multiply by its reciprocal — flip the numerator and denominator of the divisor. So a/b ÷ c/d = a/b × d/c = (a × d)/(b × c). Then simplify to lowest terms.'
+  },
+  {
+    question: 'How do you simplify a fraction?',
+    answer:
+      'Find the greatest common divisor (GCD) of the numerator and denominator, then divide both by it. Repeat until the GCD is 1. The result is the fraction in its simplest form (lowest terms).'
+  },
+  {
+    question: 'What is an improper fraction?',
+    answer:
+      'An improper fraction has a numerator greater than or equal to its denominator, so its value is 1 or greater — for example 7/4 or 5/5. It can be rewritten as a mixed number.'
+  },
+  {
+    question: 'What is a mixed number?',
+    answer:
+      'A mixed number combines a whole number and a proper fraction, such as 1 3/4. To convert it to an improper fraction, multiply the whole by the denominator, add the numerator, and place that over the original denominator.'
+  },
+  {
+    question: 'How do you convert a fraction into a decimal?',
+    answer:
+      'Divide the numerator by the denominator. For example, 3/4 = 3 ÷ 4 = 0.75. If the division does not terminate, the decimal repeats and is shown with an ellipsis (…).'
+  },
+  {
+    question: 'How do you convert a fraction into a percentage?',
+    answer:
+      'Multiply the fraction by 100. For example, 3/4 × 100 = 75%. Equivalently, convert to a decimal first (0.75) and then to a percentage (75%).'
+  },
+  {
+    question: 'What is the difference between numerator and denominator?',
+    answer:
+      'The numerator is the top number — how many parts you have. The denominator is the bottom number — how many equal parts the whole is split into. The denominator can never be zero.'
+  },
+  {
+    question: 'What is the lowest common denominator?',
+    answer:
+      'The lowest common denominator (LCD) is the least common multiple (LCM) of two or more denominators. It is the smallest number that every denominator divides into evenly, used to add or subtract unlike fractions.'
+  },
+  {
+    question: 'Can you calculate multiple fractions at once?',
+    answer:
+      'Yes. The calculator lets you build an expression with as many fraction terms as you need, each with its own operator (+ − × ÷). Terms are evaluated with standard precedence: parentheses first, then multiplication and division, then addition and subtraction.'
+  },
+  {
+    question: 'Does this Fraction Calculator show step-by-step solutions?',
+    answer:
+      'Yes. Every calculation expands into a full step-by-step solution showing common denominators, reciprocals, least common multiples, and greatest-common-divisor simplification, alongside the simplified fraction, mixed number, decimal, and percentage.'
+  },
+  {
+    question: 'Can I use negative fractions?',
+    answer:
+      'Yes. You can enter negative numerators, denominators, or whole numbers. The calculator handles the signs correctly and shows the simplified signed result.'
+  },
+  {
+    question: 'Can I use parentheses in fraction calculations?',
+    answer:
+      'Yes. Parentheses are evaluated first, then multiplication and division from left to right, then addition and subtraction from left to right — exactly as in standard mathematics.'
+  }
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: { '@type': 'Answer', text: faq.answer }
+  }))
+};
+---
+
+<section class="edu" aria-labelledby="edu-title">
+  <header class="edu-header">
+    <p class="edu-eyebrow">Mathematics Learning Center</p>
+    <h2 id="edu-title" class="edu-h2 edu-h2--lead">
+      Fractions Explained: From First Principles to Step-by-Step Calculation
+    </h2>
+    <p class="edu-lead">
+      A fraction names a part of a whole. This guide works from the definition through the types of
+      fractions, all four operations, simplification, conversions, and everyday uses — with every rule
+      worked out in full and written for the <strong>Fraction Calculator</strong>.
+    </p>
+
+    <nav class="edu-toc" aria-label="On this page">
+      <p class="edu-toc__title">In this guide</p>
+      <ol class="edu-toc__list">
+        {toc.map((item) => (
+          <li>
+            <a href={`#${item.id}`}>{item.label}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </header>
+
+  <!-- 01 ─────────────────────────────────────────────────────────── -->
+  <section id="what-is-a-fraction" class="edu-section" aria-labelledby="what-is-a-fraction-h">
+    <p class="edu-section__num" aria-hidden="true">01</p>
+    <h2 id="what-is-a-fraction-h" class="edu-h2">What Is a Fraction?</h2>
+
+    <p class="edu-definition">
+      A <strong>fraction</strong> is a number that describes a part of a whole, or a part of a set. It
+      is written as one number over another, separated by a fraction bar:
+    </p>
+
+    <div class="edu-math edu-math--block" style="max-width:12rem;text-align:center">
+      numerator<br />
+      ─────<br />
+      denominator
+    </div>
+
+    <div class="edu-prose">
+      <p>
+        The <strong>numerator</strong> (top number) tells you how many parts you have. The
+        <strong>denominator</strong> (bottom number) tells you into how many equal parts the whole is
+        divided. The denominator can never be zero, because you cannot divide something into zero parts.
+      </p>
+      <p>
+        For example, <strong>3/4</strong> means a whole is split into 4 equal parts and you have 3 of
+        them. The value is three quarters, or 0.75, or 75%.
+      </p>
+    </div>
+
+    <figure class="edu-figure">
+      <div
+        class="edu-parts"
+        role="img"
+        aria-label="A circle divided into 4 equal parts with 3 parts shaded, showing the fraction 3/4"
+      >
+        <div class="edu-parts__whole" style="--n:3;--d:4">
+          {[...Array(4)].map((_, i) => (
+            <span class="edu-part" data-shaded={i < 3}></span>
+          ))}
+        </div>
+      </div>
+      <figcaption class="edu-figcap">
+        The fraction <strong>3/4</strong>: 3 shaded parts out of 4 equal parts.
+      </figcaption>
+    </figure>
+
+    <h3 class="edu-h3">The fraction bar</h3>
+    <div class="edu-prose">
+      <p>
+        The fraction bar is a division sign. <code>3/4</code> means <code>3 ÷ 4</code>, which equals
+        <code>0.75</code>. Because of this, every fraction can also be written as a decimal or a
+        percentage without changing its value.
+      </p>
+    </div>
+
+    <p class="edu-note">
+      <span class="edu-note__label">Part-to-whole</span>
+      A fraction is inherently a part-to-whole relationship: the denominator is the whole, and the
+      numerator is the part you are considering.
+    </p>
+  </section>
+
+  <!-- 02 ─────────────────────────────────────────────────────────── -->
+  <section id="types-of-fractions" class="edu-section" aria-labelledby="types-of-fractions-h">
+    <p class="edu-section__num" aria-hidden="true">02</p>
+    <h2 id="types-of-fractions-h" class="edu-h2">Types of Fractions</h2>
+
+    <div class="edu-prose">
+      <p>
+        Fractions come in several forms depending on the relationship between the numerator and the
+        denominator. Knowing the type helps you choose the right calculation method.
+      </p>
+    </div>
+
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <caption class="edu-sr-only">Types of fractions with definitions and examples</caption>
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Definition</th>
+            <th scope="col">Example</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Proper fraction</th>
+            <td>Numerator is smaller than the denominator; value is less than 1.</td>
+            <td><code>3/4</code>, <code>1/2</code>, <code>5/8</code></td>
+            <td>&lt; 1</td>
+          </tr>
+          <tr>
+            <th scope="row">Improper fraction</th>
+            <td>Numerator is greater than or equal to the denominator; value is 1 or greater.</td>
+            <td><code>7/4</code>, <code>5/3</code>, <code>9/9</code></td>
+            <td>≥ 1</td>
+          </tr>
+          <tr>
+            <th scope="row">Mixed number</th>
+            <td>A whole number plus a proper fraction.</td>
+            <td><code>1 3/4</code>, <code>2 1/2</code></td>
+            <td>≥ 1</td>
+          </tr>
+          <tr>
+            <th scope="row">Unit fraction</th>
+            <td>Numerator is 1; one part of the whole.</td>
+            <td><code>1/2</code>, <code>1/3</code>, <code>1/8</code></td>
+            <td>≤ 1</td>
+          </tr>
+          <tr>
+            <th scope="row">Like fractions</th>
+            <td>Same denominator; easy to add or subtract directly.</td>
+            <td><code>3/8</code> and <code>5/8</code></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Unlike fractions</th>
+            <td>Different denominators; need a common denominator to add or subtract.</td>
+            <td><code>1/2</code> and <code>1/3</code></td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row">Equivalent fractions</th>
+            <td>Different numbers, same value; made by multiplying numerator and denominator by the same number.</td>
+            <td><code>1/2</code> = <code>2/4</code> = <code>3/6</code></td>
+            <td>equal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="edu-work">
+      <p class="edu-work__title">Proper vs. improper vs. mixed</p>
+      <div class="edu-prose">
+        <p>
+          <code>7/4</code> is improper because 7 ≥ 4. Dividing 7 by 4 gives 1 with a remainder of 3, so
+          <code>7/4</code> equals the mixed number <code>1 3/4</code>. Conversely,
+          <code>1 3/4 = (1 × 4 + 3) / 4 = 7/4</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 ─────────────────────────────────────────────────────────── -->
+  <section id="how-to-calculate-fractions" class="edu-section" aria-labelledby="how-to-calculate-fractions-h">
+    <p class="edu-section__num" aria-hidden="true">03</p>
+    <h2 id="how-to-calculate-fractions-h" class="edu-h2">How to Calculate Fractions</h2>
+
+    <div class="edu-prose">
+      <p>
+        Fractions support all four arithmetic operations. The rules differ by operation, but every
+        result is simplified to lowest terms using the greatest common divisor (GCD).
+      </p>
+    </div>
+
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <caption class="edu-sr-only">The four fraction operations with their rules</caption>
+        <thead>
+          <tr>
+            <th scope="col">Operation</th>
+            <th scope="col">Rule</th>
+            <th scope="col">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Addition</th>
+            <td>Common denominator, then add numerators.</td>
+            <td><code>1/2 + 1/3 = 3/6 + 2/6 = 5/6</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Subtraction</th>
+            <td>Common denominator, then subtract numerators.</td>
+            <td><code>3/4 − 1/2 = 3/4 − 2/4 = 1/4</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Multiplication</th>
+            <td>Numerators × numerators; denominators × denominators.</td>
+            <td><code>2/3 × 3/4 = 6/12 = 1/2</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Division</th>
+            <td>Multiply by the reciprocal of the divisor.</td>
+            <td><code>1/2 ÷ 1/4 = 1/2 × 4/1 = 4/2 = 2</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="edu-work">
+      <p class="edu-work__title">Order of operations</p>
+      <div class="edu-prose">
+        <p>
+          When an expression mixes operations, evaluate <strong>parentheses first</strong>, then
+          <strong>multiplication and division</strong> (left to right), then <strong>addition and
+          subtraction</strong> (left to right).
+        </p>
+      </div>
+      <div class="edu-math edu-math--block">
+        1/2 + 1/3 × 3/4<br />
+        = 1/2 + 1/4 &nbsp;(multiply first)<br />
+        = 2/4 + 1/4 &nbsp;(common denominator)<br />
+        = 3/4
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ─────────────────────────────────────────────────────────── -->
+  <section id="how-to-simplify-fractions" class="edu-section" aria-labelledby="how-to-simplify-fractions-h">
+    <p class="edu-section__num" aria-hidden="true">04</p>
+    <h2 id="how-to-simplify-fractions-h" class="edu-h2">How to Simplify Fractions</h2>
+
+    <div class="edu-prose">
+      <p>
+        Simplifying a fraction means writing it in its <strong>simplest form</strong> (lowest terms),
+        where the greatest common divisor (GCD) of the numerator and denominator is 1. The value does
+        not change — only the form does.
+      </p>
+    </div>
+
+    <ol class="edu-steps edu-steps--flat">
+      <li>
+        <span class="edu-steps__label">Find the GCD</span>
+        <span class="edu-math">GCD(8, 12) = 4</span>
+      </li>
+      <li>
+        <span class="edu-steps__label">Divide both terms by the GCD</span>
+        <span class="edu-math">8 ÷ 4 = 2<br />12 ÷ 4 = 3</span>
+      </li>
+      <li>
+        <span class="edu-steps__label">State the simplest form</span>
+        <span class="edu-math edu-math--result">8/12 = 2/3</span>
+      </li>
+    </ol>
+
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <caption class="edu-sr-only">Fractions reduced to their simplest form</caption>
+        <thead>
+          <tr>
+            <th scope="col">Original</th>
+            <th scope="col">GCD</th>
+            <th scope="col">Simplest form</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">8/12</th><td>4</td><td><code>2/3</code></td></tr>
+          <tr><th scope="row">15/25</th><td>5</td><td><code>3/5</code></td></tr>
+          <tr><th scope="row">24/36</th><td>12</td><td><code>2/3</code></td></tr>
+          <tr><th scope="row">18/27</th><td>9</td><td><code>2/3</code></td></tr>
+          <tr><th scope="row">10/100</th><td>10</td><td><code>1/10</code></td></tr>
+          <tr><th scope="row">7/7</th><td>7</td><td><code>1/1</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="edu-note">
+      <span class="edu-note__label">Equivalent fractions</span>
+      Simplifying and expanding produce equivalent fractions — same value, different appearance.
+      <code>2/3</code>, <code>4/6</code>, and <code>8/12</code> are equivalent because each reduces to
+      <code>2/3</code>.
+    </p>
+
+    <p class="edu-caption">
+      Find the divisor instantly with the
+      <a href="/calculators/lcm-gcd-calculator/">LCM &amp; GCD Calculator</a>.
+    </p>
+  </section>
+
+  <!-- 05 ─────────────────────────────────────────────────────────── -->
+  <section id="add-subtract-fractions" class="edu-section" aria-labelledby="add-subtract-fractions-h">
+    <p class="edu-section__num" aria-hidden="true">05</p>
+    <h2 id="add-subtract-fractions-h" class="edu-h2">How to Add and Subtract Fractions</h2>
+
+    <h3 class="edu-h3">Same denominator (like fractions)</h3>
+    <div class="edu-prose">
+      <p>
+        When the denominators match, keep the denominator and combine the numerators.
+      </p>
+    </div>
+    <div class="edu-math edu-math--block">
+      3/8 + 2/8 = 5/8<br />
+      7/10 − 4/10 = 3/10
+    </div>
+
+    <h3 class="edu-h3">Different denominators (unlike fractions)</h3>
+    <div class="edu-prose">
+      <p>
+        Find the least common multiple (LCM) of the denominators — this is the lowest common
+        denominator (LCD). Convert each fraction to an equivalent fraction with that denominator,
+        combine the numerators, and simplify.
+      </p>
+    </div>
+
+    <div class="edu-work">
+      <p class="edu-work__title">Worked example — 1/2 + 1/3</p>
+      <ol class="edu-steps">
+        <li>
+          <span class="edu-steps__label">Find the LCD</span>
+          <span class="edu-math">LCM(2, 3) = 6</span>
+        </li>
+        <li>
+          <span class="edu-steps__label">Convert to equivalent fractions</span>
+          <span class="edu-math">1/2 = 3/6<br />1/3 = 2/6</span>
+        </li>
+        <li>
+          <span class="edu-steps__label">Add the numerators</span>
+          <span class="edu-math">3 + 2 = 5</span>
+        </li>
+        <li>
+          <span class="edu-steps__label">State and simplify</span>
+          <span class="edu-math edu-math--result">5/6 (GCD is 1, already simplest)</span>
+        </li>
+      </ol>
+    </div>
+
+    <div class="edu-work">
+      <p class="edu-work__title">Worked example — 3/4 − 1/6</p>
+      <ol class="edu-steps">
+        <li>
+          <span class="edu-steps__label">Find the LCD</span>
+          <span class="edu-math">LCM(4, 6) = 12</span>
+        </li>
+        <li>
+          <span class="edu-steps__label">Convert to equivalent fractions</span>
+          <span class="edu-math">3/4 = 9/12<br />1/6 = 2/12</span>
+        </li>
+        <li>
+          <span class="edu-steps__label">Subtract the numerators</span>
+          <span class="edu-math">9 − 2 = 7</span>
+        </li>
+        <li>
+          <span class="edu-steps__label">State and simplify</span>
+          <span class="edu-math edu-math--result">7/12</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 06 ─────────────────────────────────────────────────────────── -->
+  <section id="multiply-divide-fractions" class="edu-section" aria-labelledby="multiply-divide-fractions-h">
+    <p class="edu-section__num" aria-hidden="true">06</p>
+    <h2 id="multiply-divide-fractions-h" class="edu-h2">How to Multiply and Divide Fractions</h2>
+
+    <h3 class="edu-h3">Multiplying fractions</h3>
+    <div class="edu-prose">
+      <p>
+        Multiply the numerators together and the denominators together. You may simplify before or
+        after multiplying by cancelling common factors.
+      </p>
+    </div>
+    <div class="edu-math edu-math--block">
+      2/3 × 3/4 = (2 × 3)/(3 × 4) = 6/12 = 1/2
+    </div>
+
+    <h3 class="edu-h3">Dividing fractions — multiply by the reciprocal</h3>
+    <div class="edu-prose">
+      <p>
+        To divide by a fraction, flip the divisor (swap its numerator and denominator) to get its
+        <strong>reciprocal</strong>, then multiply. Division by zero is undefined.
+      </p>
+    </div>
+    <div class="edu-math edu-math--block">
+      1/2 ÷ 3/4<br />
+      = 1/2 × 4/3 &nbsp;(reciprocal of 3/4 is 4/3)<br />
+      = 4/6<br />
+      = 2/3
+    </div>
+
+    <div class="edu-work">
+      <p class="edu-work__title">Simplify before multiplying</p>
+      <div class="edu-prose">
+        <p>
+          Cancelling common factors first keeps the numbers smaller:
+        </p>
+      </div>
+      <div class="edu-math edu-math--block">
+        3/5 × 5/9<br />
+        Cancel the 5s: 3/1 × 1/9<br />
+        = 3/9 = 1/3
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ─────────────────────────────────────────────────────────── -->
+  <section id="converting-fractions" class="edu-section" aria-labelledby="converting-fractions-h">
+    <p class="edu-section__num" aria-hidden="true">07</p>
+    <h2 id="converting-fractions-h" class="edu-h2">Converting Fractions</h2>
+
+    <div class="edu-table-wrap">
+      <table class="edu-table">
+        <caption class="edu-sr-only">Fraction conversions with formulas and examples</caption>
+        <thead>
+          <tr>
+            <th scope="col">Conversion</th>
+            <th scope="col">Formula / Method</th>
+            <th scope="col">Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Fraction → Decimal</th>
+            <td>Numerator ÷ denominator</td>
+            <td><code>3/4 = 3 ÷ 4 = 0.75</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Decimal → Fraction</th>
+            <td>Write over a power of 10, then simplify</td>
+            <td><code>0.75 = 75/100 = 3/4</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Fraction → Percentage</th>
+            <td>Multiply by 100</td>
+            <td><code>3/4 × 100 = 75%</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Percentage → Fraction</th>
+            <td>Divide by 100, then simplify</td>
+            <td><code>75% = 75/100 = 3/4</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Improper → Mixed</th>
+            <td>Whole = floor(num ÷ den); remainder over den</td>
+            <td><code>7/4 = 1 3/4</code></td>
+          </tr>
+          <tr>
+            <th scope="row">Mixed → Improper</th>
+            <td>(whole × den + num) over den</td>
+            <td><code>1 3/4 = (1×4+3)/4 = 7/4</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 08 ─────────────────────────────────────────────────────────── -->
+  <section id="fractions-in-everyday-life" class="edu-section" aria-labelledby="fractions-in-everyday-life-h">
+    <p class="edu-section__num" aria-hidden="true">08</p>
+    <h2 id="fractions-in-everyday-life-h" class="edu-h2">Fractions in Everyday Life</h2>
+
+    <div class="edu-prose">
+      <p>
+        Fractions appear whenever a quantity is divided into equal parts. These everyday applications
+        show why fluency with fractions matters.
+      </p>
+    </div>
+
+    <ul class="edu-uses">
+      <li>
+        <span class="edu-uses__term">Cooking and recipes</span>
+        <span class="edu-uses__desc">Recipes use fractions of cups, teaspoons, and pounds — doubling 3/4 cup gives 1 1/2 cups.</span>
+      </li>
+      <li>
+        <span class="edu-uses__term">Money and budgeting</span>
+        <span class="edu-uses__desc">A discount of 1/4 off, or splitting a bill into equal fractional shares.</span>
+      </li>
+      <li>
+        <span class="edu-uses__term">Measurements</span>
+        <span class="edu-uses__desc">Inches, centimetres, and fractions of a metre appear on rulers and tape measures.</span>
+      </li>
+      <li>
+        <span class="edu-uses__term">Time calculations</span>
+        <span class="edu-uses__desc">A quarter hour is 1/4 of an hour; half an hour is 1/2 of 60 minutes.</span>
+      </li>
+      <li>
+        <span class="edu-uses__term">Shopping discounts</span>
+        <span class="edu-uses__desc">"One-third off" means paying 2/3 of the original price.</span>
+      </li>
+      <li>
+        <span class="edu-uses__term">Construction</span>
+        <span class="edu-uses__desc">Materials are cut to fractional lengths and combined to exact totals.</span>
+      </li>
+      <li>
+        <span class="edu-uses__term">Probability</span>
+        <span class="edu-uses__desc">The chance of an event is a fraction: favourable outcomes over total outcomes.</span>
+      </li>
+      <li>
+        <span class="edu-uses__term">Sharing quantities</span>
+        <span class="edu-uses__desc">Dividing a pizza, a cake, or a sum of money equally among people.</span>
+      </li>
+    </ul>
+
+    <div class="edu-work">
+      <p class="edu-work__title">Worked example — sharing a bill</p>
+      <div class="edu-prose">
+        <p>Four friends share a ₹800 bill equally. What fraction of the total does each pay?</p>
+      </div>
+      <div class="edu-math">
+        Each share = 1/4 of ₹800<br />
+        ₹800 ÷ 4 = ₹200
+      </div>
+      <p class="edu-work__foot">Each person pays ₹200, which is exactly 1/4 of the total.</p>
+    </div>
+  </section>
+
+  <!-- 09 ─────────────────────────────────────────────────────────── -->
+  <section id="practical-fraction-examples" class="edu-section" aria-labelledby="practical-fraction-examples-h">
+    <p class="edu-section__num" aria-hidden="true">09</p>
+    <h2 id="practical-fraction-examples-h" class="edu-h2">Practical Fraction Examples</h2>
+
+    <div class="edu-prose">
+      <p>Five fully worked problems covering different operations and fraction types.</p>
+    </div>
+
+    <div class="edu-examples">
+      <article class="edu-example">
+        <p class="edu-example__tag">Addition — unlike denominators</p>
+        <h3 class="edu-example__q">Add 1/2 and 1/3.</h3>
+        <div class="edu-math">
+          LCD = LCM(2, 3) = 6<br />
+          1/2 = 3/6 and 1/3 = 2/6<br />
+          3/6 + 2/6 = 5/6
+        </div>
+        <p class="edu-example__a">Answer: 5/6 (≈ 0.8333, 83.33%). Already in simplest form.</p>
+      </article>
+
+      <article class="edu-example">
+        <p class="edu-example__tag">Subtraction — mixed numbers</p>
+        <h3 class="edu-example__q">Subtract 1/2 from 2 1/4.</h3>
+        <div class="edu-math">
+          2 1/4 = 9/4<br />
+          1/2 = 2/4<br />
+          9/4 − 2/4 = 7/4 = 1 3/4
+        </div>
+        <p class="edu-example__a">Answer: 7/4, or 1 3/4 (1.75, 175%).</p>
+      </article>
+
+      <article class="edu-example">
+        <p class="edu-example__tag">Multiplication — proper fractions</p>
+        <h3 class="edu-example__q">Multiply 2/3 by 3/4.</h3>
+        <div class="edu-math">
+          2/3 × 3/4 = 6/12<br />
+          GCD(6, 12) = 6<br />
+          6/12 = 1/2
+        </div>
+        <p class="edu-example__a">Answer: 1/2 (0.5, 50%).</p>
+      </article>
+
+      <article class="edu-example">
+        <p class="edu-example__tag">Division — reciprocal</p>
+        <h3 class="edu-example__q">Divide 3/5 by 2/7.</h3>
+        <div class="edu-math">
+          3/5 ÷ 2/7 = 3/5 × 7/2<br />
+          = 21/10<br />
+          = 2 1/10
+        </div>
+        <p class="edu-example__a">Answer: 21/10, or 2 1/10 (2.1, 210%).</p>
+      </article>
+
+      <article class="edu-example">
+        <p class="edu-example__tag">Simplification — improper fraction</p>
+        <h3 class="edu-example__q">Simplify 24/36 and write as a mixed number if needed.</h3>
+        <div class="edu-math">
+          GCD(24, 36) = 12<br />
+          24 ÷ 12 = 2<br />
+          36 ÷ 12 = 3<br />
+          24/36 = 2/3
+        </div>
+        <p class="edu-example__a">Answer: 2/3 (≈ 0.6667, 66.67%). Proper fraction, no mixed form needed.</p>
+      </article>
+    </div>
+
+    <p class="edu-caption">
+      Try these in the <strong>Fraction Calculator</strong> to see the step-by-step working for each.
+    </p>
+  </section>
+
+  <!-- 10 ────────────────────────────────────────────────────────── -->
+  <section id="fraction-faq" class="edu-section" aria-labelledby="fraction-faq-h">
+    <p class="edu-section__num" aria-hidden="true">10</p>
+    <h2 id="fraction-faq-h" class="edu-h2">Frequently Asked Questions</h2>
+
+    <div class="edu-faq">
+      {faqs.map((faq) => (
+        <details class="edu-faq__item">
+          <summary class="edu-faq__q">
+            <span>{faq.question}</span>
+            <Icon name="chevron-down" size={18} className="edu-faq__icon" />
+          </summary>
+          <p class="edu-faq__a">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <p class="edu-links">
+    <span class="edu-links__label">Keep calculating</span>
+    <a href="/calculators/percentage-calculator/">Percentage Calculator</a>
+    <a href="/calculators/lcm-gcd-calculator/">LCM &amp; GCD Calculator</a>
+    <a href="/calculators/average-calculator/">Average Calculator</a>
+    <a href="/calculators/scientific-calculator/">Scientific Calculator</a>
+  </p>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>
+
+<style>
+  .edu {
+    --edu-rule: var(--c4u-border, #e2e8f0);
+    --edu-ink: var(--c4u-text, #0e1726);
+    --edu-body: var(--c4u-text-muted, #616161);
+    --edu-brand: var(--c4u-step-text, #0078d4);
+    --edu-green: var(--c4u-step-green, #059669);
+    --edu-surface: var(--c4u-bg-subtle, #f8fafc);
+    --edu-surface-2: var(--c4u-bg-muted, #f1f5f9);
+
+    margin-top: 3.5rem;
+    color: var(--edu-body);
+  }
+
+  .edu > * {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* ---------- Header ---------- */
+  .edu-header {
+    padding-bottom: 2rem;
+  }
+
+  .edu-eyebrow {
+    margin: 0 0 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--edu-brand);
+  }
+
+  .edu-h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--edu-ink);
+    text-wrap: balance;
+  }
+
+  .edu-h2--lead {
+    font-size: 1.75rem;
+    max-width: 30ch;
+  }
+
+  .edu-h3 {
+    margin: 2rem 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    color: var(--edu-ink);
+  }
+
+  .edu-lead {
+    margin: 0.75rem 0 0;
+    max-width: 66ch;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* ---------- Table of contents ---------- */
+  .edu-toc {
+    margin-top: 1.75rem;
+    padding: 1.125rem 1.25rem;
+    border: 1px solid var(--edu-rule);
+    border-radius: 10px;
+    background-color: var(--edu-surface);
+  }
+
+  .edu-toc__title {
+    margin: 0 0 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--edu-body);
+  }
+
+  .edu-toc__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: edu-toc;
+  }
+
+  .edu-toc__list a {
+    display: inline-block;
+    padding: 0.2rem 0;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--edu-ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .edu-toc__list a:hover,
+  .edu-toc__list a:focus-visible {
+    color: var(--edu-brand);
+    border-bottom-color: var(--edu-brand);
+  }
+
+  /* ---------- Sections ---------- */
+  .edu-section {
+    padding-top: 2.25rem;
+    margin-top: 2.25rem;
+    border-top: 1px solid var(--edu-rule);
+  }
+
+  .edu-section__num {
+    margin: 0 0 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--edu-brand);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .edu-prose {
+    margin-top: 0.875rem;
+    max-width: 68ch;
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  .edu-prose p {
+    margin: 0 0 0.875rem;
+  }
+
+  .edu-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .edu a {
+    color: var(--edu-brand);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  .edu a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .edu code {
+    padding: 0.1em 0.35em;
+    border: 1px solid var(--edu-rule);
+    border-radius: 5px;
+    background-color: var(--edu-surface-2);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.875em;
+    font-weight: 600;
+    color: var(--edu-ink);
+  }
+
+  /* ---------- Definition (featured-snippet block) ---------- */
+  .edu-definition {
+    margin: 1.125rem 0 0;
+    padding: 1.125rem 1.25rem;
+    max-width: 68ch;
+    border-left: 3px solid var(--edu-brand);
+    border-radius: 0 10px 10px 0;
+    background-color: var(--edu-surface);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--edu-ink);
+    text-wrap: pretty;
+  }
+
+  .edu-definition--compact {
+    font-size: 1rem;
+  }
+
+  /* ---------- Parts illustration ---------- */
+  .edu-figure {
+    margin: 1.5rem 0 0;
+    padding: 1.25rem;
+    border: 1px solid var(--edu-rule);
+    border-radius: 10px;
+    background-color: var(--edu-surface);
+  }
+
+  .edu-parts {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .edu-part {
+    width: 30px;
+    height: 30px;
+    border: 2px solid var(--edu-ink);
+    border-radius: 50%;
+  }
+
+  .edu-part[data-shaded="true"] {
+    background-color: var(--edu-brand);
+  }
+
+  .edu-parts__whole {
+    display: inline-flex;
+    gap: 6px;
+  }
+
+  .edu-figcap {
+    margin: 0.875rem 0 0;
+    max-width: 66ch;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Definition list ---------- */
+  .edu-defs {
+    margin: 0.5rem 0 0;
+    border-top: 1px solid var(--edu-rule);
+  }
+
+  .edu-defs__row {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 0.5rem 1.25rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--edu-rule);
+  }
+
+  .edu-defs dt {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--edu-ink);
+  }
+
+  .edu-defs__hint {
+    font-weight: 500;
+    color: var(--edu-body);
+  }
+
+  .edu-defs dd {
+    margin: 0;
+    max-width: 62ch;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Notes ---------- */
+  .edu-note {
+    margin: 1.5rem 0 0;
+    padding: 0.875rem 1.125rem;
+    max-width: 68ch;
+    border: 1px solid var(--edu-rule);
+    border-left: 3px solid var(--edu-green);
+    border-radius: 0 8px 8px 0;
+    background-color: var(--edu-surface);
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .edu-note__label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--edu-green);
+  }
+
+  /* ---------- Worked example ---------- */
+  .edu-work {
+    margin: 1.5rem 0 0;
+    padding: 1.25rem;
+    border: 1px solid var(--edu-rule);
+    border-radius: 10px;
+    background-color: var(--edu-surface);
+  }
+
+  .edu-work__title {
+    margin: 0 0 0.875rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--edu-ink);
+  }
+
+  .edu-work__foot {
+    margin: 1rem 0 0;
+    padding-top: 0.875rem;
+    max-width: 66ch;
+    border-top: 1px solid var(--edu-rule);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Steps ---------- */
+  .edu-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: edu-step;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .edu-steps > li {
+    counter-increment: edu-step;
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: 0.5rem 0.875rem;
+    align-items: start;
+  }
+
+  .edu-steps > li::before {
+    content: counter(edu-step);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background-color: var(--edu-brand);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .edu-steps__label {
+    display: block;
+    grid-column: 2;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--edu-ink);
+  }
+
+  .edu-steps .edu-math {
+    grid-column: 2;
+  }
+
+  .edu-steps--flat {
+    margin-top: 1rem;
+  }
+
+  .edu-steps--flat .edu-math {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- Math ---------- */
+  .edu-math {
+    display: block;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--edu-rule);
+    border-radius: 8px;
+    background-color: var(--c4u-formula-bg, #f1f5f9);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    font-weight: 600;
+    color: var(--edu-ink);
+    overflow-x: auto;
+  }
+
+  .edu-math--result {
+    border-color: var(--edu-brand);
+    font-size: 0.9375rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--edu-brand);
+  }
+
+  .edu-math--block {
+    margin-top: 0.875rem;
+    max-width: 34rem;
+  }
+
+  .edu-caption {
+    margin: 0.75rem 0 0;
+    max-width: 68ch;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Tables ---------- */
+  .edu-table-wrap {
+    margin: 1.5rem 0 0;
+    border: 1px solid var(--edu-rule);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .edu-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .edu-table caption {
+    text-align: left;
+  }
+
+  .edu-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 0.625rem 0.875rem;
+    background-color: var(--edu-surface-2);
+    border-bottom: 1px solid var(--edu-rule);
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--edu-body);
+    white-space: nowrap;
+  }
+
+  .edu-table tbody th,
+  .edu-table tbody td {
+    padding: 0.5625rem 0.875rem;
+    border-bottom: 1px solid var(--edu-rule);
+    vertical-align: top;
+  }
+
+  .edu-table tbody th {
+    font-weight: 600;
+    color: var(--edu-ink);
+  }
+
+  .edu-table tbody td {
+    color: var(--edu-body);
+  }
+
+  .edu-table tbody tr:last-child th,
+  .edu-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .edu-table tbody tr:hover {
+    background-color: var(--edu-surface);
+  }
+
+  .edu-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ---------- Use cases ---------- */
+  .edu-uses {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0 1.75rem;
+    border-top: 1px solid var(--edu-rule);
+  }
+
+  .edu-uses li {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--edu-rule);
+  }
+
+  .edu-uses__term {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--edu-ink);
+  }
+
+  .edu-uses__desc {
+    max-width: 46ch;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- Examples ---------- */
+  .edu-examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .edu-example {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    padding: 1.125rem;
+    border: 1px solid var(--edu-rule);
+    border-radius: 10px;
+    background-color: var(--c4u-bg-card, #ffffff);
+  }
+
+  .edu-example__tag {
+    margin: 0;
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--edu-brand);
+  }
+
+  .edu-example__q {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--edu-ink);
+  }
+
+  .edu-example__a {
+    margin: 0;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--edu-rule);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: var(--edu-ink);
+  }
+
+  /* ---------- FAQ ---------- */
+  .edu-faq {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--edu-rule);
+  }
+
+  .edu-faq__item {
+    border-bottom: 1px solid var(--edu-rule);
+  }
+
+  .edu-faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 0;
+    list-style: none;
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--edu-ink);
+    transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .edu-faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .edu-faq__q:hover {
+    color: var(--edu-brand);
+  }
+
+  .edu-faq__icon {
+    flex: none;
+    color: var(--edu-body);
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .edu-faq__item[open] .edu-faq__icon {
+    transform: rotate(180deg);
+  }
+
+  .edu-faq__a {
+    margin: 0;
+    padding: 0 2rem 1rem 0;
+    max-width: 70ch;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  /* ---------- Closing links ---------- */
+  .edu-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin: 2.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--edu-rule);
+    font-size: 0.8125rem;
+  }
+
+  .edu-links__label {
+    font-size: 0.625rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--edu-body);
+  }
+
+  /* ---------- Screen reader only ---------- */
+  .edu-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    .edu {
+      margin-top: 2.5rem;
+    }
+
+    .edu-h2--lead {
+      font-size: 1.375rem;
+    }
+
+    .edu-definition {
+      font-size: 1rem;
+      padding: 1rem;
+    }
+
+    .edu-example {
+      padding: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .edu *,
+    .edu *::before,
+    .edu *::after {
+      transition: none !important;
+    }
+  }
+</style>

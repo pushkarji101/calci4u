@@ -1,0 +1,64 @@
+---
+import EmiEducation from '../../components/EmiEducation/EmiEducation.astro';
+import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import CalculatorForm from '../../components/CalculatorForm/CalculatorForm.astro';
+import ResultCard from '../../components/ResultCard/ResultCard.astro';
+import { calculators } from '../../data/calculators';
+import { executeCalculator } from '../../utils/calculations';
+
+const calculator = calculators.find((c) => c.slug === 'emi-calculator')!;
+const canonicalUrl = `https://calci4u.com/calculators/${calculator.slug}/`;
+
+const defaultValues: Record<string, any> = {};
+calculator.inputs.forEach((input) => {
+  defaultValues[input.name] = input.defaultValue;
+});
+
+const initialResult = executeCalculator(calculator.slug, defaultValues);
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: calculator.seoTitle || calculator.title,
+  description: calculator.seoDescription || calculator.shortDescription,
+  inLanguage: 'en',
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': 'https://calci4u.com/#website',
+    name: 'Calci4U',
+    url: 'https://calci4u.com/'
+  },
+  about: {
+    '@type': 'Thing',
+    name: 'Equated Monthly Installment (EMI)'
+  }
+};
+---
+
+<CalculatorLayout calculator={calculator} initialResult={initialResult} showStandardContent={false}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+  </Fragment>
+
+  <div slot="calculator-form" class="h-full" data-calculator data-slug={calculator.slug} data-calc-id={calculator.id}>
+    <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} categoryId={calculator.categoryId} slug={calculator.slug} />
+  </div>
+
+  <div slot="calculator-result" class="h-full">
+    <ResultCard calculatorId={calculator.id} initialResult={initialResult} />
+  </div>
+
+  <EmiEducation slot="educational" />
+</CalculatorLayout>
+
+<script>
+  import { initCalculator } from '../../client/calculator';
+  document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('[data-calculator]') as HTMLElement | null;
+    if (container) {
+      initCalculator(container);
+    }
+  });
+</script>

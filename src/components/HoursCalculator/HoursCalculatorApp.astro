@@ -1,0 +1,292 @@
+---
+import Icon from '../Icon/Icon.astro';
+
+interface Props {
+  activeMode: 'basic' | 'pay';
+}
+
+const { activeMode } = Astro.props;
+
+const choices = [
+  {
+    mode: 'basic' as const,
+    href: '/hour-calculator/',
+    title: 'Hour Calculator',
+    description: 'Calculate time between two times.',
+    icon: 'clock',
+    features: [
+      'Calculate time between two times.',
+      'Calculate working hours and minutes.',
+      'Subtract break duration.',
+      'Handle overnight shifts.'
+    ]
+  },
+  {
+    mode: 'pay' as const,
+    href: '/work-hours-calculator/',
+    title: 'Hours & Pay Calculator',
+    description: 'Calculate working hours and earnings.',
+    icon: 'coins',
+    features: [
+      'Calculate working hours.',
+      'Calculate hourly earnings.',
+      'Include paid/unpaid breaks.',
+      'Display total payable hours and estimated wages.'
+    ]
+  }
+];
+---
+
+<section id="calculator" class="my-8 sm:my-10 scroll-mt-24" aria-labelledby="calculator-heading">
+  <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+    <div class="max-w-2xl">
+      <h2 id="calculator-heading" class="text-xl sm:text-2xl font-bold tracking-tight text-balance" style="color:var(--c4u-text,#0e1726)">
+        Choose Your Calculator
+      </h2>
+      <p class="mt-2 text-sm sm:text-base leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Select the tool that matches your task. Only the selected calculator appears below.
+      </p>
+    </div>
+
+    <nav class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4" aria-label="Calculator selection">
+      {choices.map((choice) => (
+        <a
+          href={choice.href}
+          data-calculator-choice={choice.mode}
+          aria-current={activeMode === choice.mode ? 'page' : undefined}
+          class="calc-choice group relative flex h-full min-w-0 flex-col rounded-[12px] border p-4 sm:p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+          style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
+        >
+          <span class="calc-choice-check absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full text-white" style="background-color:var(--c4u-step-text,#0078d4)" aria-hidden="true">
+            <Icon name="check" size={16} />
+          </span>
+          <span class="calc-choice-arrow absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full border" style="border-color:var(--c4u-border,#e2e8f0);color:var(--c4u-text-muted,#616161)" aria-hidden="true">
+            <Icon name="arrow-right" size={16} />
+          </span>
+
+          <span class="flex items-start gap-3 pr-10">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)" aria-hidden="true">
+              <Icon name={choice.icon} size={20} />
+            </span>
+            <span class="min-w-0">
+              <span class="block text-[16px] sm:text-[17px] font-bold leading-tight" style="color:var(--c4u-text,#0e1726)">{choice.title}</span>
+              <span class="mt-1 block text-[13px] sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">{choice.description}</span>
+            </span>
+          </span>
+
+          <span class="mt-4 block space-y-2 border-t pt-3" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+            {choice.features.map((feature) => (
+              <span class="flex items-start gap-2 text-[12px] sm:text-[13px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+                <span class="mt-0.5 shrink-0" style="color:var(--c4u-step-text,#0078d4)" aria-hidden="true">
+                  <Icon name="check" size={14} />
+                </span>
+                <span class="min-w-0">{feature}</span>
+              </span>
+            ))}
+          </span>
+        </a>
+      ))}
+    </nav>
+
+    <p id="calculator-mode-status" class="sr-only" aria-live="polite">
+      {activeMode === 'basic' ? 'Showing Hour Calculator.' : 'Showing Hours & Pay Calculator.'}
+    </p>
+  </div>
+</section>
+
+<section id="calculator-panels" class="mt-5 sm:mt-6" aria-label="Selected calculator">
+  <div data-calculator-panel="basic" hidden={activeMode !== 'basic'}>
+    <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="flex items-center gap-2 mb-5">
+        <span class="text-lg" aria-hidden="true">🧮</span>
+        <h2 class="text-lg font-bold" style="color:var(--c4u-text,#0e1726)">Hour Calculator</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+        <div>
+          <label for="b-start" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Start Time</label>
+          <input type="time" id="b-start" value="09:00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+        </div>
+        <div>
+          <label for="b-end" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">End Time</label>
+          <input type="time" id="b-end" value="17:00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+        </div>
+        <div>
+          <label for="b-break" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Break Duration (minutes)</label>
+          <input type="number" id="b-break" value="30" min="0" max="1440" step="5" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-3 pt-5 border-t" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+        <button type="button" id="b-reset" class="w-full sm:w-auto min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">Reset</button>
+      </div>
+    </div>
+    <div id="b-result" class="mt-5 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div id="b-result-body" class="space-y-3" style="color:var(--c4u-text-muted,#616161)">Enter values to see result.</div>
+    </div>
+  </div>
+
+  <div data-calculator-panel="pay" hidden={activeMode !== 'pay'}>
+    <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-6 lg:gap-8">
+        <div class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="p-start" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Start Time</label>
+              <input type="time" id="p-start" value="09:00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+            </div>
+            <div>
+              <label for="p-end" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">End Time</label>
+              <input type="time" id="p-end" value="17:00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="p-break" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Break Duration (minutes)</label>
+              <input type="number" id="p-break" value="30" min="0" max="1440" step="5" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+            </div>
+            <div>
+              <label for="p-breaktype" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Break Type</label>
+              <select id="p-breaktype" class="c4u-select w-full px-3.5 py-2.5 text-sm border rounded-[8px] cursor-pointer" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px">
+                <option value="paid" selected>Paid Break</option>
+                <option value="unpaid">Unpaid Break</option>
+              </select>
+            </div>
+            <div>
+              <label for="p-rate" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Hourly Pay Rate</label>
+              <input type="number" id="p-rate" value="200" min="0" step="0.01" placeholder="0.00" class="c4u-input w-full px-3.5 py-2.5 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px" />
+            </div>
+            <div>
+              <label for="p-currency" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Currency</label>
+              <select id="p-currency" class="c4u-select w-full px-3.5 py-2.5 text-sm border rounded-[8px] cursor-pointer" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px">
+                <option value="INR" selected>INR (₹)</option>
+                <option value="USD">USD ($)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+              </select>
+            </div>
+          </div>
+
+          <details class="border rounded-[8px]" style="border-color:var(--c4u-border,#e2e8f0)">
+            <summary class="cursor-pointer px-3 py-2.5 text-xs font-bold list-none" style="color:var(--c4u-text,#0e1726)">More Options</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 p-3 sm:p-4">
+              <div>
+                <label for="p-ot-threshold" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Overtime After (hours)</label>
+                <input type="number" id="p-ot-threshold" value="8" min="0" step="0.5" class="c4u-input w-full px-3 py-2 text-sm border rounded-[8px]" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:40px" />
+                <p class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">Overtime applies to paid hours beyond this threshold.</p>
+              </div>
+              <div class="flex flex-col gap-2">
+                <label for="p-ot-mult" class="text-xs sm:text-sm font-semibold leading-none block mb-1" style="color:var(--c4u-text-dark,#262626)">Overtime Multiplier</label>
+                <select id="p-ot-mult" class="c4u-select w-full px-3 py-2 text-sm border rounded-[8px] cursor-pointer" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:40px">
+                  <option value="1.5" selected>1.5x</option>
+                  <option value="2">2x</option>
+                  <option value="custom">Custom</option>
+                </select>
+                <input type="number" id="p-ot-custom" value="1.5" min="1" step="0.1" class="c4u-input w-full px-3 py-2 text-sm border rounded-[8px] hidden" style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:40px" />
+              </div>
+            </div>
+          </details>
+
+          <button type="button" id="p-reset" class="w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold rounded-[8px] transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)">Reset</button>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-center gap-2">
+            <span class="text-lg" aria-hidden="true">💰</span>
+            <h3 class="text-base font-bold" style="color:var(--c4u-text,#0e1726)">Live Results</h3>
+          </div>
+
+          <div id="p-primary-card" class="p-5 sm:p-6 rounded-[12px] border text-center transition-colors" style="background:linear-gradient(135deg,var(--c4u-info-box,rgba(239,246,255,0.70)),var(--c4u-bg-card,#ffffff));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
+            <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">Total Working Hours</span>
+            <span id="p-total-hours" class="text-4xl sm:text-5xl font-extrabold text-[#0078d4] block font-mono tracking-tight">7h 30m</span>
+            <span id="p-total-hours-decimal" class="text-xs sm:text-sm block mt-1" style="color:var(--c4u-text-muted,#616161)">7.50 hours</span>
+            <span id="p-shift-summary" class="text-xs mt-1 block" style="color:var(--c4u-text-muted,#616161)">09:00 to 17:00 • 30 minute break</span>
+          </div>
+
+          <div id="p-earnings-card" class="p-4 rounded-[12px] border text-center transition-colors" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
+            <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">Estimated Total Earnings</span>
+            <span id="p-total-earnings" class="text-2xl sm:text-3xl font-extrabold text-[#0078d4] block font-mono tracking-tight">₹1,500.00</span>
+            <span id="p-earnings-sub" class="text-xs mt-1 block" style="color:var(--c4u-text-muted,#616161)">Paid hours × hourly rate</span>
+          </div>
+
+          <div id="p-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+          <p id="p-note" class="text-[10px] sm:text-[11px] mt-2" style="color:var(--c4u-text-faint,#9ca3af)">Results are estimates only. Not an official payroll determination.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .calc-choice {
+    transition-property: border-color, box-shadow, background-color, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .calc-choice:hover {
+    border-color: var(--c4u-step-text, #0078d4);
+    box-shadow: 0 8px 24px rgba(0, 120, 212, 0.10);
+    transform: translateY(-1px);
+  }
+
+  .calc-choice[aria-current="page"] {
+    border-color: var(--c4u-step-text, #0078d4);
+    background-color: var(--c4u-step-bg, #eff6fc);
+    box-shadow: 0 0 0 1px var(--c4u-step-text, #0078d4), 0 8px 24px rgba(0, 120, 212, 0.12);
+  }
+
+  .calc-choice-check,
+  .calc-choice-arrow {
+    transition-property: opacity, transform;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .calc-choice-check {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  .calc-choice-arrow {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .calc-choice[aria-current="page"] .calc-choice-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .calc-choice[aria-current="page"] .calc-choice-arrow {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  [data-calculator-panel]:not([hidden]) {
+    animation: c4u-panel-in 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes c4u-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .calc-choice,
+    .calc-choice-check,
+    .calc-choice-arrow {
+      transition: none;
+    }
+
+    [data-calculator-panel]:not([hidden]) {
+      animation: none;
+    }
+  }
+</style>

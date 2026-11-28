@@ -16,8 +16,15 @@ interface Props {
     breakdown: { label: string; value: string; highlight?: boolean }[];
     steps: string[];
   };
+  /**
+   * Set to `false` when the page supplies its own FAQ section (with its own
+   * FAQPage structured data) so two competing FAQ blocks are never emitted.
+   */
+  showFaq?: boolean;
+  /** Set to `false` when the page supplies its own formula, example and how-it-works content. */
+  showStandardContent?: boolean;
 }
-const { calculator, title, description, initialResult } = Astro.props;
+const { calculator, title, description, initialResult, showFaq = true, showStandardContent = true } = Astro.props;
 const category = getCategoryById(calculator.categoryId);
 const ogImage = category?.ogImage || 'https://calci4u.com/og-image.svg';
 
@@ -82,6 +89,7 @@ const webAppSchema = {
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+    <slot name="head" />
   </Fragment>
 
   <Breadcrumbs items={breadcrumbs} />
@@ -159,7 +167,11 @@ const webAppSchema = {
     </div>
   </section>
 
+  <!-- Optional long-form educational content, rendered directly below the tool -->
+  <slot name="educational" />
+
   <!-- 7 & 8. Formula Used for Calculation & Example Calculation -->
+  {showStandardContent && (
   <section class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm my-8 sm:my-10 space-y-5 sm:space-y-6" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
     <div>
       <div class="flex items-center gap-2 mb-3">
@@ -202,9 +214,10 @@ const webAppSchema = {
       </p>
     </div>
   </section>
+  )}
 
   <!-- Optional: How It Works & Common Use Cases -->
-  {(calculator.howItWorks || (calculator.useCases && calculator.useCases.length > 0)) && (
+  {showStandardContent && (calculator.howItWorks || (calculator.useCases && calculator.useCases.length > 0)) && (
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 my-8 sm:my-10" aria-label="How This Calculator Works">
       {calculator.howItWorks && (
         <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
@@ -242,7 +255,7 @@ const webAppSchema = {
   )}
 
   <!-- 11. SEO-friendly FAQs -->
-  <FAQ faqs={calculator.faqs} />
+  {showFaq && <FAQ faqs={calculator.faqs} />}
 
   <!-- 10. Related Calculators -->
   <RelatedCalculators relatedSlugs={calculator.relatedCalculatorSlugs} />

@@ -156,7 +156,7 @@ const {
 
       const resultNodes = filtered.map((item, idx) => {
         const link = document.createElement('a');
-        link.href = `/calculators/${encodeURIComponent(item.slug)}/`;
+        link.href = item.urlPath || `/calculators/${encodeURIComponent(item.slug)}/`;
         link.className = `search-result-item flex items-center justify-between p-4 transition-colors duration-150 text-left group ${idx === selectedIndex ? 'search-result-selected' : ''}`;
         link.style.backgroundColor = idx === selectedIndex ? 'var(--c4u-search-hover,rgba(239,246,255,0.70))' : 'transparent';
         link.setAttribute('role', 'option');

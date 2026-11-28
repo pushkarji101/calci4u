@@ -61,7 +61,9 @@ const organizationSchema = {
     <meta name="theme-color" content="#0078d4" />
     <meta name="author" content="Calci4U" />
     <meta name="robots" content={robots} />
-    <meta name="google-site-verification" content={site.googleSiteVerification} />
+    {site.googleSiteVerification && (
+      <meta name="google-site-verification" content={site.googleSiteVerification} />
+    )}
 
     <!-- Primary Meta Tags -->
     <title>{title}</title>
@@ -130,9 +132,14 @@ const organizationSchema = {
     <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col antialiased max-w-full" style="background-color:var(--c4u-bg,#f8fafc);color:var(--c4u-text,#0e1726)">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded-[8px] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#0078d4] focus:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+    >Skip to main content</a>
+
     <Header currentPath={normalizedPath} />
     
-    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main id="main-content" class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-24">
       <slot />
     </main>
 

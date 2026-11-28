@@ -1,0 +1,389 @@
+---
+import RatioField from './RatioField.astro';
+
+const tabs = [
+  { id: 'simplify', label: 'Simplify' },
+  { id: 'missing', label: 'Missing Value' },
+  { id: 'equivalent', label: 'Equivalent' },
+  { id: 'compare', label: 'Compare' },
+  { id: 'advanced', label: 'Advanced' }
+];
+---
+
+<section class="c4u-panel rounded-[12px] border p-3 sm:p-5 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="ratio-tool-heading">
+  <div class="flex items-center justify-between gap-3 pb-3 border-b mb-4" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <h2 id="ratio-tool-heading" class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+      <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">1</span>
+      <span>Choose a calculation</span>
+    </h2>
+    <span class="text-[11px] sm:text-[12px]" style="color:var(--c4u-text-muted,#616161)">Results update as you type</span>
+  </div>
+
+  <div class="ratio-tabs" role="tablist" aria-label="Ratio calculator modes">
+    {tabs.map((tab, index) => (
+      <button
+        type="button"
+        id={`ratio-tab-${tab.id}`}
+        class="ratio-tab"
+        data-ratio-tab={tab.id}
+        role="tab"
+        aria-controls={`ratio-panel-${tab.id}`}
+        aria-selected={index === 0 ? 'true' : 'false'}
+        tabindex={index === 0 ? '0' : '-1'}
+      >{tab.label}</button>
+    ))}
+  </div>
+
+  <!-- Simplify -->
+  <div id="ratio-panel-simplify" class="ratio-panel" role="tabpanel" aria-labelledby="ratio-tab-simplify" tabindex="0" data-ratio-panel="simplify">
+    <form data-ratio-form="simplify" novalidate>
+      <p class="ratio-panel-intro">Reduce any two-number ratio to its lowest terms. Integers, decimals and negatives all work.</p>
+      <div class="ratio-field-grid ratio-field-grid--pair">
+        <RatioField scope="simplify" name="a" label="First term (A)" value={24} help="For example, 24 students" />
+        <span aria-hidden="true" class="ratio-colon">:</span>
+        <RatioField scope="simplify" name="b" label="Second term (B)" value={36} help="For example, 36 students" />
+      </div>
+      <div class="ratio-actions">
+        <button type="submit" class="ratio-btn ratio-btn-primary">Calculate ratio</button>
+        <button type="button" class="ratio-btn ratio-btn-secondary" data-action="reset">Reset</button>
+        <button type="button" class="ratio-btn ratio-btn-quiet" data-action="example" data-example={JSON.stringify({ a: 24, b: 36 })}>Try 24:36</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Missing value -->
+  <div id="ratio-panel-missing" class="ratio-panel" role="tabpanel" aria-labelledby="ratio-tab-missing" tabindex="0" data-ratio-panel="missing" hidden>
+    <form data-ratio-form="missing" novalidate>
+      <p class="ratio-panel-intro">Solve A : B = C : D when three values are known. Choose the value you want to find.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="missing" name="a" label="First ratio — A" value={3} />
+        <RatioField scope="missing" name="b" label="First ratio — B" value={4} />
+        <RatioField scope="missing" name="c" label="Second ratio — C" value={600} />
+        <RatioField scope="missing" name="d" label="Second ratio — D" value="" placeholder="e.g. 800…" disabled help="Calculated automatically" />
+      </div>
+      <div class="ratio-field ratio-select-field">
+        <label for="ratio-missing-unknown" class="ratio-label">Find which value?</label>
+        <select id="ratio-missing-unknown" name="unknown" class="ratio-input ratio-select" data-unknown-select>
+          <option value="D" selected>D — second consequent</option>
+          <option value="C">C — second antecedent</option>
+          <option value="B">B — first consequent</option>
+          <option value="A">A — first antecedent</option>
+        </select>
+      </div>
+      <div class="ratio-actions">
+        <button type="submit" class="ratio-btn ratio-btn-primary">Find missing value</button>
+        <button type="button" class="ratio-btn ratio-btn-secondary" data-action="reset">Reset</button>
+        <button type="button" class="ratio-btn ratio-btn-quiet" data-action="example" data-example={JSON.stringify({ a: 3, b: 4, c: 600, d: '', unknown: 'D' })}>Try 3:4 = 600:?</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Equivalent ratios -->
+  <div id="ratio-panel-equivalent" class="ratio-panel" role="tabpanel" aria-labelledby="ratio-tab-equivalent" tabindex="0" data-ratio-panel="equivalent" hidden>
+    <form data-ratio-form="equivalent" novalidate>
+      <p class="ratio-panel-intro">Multiply both terms by the same number to create equivalent ratios.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="equivalent" name="a" label="First term (A)" value={2} />
+        <RatioField scope="equivalent" name="b" label="Second term (B)" value={3} />
+        <RatioField scope="equivalent" name="factor" label="Multiplier (k)" value={4} help="Any non-zero number, including decimals" />
+      </div>
+      <div class="ratio-actions">
+        <button type="submit" class="ratio-btn ratio-btn-primary">Generate ratios</button>
+        <button type="button" class="ratio-btn ratio-btn-secondary" data-action="reset">Reset</button>
+        <button type="button" class="ratio-btn ratio-btn-quiet" data-action="example" data-example={JSON.stringify({ a: 2, b: 3, factor: 4 })}>Try 2:3 × 4</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Compare -->
+  <div id="ratio-panel-compare" class="ratio-panel" role="tabpanel" aria-labelledby="ratio-tab-compare" tabindex="0" data-ratio-panel="compare" hidden>
+    <form data-ratio-form="compare" novalidate>
+      <p class="ratio-panel-intro">Check whether two ratios are equal using cross-multiplication.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="compare" name="a" label="First ratio — A" value={4} />
+        <RatioField scope="compare" name="b" label="First ratio — B" value={6} />
+        <RatioField scope="compare" name="c" label="Second ratio — C" value={10} />
+        <RatioField scope="compare" name="d" label="Second ratio — D" value={15} />
+      </div>
+      <div class="ratio-actions">
+        <button type="submit" class="ratio-btn ratio-btn-primary">Compare ratios</button>
+        <button type="button" class="ratio-btn ratio-btn-secondary" data-action="reset">Reset</button>
+        <button type="button" class="ratio-btn ratio-btn-quiet" data-action="example" data-example={JSON.stringify({ a: 4, b: 6, c: 10, d: 15 })}>Try 4:6 and 10:15</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Advanced: sub-modes share the same action buttons -->
+  <div id="ratio-panel-advanced" class="ratio-panel" role="tabpanel" aria-labelledby="ratio-tab-advanced" tabindex="0" data-ratio-panel="advanced" hidden>
+    <div class="ratio-field ratio-select-field">
+      <label for="ratio-advanced-mode" class="ratio-label">Advanced calculation</label>
+      <select id="ratio-advanced-mode" name="advancedMode" class="ratio-input ratio-select" data-advanced-select>
+        <option value="scale" selected>Scale a ratio up or down</option>
+        <option value="three">Three-part ratio (A : B : C)</option>
+        <option value="four">Four-part ratio (A : B : C : D)</option>
+        <option value="percentage">Ratio to percentage shares</option>
+        <option value="fraction">Ratio to fraction / decimal</option>
+        <option value="divide">Divide an amount in a ratio</option>
+      </select>
+    </div>
+
+    <fieldset data-advanced-panel="scale">
+      <legend class="ratio-legend">Scale a ratio</legend>
+      <p class="ratio-panel-intro">Multiply or divide every term by the same factor.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="adv-scale" name="a" label="First term (A)" value={2} />
+        <RatioField scope="adv-scale" name="b" label="Second term (B)" value={3} />
+        <RatioField scope="adv-scale" name="factor" label="Scale factor (k)" value={4} />
+        <div class="ratio-field">
+          <label for="ratio-adv-scale-operation" class="ratio-label">Operation</label>
+          <select id="ratio-adv-scale-operation" name="operation" class="ratio-input ratio-select" data-default="multiply">
+            <option value="multiply" selected>Multiply</option>
+            <option value="divide">Divide</option>
+          </select>
+          <p id="ratio-adv-scale-operation-help" class="ratio-hint">Both terms change by the same factor.</p>
+        </div>
+      </div>
+      <button type="button" class="ratio-btn ratio-btn-quiet ratio-example-btn" data-action="example" data-example={JSON.stringify({ a: 2, b: 3, factor: 4, operation: 'multiply' })}>Try 2:3 × 4</button>
+    </fieldset>
+
+    <fieldset data-advanced-panel="three" hidden>
+      <legend class="ratio-legend">Three-part ratio</legend>
+      <p class="ratio-panel-intro">Simplify three related quantities at once, such as a 12:18:30 classroom count.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="adv-three" name="a" label="Value A" value={12} />
+        <RatioField scope="adv-three" name="b" label="Value B" value={18} />
+        <RatioField scope="adv-three" name="c" label="Value C" value={30} />
+      </div>
+      <button type="button" class="ratio-btn ratio-btn-quiet ratio-example-btn" data-action="example" data-example={JSON.stringify({ a: 12, b: 18, c: 30 })}>Try 12:18:30</button>
+    </fieldset>
+
+    <fieldset data-advanced-panel="four" hidden>
+      <legend class="ratio-legend">Four-part ratio</legend>
+      <p class="ratio-panel-intro">Simplify four related quantities, such as a 10:20:30:40 mixture.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="adv-four" name="a" label="Value A" value={10} />
+        <RatioField scope="adv-four" name="b" label="Value B" value={20} />
+        <RatioField scope="adv-four" name="c" label="Value C" value={30} />
+        <RatioField scope="adv-four" name="d" label="Value D" value={40} />
+      </div>
+      <button type="button" class="ratio-btn ratio-btn-quiet ratio-example-btn" data-action="example" data-example={JSON.stringify({ a: 10, b: 20, c: 30, d: 40 })}>Try 10:20:30:40</button>
+    </fieldset>
+
+    <fieldset data-advanced-panel="percentage" hidden>
+      <legend class="ratio-legend">Ratio to percentage</legend>
+      <p class="ratio-panel-intro">Split a whole into percentage shares. Parts must be zero or positive.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="adv-percentage" name="a" label="Part A" value={2} />
+        <RatioField scope="adv-percentage" name="b" label="Part B" value={3} />
+      </div>
+      <button type="button" class="ratio-btn ratio-btn-quiet ratio-example-btn" data-action="example" data-example={JSON.stringify({ a: 2, b: 3 })}>Try 2:3</button>
+    </fieldset>
+
+    <fieldset data-advanced-panel="fraction" hidden>
+      <legend class="ratio-legend">Ratio to fraction / decimal</legend>
+      <p class="ratio-panel-intro">Write A : B as a reduced fraction and its decimal value.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="adv-fraction" name="a" label="Numerator (A)" value={16} />
+        <RatioField scope="adv-fraction" name="b" label="Denominator (B)" value={24} help="Cannot be zero" />
+      </div>
+      <button type="button" class="ratio-btn ratio-btn-quiet ratio-example-btn" data-action="example" data-example={JSON.stringify({ a: 16, b: 24 })}>Try 16:24</button>
+    </fieldset>
+
+    <fieldset data-advanced-panel="divide" hidden>
+      <legend class="ratio-legend">Divide an amount</legend>
+      <p class="ratio-panel-intro">Share a total amount proportionally between 2, 3 or 4 parts.</p>
+      <div class="ratio-field-grid">
+        <RatioField scope="adv-divide" name="total" label="Amount to divide" value={10000} />
+        <div class="ratio-field">
+          <label for="ratio-adv-divide-n" class="ratio-label">Number of parts</label>
+          <select id="ratio-adv-divide-n" name="n" class="ratio-input ratio-select" data-default="2">
+            <option value="2" selected>2 parts</option>
+            <option value="3">3 parts</option>
+            <option value="4">4 parts</option>
+          </select>
+          <p id="ratio-adv-divide-n-help" class="ratio-hint">Unused part fields are ignored.</p>
+        </div>
+        <RatioField scope="adv-divide" name="a" label="Ratio part 1" value={3} />
+        <RatioField scope="adv-divide" name="b" label="Ratio part 2" value={2} />
+        <div data-divide-extra="c" hidden><RatioField scope="adv-divide" name="c" label="Ratio part 3" value={1} /></div>
+        <div data-divide-extra="d" hidden><RatioField scope="adv-divide" name="d" label="Ratio part 4" value={1} /></div>
+      </div>
+      <button type="button" class="ratio-btn ratio-btn-quiet ratio-example-btn" data-action="example" data-example={JSON.stringify({ total: 10000, n: 2, a: 3, b: 2, c: 1, d: 1 })}>Try 10,000 in 3:2</button>
+    </fieldset>
+
+    <div class="ratio-actions ratio-actions-advanced">
+      <button type="button" class="ratio-btn ratio-btn-primary" data-action="calculate">Calculate</button>
+      <button type="button" class="ratio-btn ratio-btn-secondary" data-action="reset">Reset</button>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  html.dark { color-scheme: dark; }
+
+  .ratio-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ratio-tab {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--c4u-border, #e2e8f0);
+    border-radius: 8px;
+    background-color: var(--c4u-bg-muted, #f1f5f9);
+    color: var(--c4u-text-muted, #616161);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    touch-action: manipulation;
+  }
+
+  .ratio-tab:hover { border-color: #0078d4; color: #0078d4; }
+  html.dark .ratio-tab:hover { color: #79c0ff; border-color: #58a6ff; }
+
+  .ratio-tab[aria-selected="true"] {
+    background-color: #0078d4;
+    border-color: #0078d4;
+    color: #ffffff;
+  }
+
+  .ratio-tab:focus-visible,
+  .ratio-btn:focus-visible,
+  .ratio-input:focus-visible,
+  .ratio-panel:focus-visible {
+    outline: 2px solid #0078d4;
+    outline-offset: 2px;
+  }
+  html.dark .ratio-tab:focus-visible,
+  html.dark .ratio-btn:focus-visible,
+  html.dark .ratio-input:focus-visible { outline-color: #79c0ff; }
+
+  .ratio-panel { padding-top: 4px; }
+  .ratio-panel[hidden], fieldset[hidden], [data-divide-extra][hidden] { display: none !important; }
+
+  .ratio-panel-intro {
+    margin: 0 0 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--c4u-text-muted, #616161);
+  }
+
+  .ratio-field-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 640px) {
+    .ratio-field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 640px) {
+    .ratio-field-grid--pair {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+  .ratio-colon {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--c4u-text, #0e1726);
+    padding: 0 6px;
+  }
+  @media (max-width: 639px) {
+    .ratio-colon { display: none; }
+  }
+
+  .ratio-field { min-width: 0; }
+  .ratio-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--c4u-text-dark, #262626);
+  }
+  .ratio-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid var(--c4u-border, #d1d5db);
+    border-radius: 8px;
+    background-color: var(--c4u-input-bg, rgba(249,250,251,0.70));
+    color: var(--c4u-text, #0e1726);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 200ms ease, background-color 200ms ease;
+  }
+  .ratio-input:hover { border-color: #0078d4; }
+  .ratio-input:focus { background-color: var(--c4u-input-focus, #ffffff); }
+  .ratio-input[aria-invalid="true"] { border-color: #a80000; }
+  .ratio-input:disabled { opacity: 0.65; cursor: not-allowed; }
+  .ratio-select { cursor: pointer; }
+  .ratio-select-field { margin-top: 12px; max-width: 100%; }
+  .ratio-hint { margin-top: 4px; font-size: 11px; line-height: 1.4; color: var(--c4u-text-muted, #616161); }
+  .ratio-error { margin-top: 4px; font-size: 11px; font-weight: 700; line-height: 1.4; color: #a80000; }
+  html.dark .ratio-error { color: #ff9da0; }
+
+  .ratio-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--c4u-border-muted, #f1f5f9);
+  }
+  @media (min-width: 480px) {
+    .ratio-actions { grid-template-columns: 1fr auto auto; }
+  }
+  .ratio-actions-advanced { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+
+  .ratio-btn {
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    touch-action: manipulation;
+  }
+  .ratio-btn-primary { background-color: #0078d4; color: #ffffff; }
+  .ratio-btn-primary:hover { background-color: #0067b8; }
+  .ratio-btn-primary:active { background-color: #005a9e; }
+  .ratio-btn-secondary {
+    background-color: var(--c4u-bg-muted, #f1f5f9);
+    border-color: var(--c4u-border, #e2e8f0);
+    color: var(--c4u-text, #0e1726);
+  }
+  .ratio-btn-secondary:hover { border-color: #0078d4; }
+  .ratio-btn-quiet {
+    background-color: transparent;
+    border-color: var(--c4u-border, #e2e8f0);
+    color: #0078d4;
+  }
+  html.dark .ratio-btn-quiet { color: #79c0ff; }
+  .ratio-btn-quiet:hover { border-color: #0078d4; background-color: var(--c4u-bg-muted, #f1f5f9); }
+  .ratio-example-btn { margin-top: 12px; min-height: 40px; font-size: 12px; }
+
+  .ratio-legend {
+    padding: 0;
+    margin: 14px 0 0;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--c4u-text, #0e1726);
+  }
+  fieldset { min-width: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ratio-tab, .ratio-btn, .ratio-input { transition: none; }
+  }
+</style>

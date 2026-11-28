@@ -1,0 +1,200 @@
+---
+import type { RatioSolution } from '../../utils/calculations/ratio';
+
+interface Props {
+  initialResult: RatioSolution;
+}
+
+const { initialResult } = Astro.props;
+---
+
+<section class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm flex flex-col justify-between" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="ratio-result-heading">
+  <div>
+    <div class="flex items-center justify-between gap-2 pb-3 border-b mb-4" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+      <h2 id="ratio-result-heading" class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
+        <span class="w-6 h-6 rounded-full text-emerald-600 flex items-center justify-center text-xs" style="background-color:var(--c4u-step-green-bg,#ecfdf5)">2</span>
+        <span>Calculation result</span>
+      </h2>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[50px] text-[10px] sm:text-[11px] font-semibold" style="background-color:var(--c4u-step-green-bg,#ecfdf5);color:var(--c4u-step-green,#059669)">
+        Exact arithmetic
+      </span>
+    </div>
+
+    <div id="ratio-result-live" aria-live="polite" aria-atomic="true">
+      <p id="ratio-error" class="ratio-result-error" role="alert" hidden></p>
+
+      <div id="ratio-primary-block" class="ratio-primary-block">
+        <span id="ratio-result-label" class="ratio-result-label">{initialResult.label}</span>
+        <output id="ratio-output" class="ratio-output" aria-labelledby="ratio-result-label">{initialResult.result}</output>
+        <p class="ratio-result-caption">Change any input to update this result instantly.</p>
+      </div>
+
+      <div id="ratio-breakdown" class="ratio-breakdown">
+        {initialResult.breakdown.map((item) => (
+          <div class="ratio-breakdown-row">
+            <span class="ratio-breakdown-label">{item.label}:</span>
+            <span class:list={['ratio-breakdown-value', { 'is-highlight': item.highlight }]}>{item.value}</span>
+          </div>
+        ))}
+      </div>
+
+      <div id="ratio-table-wrap" class="ratio-table-wrap" hidden>
+        <table class="ratio-table">
+          <thead><tr id="ratio-table-head"></tr></thead>
+          <tbody id="ratio-table-body"></tbody>
+        </table>
+      </div>
+
+      <div class="ratio-steps-block">
+        <span class="ratio-steps-title">Step-by-step working</span>
+        <ol id="ratio-steps" class="ratio-steps">
+          {initialResult.steps.map((step) => <li>{step}</li>)}
+        </ol>
+      </div>
+
+      <div class="ratio-formula-block">
+        <span class="ratio-steps-title">Formula</span>
+        <code id="ratio-formula">{initialResult.formula}</code>
+      </div>
+    </div>
+  </div>
+
+  <div class="ratio-result-actions">
+    <button type="button" id="ratio-copy-btn" class="ratio-btn ratio-btn-primary w-full" data-action="copy">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+      </svg>
+      <span id="ratio-copy-label">Copy result</span>
+    </button>
+    <p id="ratio-status" class="ratio-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<style is:global>
+  .ratio-result-error {
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    border: 1px solid #f0b4b6;
+    border-radius: 8px;
+    background-color: var(--c4u-status-error-bg, #fde7e9);
+    color: #a80000;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  html.dark .ratio-result-error { color: #ffb3b6; border-color: #7d3538; background-color: #3a1d20; }
+
+  .ratio-primary-block {
+    padding: 18px 14px;
+    border: 1px solid var(--c4u-info-border, rgba(191,219,254,0.70));
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--c4u-info-box, rgba(239,246,255,0.70)), var(--c4u-bg-card, #fff));
+    text-align: center;
+  }
+  .ratio-result-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c4u-text-muted, #616161);
+  }
+  .ratio-output {
+    display: block;
+    color: #0078d4;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: clamp(24px, 6vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  html.dark .ratio-output { color: #79c0ff; }
+  .ratio-result-caption {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: var(--c4u-text-muted, #616161);
+  }
+
+  .ratio-breakdown { margin-top: 14px; }
+  .ratio-breakdown-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--c4u-border-muted, #f1f5f9);
+    font-size: 12px;
+  }
+  .ratio-breakdown-row:last-child { border-bottom: 0; }
+  .ratio-breakdown-label {
+    min-width: 0;
+    color: var(--c4u-text-muted, #616161);
+    overflow-wrap: anywhere;
+  }
+  .ratio-breakdown-value {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 700;
+    color: var(--c4u-text-dark, #0e1726);
+    text-align: right;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .ratio-breakdown-value.is-highlight { color: #0078d4; }
+  html.dark .ratio-breakdown-value.is-highlight { color: #79c0ff; }
+
+  .ratio-table-wrap { margin-top: 14px; overflow-x: auto; }
+  .ratio-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .ratio-table th, .ratio-table td {
+    padding: 8px;
+    border: 1px solid var(--c4u-border-muted, #f1f5f9);
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+  .ratio-table th { background-color: var(--c4u-bg-muted, #f1f5f9); font-weight: 800; color: var(--c4u-text-dark, #262626); }
+  .ratio-table td { color: var(--c4u-text-muted, #616161); overflow-wrap: anywhere; }
+
+  .ratio-steps-block, .ratio-formula-block {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--c4u-border-muted, #f1f5f9);
+  }
+  .ratio-steps-title {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--c4u-text-faint, #71717a);
+  }
+  .ratio-steps {
+    margin: 0;
+    padding: 12px 12px 12px 30px;
+    border: 1px solid var(--c4u-border-muted, #f1f5f9);
+    border-radius: 8px;
+    background-color: var(--c4u-result-step-bg, #f8fafc);
+    color: var(--c4u-text-muted, #616161);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .ratio-steps li + li { margin-top: 6px; }
+  .ratio-formula-block code {
+    display: block;
+    padding: 10px 12px;
+    border: 1px solid var(--c4u-formula-border, #e2e8f0);
+    border-radius: 8px;
+    background-color: var(--c4u-formula-bg, #f1f5f9);
+    color: var(--c4u-formula-text, #0078d4);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .ratio-result-actions { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--c4u-border-muted, #f1f5f9); }
+  .ratio-result-actions .ratio-btn { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .ratio-status { min-height: 18px; margin: 6px 0 0; font-size: 11px; color: var(--c4u-text-muted, #616161); text-align: center; }
+</style>

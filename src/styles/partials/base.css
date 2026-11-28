@@ -68,3 +68,54 @@ button.c4u-quick-value,
 @media (prefers-reduced-motion: reduce) {
   .c4u-swap-btn.tapping .c4u-swap-icon { animation: none; }
 }
+
+/* ============================================================
+   FRACTION EXPRESSION SCROLLER
+   The term row keeps its intrinsic width and scrolls horizontally
+   inside the calculator card instead of overflowing the page.
+   Terms never shrink, wrap or resize — only the viewport scrolls.
+   ============================================================ */
+.c4u-fc-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c4u-scrollbar-thumb) var(--c4u-scrollbar-track);
+  /* keeps the styled scrollbar clear of the fraction bars */
+  padding-bottom: 2px;
+}
+
+/* The row is as wide as its terms; the wrapper is the scroll viewport. */
+.c4u-fc-scroll > [data-terms] {
+  width: max-content;
+  max-width: none;
+  flex-wrap: nowrap;
+}
+
+/* A term and everything inside it keeps its natural size. */
+.c4u-fc-scroll [data-term],
+.c4u-fc-scroll [data-term] > * {
+  flex-shrink: 0;
+}
+
+/* Desktop: classic, always-visible scrollbar sized for the card */
+.c4u-fc-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.c4u-fc-scroll::-webkit-scrollbar-track {
+  background: var(--c4u-scrollbar-track);
+  border-radius: 6px;
+}
+
+.c4u-fc-scroll::-webkit-scrollbar-thumb {
+  background: var(--c4u-scrollbar-thumb);
+  border: 2px solid var(--c4u-scrollbar-track);
+  border-radius: 6px;
+}
+
+.c4u-fc-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--c4u-scrollbar-hover);
+}

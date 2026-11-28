@@ -9,8 +9,7 @@ export const site = {
   locale: 'en-IN',
   currencySymbol: '₹',
   currencyCode: 'INR',
-  googleSiteVerification:
-    process.env.PUBLIC_GOOGLE_SITE_VERIFICATION || 'gsc_calci4u_site_verification_token',
+  googleSiteVerification: import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || '',
 } as const;
 
 export interface NavItem {

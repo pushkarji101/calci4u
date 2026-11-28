@@ -1,0 +1,74 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import HoursCalculatorApp from '../../components/HoursCalculator/HoursCalculatorApp.astro';
+import HoursCalculatorHeader from '../../components/HoursCalculator/HoursCalculatorHeader.astro';
+import HoursCalculatorBasicContent from '../../components/HoursCalculator/HoursCalculatorBasicContent.astro';
+
+const pageTitle = 'Hour Calculator – Calculate Hours Between Two Times | Calci4U';
+const pageDescription = 'Calculate hours between two times, subtract breaks, and get net working hours in hours, minutes, and decimal format. Free, private, and overnight-shift ready.';
+const canonicalPath = '/hour-calculator/';
+const canonicalUrl = `https://calci4u.com${canonicalPath}`;
+
+const breadcrumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Everyday Life', url: '/categories/everyday-life/' },
+  { name: 'Hour Calculator', url: '/hour-calculator/' }
+];
+
+const webPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: pageTitle,
+  description: pageDescription,
+  url: canonicalUrl,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Calci4U',
+    url: 'https://calci4u.com/'
+  },
+  about: {
+    '@type': 'Thing',
+    name: 'Hour Calculator'
+  },
+  mainEntity: {
+    '@type': 'WebApplication',
+    name: 'Hour Calculator',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'All',
+    url: canonicalUrl,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'INR'
+    }
+  }
+};
+---
+
+<MainLayout title={pageTitle} description={pageDescription} canonicalPath={canonicalPath} ogType="website">
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
+  </Fragment>
+
+  <HoursCalculatorHeader
+    title="Hour Calculator"
+    intro="Calculate the exact time between two clock times, subtract a break, and get net working hours in hours, minutes, and decimal format. Built for timesheets, shift planning, and overnight work."
+    ctaLabel="Use Hour Calculator"
+    categoryName="Everyday Life Calculators"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <HoursCalculatorApp activeMode="basic" />
+
+  <HoursCalculatorBasicContent />
+</MainLayout>
+
+<script>
+  import { initHoursCalculator } from '../../client/hours-calculator';
+  import { initHoursCalculatorRouter } from '../../client/hours-calculator-router';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initHoursCalculator();
+    initHoursCalculatorRouter();
+  });
+</script>

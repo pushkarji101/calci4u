@@ -90,7 +90,7 @@ const calculatorDirectory = calculatorDirectoryGroups.map((group) => ({
   ...group,
   links: calculators
     .filter((calc) => group.categoryIds.includes(calc.categoryId))
-    .map((calc) => ({ title: calc.title, href: `/calculators/${calc.slug}/` }))
+    .map((calc) => ({ title: calc.title, href: calc.urlPath ?? `/calculators/${calc.slug}/` }))
 }));
 
 const directoryUnitConverterLinks = unitCategories.map((cat) => ({

@@ -6,10 +6,10 @@ import { calculators, type Calculator } from '../../data/calculators';
 import { executeCalculator } from '../../utils/calculations';
 
 export function getStaticPaths() {
-  // The fraction calculator has a dedicated static route so it can use a
-  // fully custom equation-builder UI; exclude it from the dynamic route.
+  // The fraction, ratio, hours, EMI, CGPA, GPA and grade calculators have dedicated static routes
+  // so they can use fully custom UIs; exclude them from the dynamic route.
   return calculators
-    .filter((calc) => calc.slug !== 'fraction-calculator')
+    .filter((calc) => !['fraction-calculator', 'ratio-calculator', 'hours-calculator', 'emi-calculator', 'cgpa-calculator', 'gpa-calculator', 'grade-calculator'].includes(calc.slug))
     .map((calc) => ({
       params: { slug: calc.slug },
       props: {
@@ -35,7 +35,7 @@ const initialResult = executeCalculator(calculator.slug, defaultValues);
 
 <CalculatorLayout calculator={calculator} initialResult={initialResult}>
   <div slot="calculator-form" class="h-full" data-calculator data-slug={calculator.slug} data-calc-id={calculator.id}>
-    <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} />
+    <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} categoryId={calculator.categoryId} slug={calculator.slug} />
   </div>
 
   <div slot="calculator-result" class="h-full">

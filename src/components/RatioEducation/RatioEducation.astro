@@ -1,0 +1,264 @@
+---
+/**
+ * Original educational content for the Ratio Calculator page.
+ * Static HTML only: no client JavaScript, no external images.
+ */
+---
+
+<section class="ratio-edu" aria-labelledby="ratio-learn-heading">
+  <h2 id="ratio-learn-heading" class="ratio-edu-h2">Learn About Ratios</h2>
+
+  <nav class="ratio-edu-toc" aria-label="On this page">
+    <p class="ratio-edu-toc-title">On this page</p>
+    <ul>
+      <li><a href="#what-is-a-ratio">What is a ratio?</a></li>
+      <li><a href="#how-to-calculate-ratio">How to calculate a ratio</a></li>
+      <li><a href="#simplify-ratios">Simplify ratios</a></li>
+      <li><a href="#equivalent-ratios">Equivalent ratios</a></li>
+      <li><a href="#missing-values">Missing values and proportions</a></li>
+      <li><a href="#ratio-to-percentage">Ratio to percentage</a></li>
+      <li><a href="#ratio-to-fraction">Ratio to fraction</a></li>
+      <li><a href="#ratio-formulas">Ratio formulas</a></li>
+      <li><a href="#ratio-vs-fraction">Ratio vs fraction vs proportion</a></li>
+      <li><a href="#real-life-ratios">Real-life applications</a></li>
+      <li><a href="#common-mistakes">Common mistakes</a></li>
+      <li><a href="#worked-examples">Solved examples</a></li>
+    </ul>
+  </nav>
+
+  <h3 id="what-is-a-ratio" class="ratio-edu-h3">What Is a Ratio?</h3>
+  <p>A ratio compares two or more quantities by division. It tells you how much of one thing there is for every given amount of another. If a class has <strong>24 girls and 36 boys</strong>, the girl-to-boy ratio is <strong>24 : 36</strong>, which simplifies to <strong>2 : 3</strong>.</p>
+  <p>Write a ratio with a colon (<code>2 : 3</code>), as words (“2 to 3”), or as a fraction (<code>2/3</code>). The first quantity is the <strong>antecedent</strong> and the second is the <strong>consequent</strong>. Order matters: <code>2 : 3</code> is not the same as <code>3 : 2</code>.</p>
+
+  <figure class="ratio-edu-figure">
+    <svg viewBox="0 0 500 96" width="500" height="96" style="max-width:100%;height:auto" role="img" aria-labelledby="ratio-bar-title ratio-bar-desc">
+      <title id="ratio-bar-title">Bar model of the ratio 2 to 3</title>
+      <desc id="ratio-bar-desc">Five equal boxes: the first two are blue and labelled two parts, the remaining three are light grey and labelled three parts.</desc>
+      <rect x="4" y="16" width="192" height="40" rx="8" fill="#0078d4"></rect>
+      <rect x="204" y="16" width="288" height="40" rx="8" fill="#dbe4ee"></rect>
+      <line x1="100" y1="16" x2="100" y2="56" stroke="#ffffff" stroke-width="2"></line>
+      <line x1="300" y1="16" x2="300" y2="56" stroke="#ffffff" stroke-width="2"></line>
+      <line x1="396" y1="16" x2="396" y2="56" stroke="#ffffff" stroke-width="2"></line>
+      <text x="100" y="43" text-anchor="middle" fill="#ffffff" font-size="14" font-family="Segoe UI, sans-serif">A · 2 parts</text>
+      <text x="348" y="43" text-anchor="middle" fill="#0e1726" font-size="14" font-family="Segoe UI, sans-serif">B · 3 parts</text>
+      <text x="250" y="82" text-anchor="middle" fill="#616161" font-size="13" font-family="Segoe UI, sans-serif">5 equal parts in total</text>
+    </svg>
+    <figcaption>A ratio of 2 : 3 contains five equal parts: two for the first quantity and three for the second.</figcaption>
+  </figure>
+
+  <p>There are two common types. A <strong>part-to-part</strong> ratio compares one group with another (girls : boys = <code>2 : 3</code>). A <strong>part-to-whole</strong> ratio compares one group with the total (girls : class = <code>2 : 5</code>). Confusing these two is one of the most frequent ratio errors.</p>
+
+  <h3 id="how-to-calculate-ratio" class="ratio-edu-h3">How to Calculate a Ratio</h3>
+  <ol>
+    <li>Identify the two quantities and keep the same order for both.</li>
+    <li>Write them separated by a colon: <code>first : second</code>.</li>
+    <li>Make sure both numbers use the same unit (centimetres with centimetres, not centimetres with metres).</li>
+    <li>Divide both terms by their greatest common divisor (GCD) if you need the simplest form.</li>
+  </ol>
+  <p>For example, a recipe using 300 ml of milk and 200 ml of cream gives <code>300 : 200</code>. The GCD is 100, so the simplified recipe ratio is <code>3 : 2</code>.</p>
+
+  <h3 id="simplify-ratios" class="ratio-edu-h3">How to Simplify Ratios</h3>
+  <p>Simplifying means dividing every term by the same number without changing the relationship. The fastest method is Euclid’s algorithm for the GCD:</p>
+  <ol>
+    <li>Find the GCD of the terms. For 24 and 36: <code>36 = 1 × 24 + 12</code>, then <code>24 = 2 × 12 + 0</code>, so the GCD is 12.</li>
+    <li>Divide each term by the GCD: <code>24 ÷ 12 = 2</code> and <code>36 ÷ 12 = 3</code>.</li>
+    <li>Write the result: <code>24 : 36 = 2 : 3</code>.</li>
+  </ol>
+  <p>For decimals, first multiply every term by a power of 10 to remove the decimal points. <code>0.5 : 1.5</code> becomes <code>5 : 15</code> after multiplying by 10, then simplifies to <code>1 : 3</code>. Our ratio simplifier performs this step automatically using exact arithmetic. Need the GCD itself? Try the <a href="/calculators/lcm-gcd-calculator/">LCM &amp; GCD calculator</a>.</p>
+
+  <h3 id="equivalent-ratios" class="ratio-edu-h3">Equivalent Ratios Explained</h3>
+  <p>Ratios are equivalent when one can be obtained from another by multiplying or dividing <em>every</em> term by the same non-zero number. Think of equivalent fractions: <code>1/2 = 2/4 = 3/6</code>. In the same way, <code>2 : 3 = 4 : 6 = 8 : 12</code>.</p>
+  <div class="ratio-edu-table-wrap">
+    <table>
+      <caption>Equivalent ratios generated from 2 : 3</caption>
+      <thead><tr><th scope="col">Multiplier</th><th scope="col">First term</th><th scope="col">Second term</th><th scope="col">Ratio</th></tr></thead>
+      <tbody>
+        <tr><td>× 1</td><td>2</td><td>3</td><td>2 : 3</td></tr>
+        <tr><td>× 2</td><td>4</td><td>6</td><td>4 : 6</td></tr>
+        <tr><td>× 3</td><td>6</td><td>9</td><td>6 : 9</td></tr>
+        <tr><td>× 4</td><td>8</td><td>12</td><td>8 : 12</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Use the <strong>Equivalent</strong> tab above to generate a list for your own numbers, or the <strong>Advanced → Scale a ratio</strong> tool to enlarge or shrink a recipe, drawing or mixture.</p>
+
+  <h3 id="missing-values" class="ratio-edu-h3">How to Find Missing Values and Solve Proportions</h3>
+  <p>A <strong>proportion</strong> states that two ratios are equal, written <code>A : B = C : D</code>. If three values are known, cross-multiplication finds the fourth:</p>
+  <p class="ratio-edu-formula">A × D = B × C</p>
+  <p>Suppose <code>3 : 4 = 600 : D</code>. Cross-multiply to get <code>3 × D = 4 × 600 = 2,400</code>. Divide both sides by 3: <code>D = 800</code>. Check by simplifying <code>600 : 800</code> — it reduces to <code>3 : 4</code>, so the answer is correct.</p>
+  <p>The same idea works when a different value is missing. Rearrange <code>A × D = B × C</code> for the unknown, then substitute the three known numbers. Remember that a denominator (<code>B</code> or <code>D</code>) cannot be zero.</p>
+
+  <h3 id="ratio-to-percentage" class="ratio-edu-h3">Ratio-to-Percentage Conversion</h3>
+  <p>To turn a part-to-part ratio into shares of a whole, add the parts first. Each share is <code>part ÷ total parts × 100%</code>. For <code>2 : 3</code>, the total is 5 parts: <code>2/5 = 40%</code> and <code>3/5 = 60%</code>. Together they make 100%.</p>
+  <p>These shares are only meaningful when the parts are non-negative and at least one part is positive. A ratio with a negative term is still valid algebraically, but it does not describe a physical share of a whole. For general percentage questions, see the <a href="/calculators/percentage-calculator/">percentage calculator</a>.</p>
+
+  <h3 id="ratio-to-fraction" class="ratio-edu-h3">Ratio-to-Fraction Conversion</h3>
+  <p>A two-term ratio can be read as a fraction: <code>2 : 3</code> corresponds to <code>2/3</code>. When you want the fraction of the <em>whole</em> that each part represents, use the sum of the terms as the denominator:</p>
+  <ul>
+    <li>First part of <code>2 : 3</code>: <code>2 ÷ (2 + 3) = 2/5</code></li>
+    <li>Second part of <code>2 : 3</code>: <code>3 ÷ (2 + 3) = 3/5</code></li>
+  </ul>
+  <p>Notice the difference between <code>2/3</code> (the ratio expressed as a fraction) and <code>2/5</code> (the first part’s share of the whole). For fraction arithmetic and mixed numbers, use the <a href="/calculators/fraction-calculator/">fraction calculator</a>.</p>
+
+  <h3 id="ratio-formulas" class="ratio-edu-h3">Ratio Formulas</h3>
+  <div class="ratio-edu-table-wrap">
+    <table>
+      <caption>Quick reference for common ratio calculations</caption>
+      <thead><tr><th scope="col">Task</th><th scope="col">Formula</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td>Simplify</td><td><code>A ÷ GCD(A,B) : B ÷ GCD(A,B)</code></td><td>24 : 36 → 2 : 3</td></tr>
+        <tr><td>Equivalent ratio</td><td><code>(A × k) : (B × k)</code></td><td>2 : 3 × 4 → 8 : 12</td></tr>
+        <tr><td>Missing value</td><td><code>A × D = B × C</code></td><td>3 : 4 = 600 : 800</td></tr>
+        <tr><td>Compare ratios</td><td>Compare <code>A × D</code> with <code>B × C</code></td><td>4 : 6 = 10 : 15</td></tr>
+        <tr><td>Percentage share</td><td><code>part ÷ sum × 100%</code></td><td>2 : 3 → 40% : 60%</td></tr>
+        <tr><td>Divide an amount</td><td><code>amount × part ÷ sum</code></td><td>10,000 in 3 : 2 → 6,000 and 4,000</td></tr>
+        <tr><td>Scale down</td><td><code>(A ÷ k) : (B ÷ k)</code></td><td>8 : 12 ÷ 4 → 2 : 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="ratio-vs-fraction" class="ratio-edu-h3">Ratio vs Fraction vs Proportion</h3>
+  <div class="ratio-edu-table-wrap">
+    <table>
+      <caption>How the three ideas differ</caption>
+      <thead><tr><th scope="col">Concept</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td>Ratio</td><td>Compares quantities; may have two or more terms</td><td><code>12 : 18 : 30</code></td></tr>
+        <tr><td>Fraction</td><td>Shows part of a whole (or a quotient)</td><td><code>12/30</code></td></tr>
+        <tr><td>Proportion</td><td>States that two ratios are equal</td><td><code>12 : 18 = 2 : 3</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 id="real-life-ratios" class="ratio-edu-h3">Real-Life Applications</h3>
+  <ul>
+    <li><strong>Classrooms:</strong> 24 girls and 36 boys gives a girl-to-boy ratio of 2 : 3 and a girl-to-class ratio of 2 : 5.</li>
+    <li><strong>Recipes:</strong> A 2 : 1 flour-to-milk ratio doubles to 4 : 2 or triples to 6 : 3 without changing the taste.</li>
+    <li><strong>Maps:</strong> A scale of 1 : 50,000 means 1 cm on the map represents 50,000 cm (500 m) in reality.</li>
+    <li><strong>Construction:</strong> Concrete mixed 1 : 2 : 3 (cement : sand : gravel) uses 12 bags of cement with 24 bags of sand and 36 of gravel.</li>
+    <li><strong>Measurements:</strong> A 1920 × 1080 screen reduces to a 16 : 9 aspect ratio after dividing both dimensions by 120.</li>
+    <li><strong>Everyday money:</strong> Splitting a bill in a 3 : 2 ratio works exactly like dividing any amount in a ratio; try the <a href="/calculators/split-bill-calculator/">split bill calculator</a> for equal splits.</li>
+  </ul>
+
+  <h3 id="common-mistakes" class="ratio-edu-h3">Common Mistakes to Avoid</h3>
+  <ul>
+    <li><strong>Adding instead of multiplying.</strong> <code>2 : 3</code> is not equivalent to <code>3 : 4</code>; you must multiply or divide both terms by the same number.</li>
+    <li><strong>Confusing part-to-part with part-to-whole.</strong> In <code>2 : 3</code>, the first share of the total is <code>2/5</code>, not <code>2/3</code>.</li>
+    <li><strong>Mixing units.</strong> Convert 2 m and 50 cm to 200 cm : 50 cm before simplifying to 4 : 1.</li>
+    <li><strong>Dividing by zero.</strong> A ratio such as <code>5 : 0</code> can be written, but <code>5 ÷ 0</code> has no decimal value.</li>
+    <li><strong>Rounding too early.</strong> Round only the final decimal; keep exact values during the calculation to avoid drift.</li>
+    <li><strong>Ignoring signs.</strong> <code>−2 : 4</code> simplifies to <code>−1 : 2</code>; the minus sign is part of the first term.</li>
+  </ul>
+
+  <h3 id="worked-examples" class="ratio-edu-h3">Solved Examples</h3>
+
+  <h4>1. Simplify 24 : 36</h4>
+  <p>Euclid’s algorithm gives GCD(24, 36) = 12. Divide both terms: <code>24 ÷ 12 = 2</code>, <code>36 ÷ 12 = 3</code>. <strong>Answer: 2 : 3.</strong></p>
+
+  <h4>2. Simplify 100 : 250</h4>
+  <p>GCD(100, 250) = 50. <code>100 ÷ 50 = 2</code>, <code>250 ÷ 50 = 5</code>. <strong>Answer: 2 : 5.</strong></p>
+
+  <h4>3. Simplify a three-part ratio: 12 : 18 : 30</h4>
+  <p>GCD(12, 18, 30) = 6. Divide every term by 6: <code>2 : 3 : 5</code>. <strong>Answer: 2 : 3 : 5.</strong></p>
+
+  <h4>4. Simplify a four-part ratio: 10 : 20 : 30 : 40</h4>
+  <p>GCD = 10. The reduced terms are <code>1 : 2 : 3 : 4</code>. <strong>Answer: 1 : 2 : 3 : 4.</strong></p>
+
+  <h4>5. Find a missing value: 3 : 4 = 600 : D</h4>
+  <p>Cross-multiply: <code>3 × D = 4 × 600 = 2,400</code>. So <code>D = 2,400 ÷ 3 = 800</code>. <strong>Answer: 800.</strong></p>
+
+  <h4>6. Scale a ratio: 2 : 3 × 4</h4>
+  <p>Multiply each term by 4: <code>2 × 4 = 8</code> and <code>3 × 4 = 12</code>. <strong>Answer: 8 : 12</strong>, which simplifies back to 2 : 3.</p>
+
+  <h4>7. Compare ratios: 4 : 6 and 10 : 15</h4>
+  <p>Cross products: <code>4 × 15 = 60</code> and <code>6 × 10 = 60</code>. They match, so <strong>4 : 6 = 10 : 15</strong>.</p>
+
+  <h4>8. Convert 2 : 3 to percentages</h4>
+  <p>Total parts = 5. First share <code>2 ÷ 5 × 100 = 40%</code>. Second share <code>3 ÷ 5 × 100 = 60%</code>. <strong>Answer: 40% : 60%.</strong></p>
+
+  <h4>9. Divide 10,000 in the ratio 3 : 2</h4>
+  <p>Add the parts: <code>3 + 2 = 5</code>. One part is <code>10,000 ÷ 5 = 2,000</code>. Shares: <code>3 × 2,000 = 6,000</code> and <code>2 × 2,000 = 4,000</code>.</p>
+  <figure class="ratio-edu-figure">
+    <svg viewBox="0 0 500 96" width="500" height="96" style="max-width:100%;height:auto" role="img" aria-labelledby="divide-bar-title divide-bar-desc">
+      <title id="divide-bar-title">Bar model for dividing 10,000 in the ratio 3 to 2</title>
+      <desc id="divide-bar-desc">A bar of five equal blocks worth 2,000 each. The first three blocks total 6,000 and the last two total 4,000.</desc>
+      <rect x="4" y="16" width="294" height="40" rx="8" fill="#0078d4"></rect>
+      <rect x="302" y="16" width="194" height="40" rx="8" fill="#dbe4ee"></rect>
+      <line x1="102" y1="16" x2="102" y2="56" stroke="#ffffff" stroke-width="2"></line>
+      <line x1="200" y1="16" x2="200" y2="56" stroke="#ffffff" stroke-width="2"></line>
+      <line x1="399" y1="16" x2="399" y2="56" stroke="#ffffff" stroke-width="2"></line>
+      <text x="150" y="43" text-anchor="middle" fill="#ffffff" font-size="14" font-family="Segoe UI, sans-serif">3 parts = 6,000</text>
+      <text x="399" y="43" text-anchor="middle" fill="#0e1726" font-size="14" font-family="Segoe UI, sans-serif">2 parts = 4,000</text>
+      <text x="250" y="82" text-anchor="middle" fill="#616161" font-size="13" font-family="Segoe UI, sans-serif">Each part is worth 2,000</text>
+    </svg>
+    <figcaption>Dividing a total by the number of parts gives the value of one part; multiply by each ratio term to find the shares.</figcaption>
+  </figure>
+
+  <h4>10. Map scale: 1 : 50,000 over 3 cm</h4>
+  <p>Each centimetre on the map represents 50,000 cm. For 3 cm: <code>3 × 50,000 = 150,000 cm</code>. Convert to kilometres: <code>150,000 cm = 1,500 m = 1.5 km</code>. <strong>Answer: 1.5 km.</strong></p>
+
+  <h4>11. Recipe scaling: 2 : 1 for five batches</h4>
+  <p>A sauce uses flour and milk in a 2 : 1 ratio. Five batches multiply both terms by 5: <code>10 : 5</code>. If one batch uses 200 g of flour, five batches use <code>5 × 200 = 1,000 g</code> of flour and 500 g of milk.</p>
+
+  <h4>12. Decimals and negatives</h4>
+  <p><code>0.5 : 1.5</code> becomes <code>5 : 15</code> after multiplying both terms by 10, then simplifies to <code>1 : 3</code>. A signed ratio such as <code>−2 : 4</code> simplifies to <code>−1 : 2</code>; keep the minus sign with the term it belongs to.</p>
+</section>
+
+<style is:global>
+  .ratio-edu { margin-top: 40px; max-width: 100%; }
+  .ratio-edu h2, .ratio-edu h3, .ratio-edu h4 { scroll-margin-top: 88px; text-wrap: balance; }
+  .ratio-edu-h2 { font-size: 22px; font-weight: 800; color: var(--c4u-text, #0e1726); margin: 0 0 18px; }
+  .ratio-edu-h3 { font-size: 18px; font-weight: 800; color: var(--c4u-text, #0e1726); margin: 30px 0 10px; }
+  .ratio-edu h4 { font-size: 14px; font-weight: 800; color: var(--c4u-text-dark, #262626); margin: 20px 0 6px; }
+  .ratio-edu p, .ratio-edu li { font-size: 14px; line-height: 1.75; color: var(--c4u-text-muted, #616161); }
+  .ratio-edu p { margin: 0 0 12px; }
+  .ratio-edu ol, .ratio-edu ul { padding-left: 22px; margin: 0 0 14px; }
+  .ratio-edu li { margin-bottom: 6px; }
+  .ratio-edu strong { color: var(--c4u-text-dark, #262626); }
+  .ratio-edu code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.95em;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background-color: var(--c4u-formula-bg, #f1f5f9);
+    color: var(--c4u-formula-text, #0078d4);
+    overflow-wrap: anywhere;
+  }
+  html.dark .ratio-edu code { color: #79c0ff; }
+  .ratio-edu a { color: #0078d4; text-decoration: underline; text-underline-offset: 2px; }
+  html.dark .ratio-edu a { color: #79c0ff; }
+  .ratio-edu a:hover { color: #0067b8; }
+
+  .ratio-edu-toc {
+    padding: 14px 16px;
+    border: 1px solid var(--c4u-border, #e2e8f0);
+    border-radius: 10px;
+    background-color: var(--c4u-bg-card, #ffffff);
+    margin-bottom: 20px;
+  }
+  .ratio-edu-toc-title { font-weight: 800; font-size: 12px !important; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px !important; }
+  .ratio-edu-toc ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 4px 18px; margin: 0; padding-left: 18px; }
+  .ratio-edu-toc li { margin: 0; font-size: 12px; }
+
+  .ratio-edu-table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+  .ratio-edu table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 440px; }
+  .ratio-edu caption { text-align: left; font-size: 11px; font-weight: 700; color: var(--c4u-text-muted, #616161); padding-bottom: 6px; }
+  .ratio-edu th, .ratio-edu td { padding: 9px 10px; border: 1px solid var(--c4u-border, #e2e8f0); text-align: left; vertical-align: top; }
+  .ratio-edu th { background-color: var(--c4u-bg-muted, #f1f5f9); color: var(--c4u-text-dark, #262626); font-weight: 800; }
+  .ratio-edu td { color: var(--c4u-text-muted, #616161); overflow-wrap: anywhere; }
+
+  .ratio-edu-formula {
+    padding: 12px;
+    border: 1px solid var(--c4u-formula-border, #e2e8f0);
+    border-radius: 8px;
+    background-color: var(--c4u-formula-bg, #f1f5f9);
+    color: var(--c4u-formula-text, #0078d4);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .ratio-edu-figure { margin: 16px 0; padding: 10px; border: 1px solid var(--c4u-border, #e2e8f0); border-radius: 10px; background-color: var(--c4u-bg-card, #ffffff); }
+  .ratio-edu-figure svg { display: block; max-width: 100%; height: auto; }
+  .ratio-edu-figure figcaption { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--c4u-text-muted, #616161); }
+</style>

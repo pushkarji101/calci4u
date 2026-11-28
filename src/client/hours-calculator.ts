@@ -1,8 +1,7 @@
-// Client-side logic for the dual-mode Hours Calculator (Basic Hours + Hours & Pay).
+import { formatCurrency } from '../utils/currency';
 
-const CURRENCY_SYMBOLS: Record<string, string> = {
-  INR: '₹', USD: '$', GBP: '£', EUR: '€', CAD: '$', AUD: '$'
-};
+// Client-side logic for the dual-mode Hours Calculator (Basic Hours + Hours & Pay).
+// Both panels are always visible; results update live as inputs change.
 
 function toMinutes(t: string): number {
   if (!t) return 0;
@@ -29,20 +28,25 @@ function fmtDecimal(mins: number): string {
 }
 
 function money(n: number, cur: string): string {
-  try {
-    return new Intl.NumberFormat('en-IN', { style: 'currency', currency: cur, maximumFractionDigits: 2 }).format(n);
-  } catch {
-    return `${CURRENCY_SYMBOLS[cur] || cur}${Number(n).toFixed(2)}`;
-  }
+  return formatCurrency(n, cur, { maximumFractionDigits: 2 });
 }
 
-export function initHoursCalculator(_container: HTMLElement): void {
+function hourMinuteLabel(mins: number): string {
+  const m = Math.max(0, Math.round(mins));
+  const h = Math.floor(m / 60);
+  const mm = m % 60;
+  return `${h}h ${mm}m`;
+}
+
+export function initHoursCalculator(): void {
   // ---------- BASIC MODE ----------
   const bStart = document.getElementById('b-start') as HTMLInputElement;
   const bEnd = document.getElementById('b-end') as HTMLInputElement;
   const bBreak = document.getElementById('b-break') as HTMLInputElement;
   const bReset = document.getElementById('b-reset') as HTMLButtonElement;
   const bBody = document.getElementById('b-result-body') as HTMLElement;
+
+  if (!bStart || !bEnd || !bBreak || !bReset || !bBody) return;
 
   function basicCalc() {
     const gross = calcGrossMinutes(bStart.value, bEnd.value);
@@ -77,11 +81,16 @@ export function initHoursCalculator(_container: HTMLElement): void {
     `;
   }
 
-  [bStart, bEnd, bBreak].forEach(el => el.addEventListener('input', basicCalc));
-  bReset.addEventListener('click', () => { bStart.value = '09:00'; bEnd.value = '17:00'; bBreak.value = '30'; basicCalc(); });
+  [bStart, bEnd, bBreak].forEach((el) => el.addEventListener('input', basicCalc));
+  bReset.addEventListener('click', () => {
+    bStart.value = '09:00';
+    bEnd.value = '17:00';
+    bBreak.value = '30';
+    basicCalc();
+  });
   basicCalc();
 
-  // ---------- PAY MODE ----------
+  // ---------- HOURS & PAY MODE (two-column: inputs left, live results right) ----------
   const pStart = document.getElementById('p-start') as HTMLInputElement;
   const pEnd = document.getElementById('p-end') as HTMLInputElement;
   const pBreak = document.getElementById('p-break') as HTMLInputElement;
@@ -92,7 +101,18 @@ export function initHoursCalculator(_container: HTMLElement): void {
   const pOtMult = document.getElementById('p-ot-mult') as HTMLSelectElement;
   const pOtCustom = document.getElementById('p-ot-custom') as HTMLInputElement;
   const pReset = document.getElementById('p-reset') as HTMLButtonElement;
-  const pBody = document.getElementById('p-result-body') as HTMLElement;
+
+  const pTotalHours = document.getElementById('p-total-hours') as HTMLElement;
+  const pTotalHoursDecimal = document.getElementById('p-total-hours-decimal') as HTMLElement;
+  const pShiftSummary = document.getElementById('p-shift-summary') as HTMLElement;
+  const pTotalEarnings = document.getElementById('p-total-earnings') as HTMLElement;
+  const pEarningsSub = document.getElementById('p-earnings-sub') as HTMLElement;
+  const pBreakdown = document.getElementById('p-breakdown') as HTMLElement;
+
+  if (!pStart || !pEnd || !pBreak || !pBreakType || !pRate || !pCurrency || !pOtThreshold || !pOtMult || !pOtCustom || !pReset ||
+    !pTotalHours || !pTotalHoursDecimal || !pShiftSummary || !pTotalEarnings || !pEarningsSub || !pBreakdown) {
+    return;
+  }
 
   function getOtMultiplier(): number {
     if (pOtMult.value === 'custom') return Number(pOtCustom.value) || 1.5;
@@ -104,13 +124,18 @@ export function initHoursCalculator(_container: HTMLElement): void {
     payCalc();
   });
 
+  function statRow(label: string, value: string): string {
+    return `
+      <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
+        <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">${label}</span>
+        <span class="text-sm font-bold font-mono" style="color:var(--c4u-text,#0e1726)">${value}</span>
+      </div>
+    `;
+  }
+
   function payCalc() {
     const gross = calcGrossMinutes(pStart.value, pEnd.value);
     const brk = Math.max(0, Number(pBreak.value) || 0);
-    if (brk > gross) {
-      pBody.innerHTML = '<p style="color:#d97706">Break cannot be longer than the shift.</p>';
-      return;
-    }
     const isPaidBreak = pBreakType.value === 'paid';
     const unpaidBreak = isPaidBreak ? 0 : brk;
     const paidBreak = isPaidBreak ? brk : 0;
@@ -135,86 +160,50 @@ export function initHoursCalculator(_container: HTMLElement): void {
     const overtimeEarnings = hasRate ? overtimeHours * rate * mult : 0;
     const totalEarnings = regularEarnings + overtimeEarnings;
 
-    const overtimeRows = overtimeHours > 0 ? `
-      <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
-        <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Overtime Hours</span>
-        <span class="text-sm font-bold font-mono" style="color:var(--c4u-text,#0e1726)">${overtimeHours.toFixed(2)} h</span>
-      </div>
-      <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
-        <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Overtime Earnings</span>
-        <span class="text-sm font-bold font-mono" style="color:var(--c4u-text,#0e1726)">${hasRate ? money(overtimeEarnings, cur) : '—'}</span>
-      </div>
-    ` : '';
+    // Primary large results
+    pTotalHours.textContent = hourMinuteLabel(paidHoursMin);
+    pTotalHoursDecimal.textContent = `${fmtDecimal(paidHoursMin)} hours`;
+    pShiftSummary.textContent = `${pStart.value} to ${pEnd.value} • ${brk} minute${brk !== 1 ? 's' : ''} ${isPaidBreak ? 'paid break' : 'unpaid break'}`;
+    pTotalEarnings.textContent = hasRate ? money(totalEarnings, cur) : '—';
+    pEarningsSub.textContent = hasRate
+      ? `${paidHours.toFixed(2)} payable hours × ${money(rate, cur)}/hr${overtimeHours > 0 ? ` • ${overtimeHours.toFixed(2)}h overtime at ${mult}x` : ''}`
+      : 'Enter an hourly rate to see earnings';
 
-    pBody.innerHTML = `
-      <div class="space-y-3">
-        <div class="p-5 sm:p-6 rounded-[12px] border text-center transition-colors" style="background:linear-gradient(135deg,var(--c4u-info-box,rgba(239,246,255,0.70)),var(--c4u-bg-card,#fff));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
-          <span class="text-[10px] font-bold uppercase tracking-wider block mb-1" style="color:var(--c4u-text-muted,#616161)">Total Estimated Earnings</span>
-          <span class="text-4xl sm:text-5xl font-extrabold text-[#0078d4] block font-mono tracking-tight">${hasRate ? money(totalEarnings, cur) : '—'}</span>
-          <span class="text-xs mt-1 block" style="color:var(--c4u-text-muted,#616161)">${fmtHM(paidHoursMin)} paid hours × ${money(rate, cur)}/hr${overtimeHours > 0 ? ` • ${overtimeHours.toFixed(2)}h overtime at ${mult}x` : ''}</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
-          <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
-            <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Total Time at Work</span>
-            <span class="text-sm font-bold font-mono" style="color:var(--c4u-text,#0e1726)">${fmtHM(gross)}</span>
-          </div>
-          <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
-            <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Paid Working Hours</span>
-            <span class="text-sm font-bold font-mono" style="color:var(--c4u-text,#0e1726)">${fmtHM(paidHoursMin)}</span>
-          </div>
-          <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
-            <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Unpaid Break</span>
-            <span class="text-sm font-bold font-mono" style="color:var(--c4u-text,#0e1726)">${unpaidBreak} minutes</span>
-          </div>
-          <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
-            <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Paid Break</span>
-            <span class="text-sm font-bold font-mono" style="color:var(--c4u-text,#0e1726)">${paidBreak} minutes</span>
-          </div>
-          ${hasRate ? `
-          <div class="p-3 rounded-[8px] border flex items-center gap-2" style="background-color:var(--c4u-bg-muted,#f1f5f9);border-color:var(--c4u-border-muted,#f1f5f9)">
-            <span class="text-[10px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Regular Earnings</span>
-            <span class="text-sm font-bold font-mono" style="color:var(--c4u-text,#0e1726)">${money(regularEarnings, cur)}</span>
-          </div>
-          ` : ''}
-          ${overtimeRows}
-        </div>
-        <p class="text-[10px] sm:text-[11px] mt-2" style="color:var(--c4u-text-faint,#9ca3af)">Results are estimates only. Not an official payroll determination.</p>
-      </div>
-    `;
+    // Breakdown grid
+    const rows: string[] = [
+      statRow('Total Time at Work', fmtHM(gross)),
+      statRow('Payable Working Hours', hourMinuteLabel(paidHoursMin)),
+      statRow('Unpaid Break', `${unpaidBreak} minutes`),
+      statRow('Paid Break', `${paidBreak} minutes`)
+    ];
+
+    if (hasRate) {
+      rows.push(statRow('Regular Earnings', money(regularEarnings, cur)));
+    }
+
+    if (overtimeHours > 0) {
+      rows.push(statRow('Overtime Hours', `${overtimeHours.toFixed(2)} h`));
+      rows.push(statRow('Overtime Earnings', hasRate ? money(overtimeEarnings, cur) : '—'));
+    }
+
+    pBreakdown.innerHTML = rows.join('');
   }
 
-  [pStart, pEnd, pBreak, pBreakType, pRate, pCurrency, pOtThreshold, pOtMult, pOtCustom].forEach(el => el.addEventListener('input', payCalc));
-  [pStart, pEnd, pBreak, pBreakType, pRate, pCurrency, pOtThreshold, pOtMult, pOtCustom].forEach(el => el.addEventListener('change', payCalc));
+  const payInputs = [pStart, pEnd, pBreak, pBreakType, pRate, pCurrency, pOtThreshold, pOtMult, pOtCustom];
+  payInputs.forEach((el) => el.addEventListener('input', payCalc));
+  payInputs.forEach((el) => el.addEventListener('change', payCalc));
   pReset.addEventListener('click', () => {
-    pStart.value = '09:00'; pEnd.value = '17:00'; pBreak.value = '30'; pBreakType.value = 'paid';
-    pRate.value = '200'; pCurrency.value = 'INR'; pOtThreshold.value = '8'; pOtMult.value = '1.5'; pOtCustom.value = '1.5'; pOtCustom.classList.add('hidden');
+    pStart.value = '09:00';
+    pEnd.value = '17:00';
+    pBreak.value = '30';
+    pBreakType.value = 'paid';
+    pRate.value = '200';
+    pCurrency.value = 'INR';
+    pOtThreshold.value = '8';
+    pOtMult.value = '1.5';
+    pOtCustom.value = '1.5';
+    pOtCustom.classList.add('hidden');
     payCalc();
   });
   payCalc();
-
-  // ---------- TABS ----------
-  const tabBasic = document.getElementById('tab-basic') as HTMLButtonElement;
-  const tabPay = document.getElementById('tab-pay') as HTMLButtonElement;
-  const panelBasic = document.getElementById('panel-basic') as HTMLElement;
-  const panelPay = document.getElementById('panel-pay') as HTMLElement;
-  const resultBasic = document.getElementById('b-result') as HTMLElement;
-  const resultPay = document.getElementById('p-result') as HTMLElement;
-
-  function activate(mode: 'basic' | 'pay') {
-    if (mode === 'basic') {
-      tabBasic.style.backgroundColor = '#0078d4'; tabBasic.style.color = '#ffffff';
-      tabPay.style.backgroundColor = 'var(--c4u-bg-muted,#f1f5f9)'; tabPay.style.color = 'var(--c4u-text,#0e1726)';
-      tabBasic.setAttribute('aria-selected', 'true'); tabPay.setAttribute('aria-selected', 'false');
-      panelBasic.hidden = false; panelPay.hidden = true;
-      resultBasic.hidden = false; resultPay.hidden = true;
-    } else {
-      tabPay.style.backgroundColor = '#0078d4'; tabPay.style.color = '#ffffff';
-      tabBasic.style.backgroundColor = 'var(--c4u-bg-muted,#f1f5f9)'; tabBasic.style.color = 'var(--c4u-text,#0e1726)';
-      tabPay.setAttribute('aria-selected', 'true'); tabBasic.setAttribute('aria-selected', 'false');
-      panelPay.hidden = false; panelBasic.hidden = true;
-      resultPay.hidden = false; resultBasic.hidden = true;
-    }
-  }
-  tabBasic.addEventListener('click', () => activate('basic'));
-  tabPay.addEventListener('click', () => activate('pay'));
 }

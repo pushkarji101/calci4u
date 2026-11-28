@@ -1,5 +1,6 @@
 import { executeCalculator } from '../utils/calculations';
 import { classifyBmi, BMI_SCALE_MIN, BMI_SCALE_MAX } from '../utils/bmi';
+import { CURRENCIES, detectUserCurrency, formatAmountInput, parseAmountInput } from '../utils/currency';
 
 type FormField = HTMLInputElement | HTMLSelectElement;
 
@@ -26,6 +27,8 @@ export function getFieldValidationMessage(field: FormField, label: string): stri
   if (validity.stepMismatch) return `${label} must be in steps of ${step} from ${min}.`;
   return `Enter a valid value for ${label.toLowerCase()}.`;
 }
+
+const CURRENCY_KEY = 'c4u-currency';
 
 export function initCalculator(container: HTMLElement): void {
   const slug = container.dataset.slug ?? '';
@@ -57,6 +60,97 @@ export function initCalculator(container: HTMLElement): void {
   fields.forEach((field) => {
     const label = form.querySelector<HTMLLabelElement>(`label[for="${field.id}"]`);
     fieldLabels.set(field, label?.textContent?.trim() || field.name);
+  });
+
+  /* ---------------- Shared currency system (all finance calculators) -------- */
+
+  const currencySelect = form.querySelector<HTMLSelectElement>('[name="currency"]');
+  const unitElements = form.querySelectorAll<HTMLElement>('.currency-unit');
+  const currencyInputs = Array.from(
+    form.querySelectorAll<HTMLInputElement>('[data-currency-input="true"]')
+  );
+
+  // The currency the amount fields are currently grouped in. Kept in sync with
+  // the selector so a change can re-group existing values without misreading
+  // the old locale's separators.
+  let activeCurrency = currencySelect?.value || 'INR';
+
+  const currentCurrency = (): string => currencySelect?.value || activeCurrency;
+
+  const isCurrencyInput = (field: FormField): field is HTMLInputElement =>
+    field instanceof HTMLInputElement && field.dataset.currencyInput === 'true';
+
+  function updateCurrencyUnits(): void {
+    if (!currencySelect) return;
+    const selectedOption = currencySelect.options[currencySelect.selectedIndex];
+    const symbolMatch = selectedOption?.text.match(/\(([^)]+)\)/);
+    const symbol = symbolMatch?.[1] || '₹';
+    unitElements.forEach((el) => {
+      el.textContent = symbol;
+    });
+  }
+
+  /** Re-render every amount field with the active currency's grouping. */
+  function formatAllCurrencyInputs(): void {
+    const code = currentCurrency();
+    currencyInputs.forEach((input) => {
+      const value = parseAmountInput(input.value, code);
+      input.value = formatAmountInput(String(value), code);
+    });
+  }
+
+  /**
+   * Live-group the value being typed while keeping the caret after the same
+   * number of digits, so inserting separators never jumps the cursor.
+   */
+  function formatCurrencyInputLive(input: HTMLInputElement): void {
+    const code = currentCurrency();
+    const raw = input.value;
+    const caret = input.selectionStart ?? raw.length;
+    const digitsBefore = raw.slice(0, caret).replace(/\D/g, '').length;
+
+    const formatted = formatAmountInput(raw, code);
+    if (formatted !== raw) input.value = formatted;
+
+    let pos = 0;
+    let seen = 0;
+    while (pos < formatted.length && seen < digitsBefore) {
+      if (/\d/.test(formatted.charAt(pos))) seen++;
+      pos++;
+    }
+    try {
+      input.setSelectionRange(pos, pos);
+    } catch {}
+  }
+
+  /**
+   * Currency fields are text inputs, so native min/max validation does not
+   * apply. Returns null when the field is not a currency input so the generic
+   * validator can handle it.
+   */
+  function getCurrencyFieldMessage(field: FormField): string | null {
+    if (!isCurrencyInput(field)) return null;
+
+    const label = fieldLabels.get(field) ?? field.name;
+    const raw = field.value.trim();
+    if (raw === '') return `${label} is required.`;
+    if (!/\d/.test(raw)) return `Enter a valid amount for ${label.toLowerCase()}.`;
+
+    const value = parseAmountInput(raw, currentCurrency());
+    const min = field.dataset.min ? Number(field.dataset.min) : NaN;
+    const max = field.dataset.max ? Number(field.dataset.max) : NaN;
+    if (Number.isFinite(min) && value < min) return `${label} must be at least ${min}.`;
+    if (Number.isFinite(max) && value > max) return `${label} must be no more than ${max}.`;
+
+    return '';
+  }
+
+  const fieldMessage = (field: FormField): string =>
+    getCurrencyFieldMessage(field) ??
+    getFieldValidationMessage(field, fieldLabels.get(field) ?? field.name);
+
+  currencyInputs.forEach((input) => {
+    input.addEventListener('input', () => formatCurrencyInputLive(input));
   });
 
   function renderBmiIndicator(bmi: number | null, valid: boolean): void {
@@ -137,7 +231,7 @@ export function initCalculator(container: HTMLElement): void {
   function validateForm(): boolean {
     let valid = true;
     fields.forEach((field) => {
-      const message = getFieldValidationMessage(field, fieldLabels.get(field) ?? field.name);
+      const message = fieldMessage(field);
       setFieldError(field, message);
       if (message) valid = false;
     });
@@ -159,6 +253,12 @@ export function initCalculator(container: HTMLElement): void {
     const values: Record<string, any> = {};
     formData.forEach((val, key) => {
       values[key] = val;
+    });
+
+    // Grouped text inputs must be converted back to numbers before calculating.
+    const code = currentCurrency();
+    currencyInputs.forEach((input) => {
+      values[input.name] = parseAmountInput(input.value, code);
     });
 
     const res = executeCalculator(slug, values);
@@ -224,14 +324,12 @@ export function initCalculator(container: HTMLElement): void {
 
   form.addEventListener('input', update);
   form.addEventListener('change', update);
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!validateForm()) {
       showInvalidState();
-      const firstInvalid = fields.find(
-        (field) => !field.checkValidity() || (field.type === 'text' && field.value.trim() === '')
-      );
-      firstInvalid?.focus();
+      fields.find((field) => fieldMessage(field) !== '')?.focus();
       return;
     }
     calculate();
@@ -239,7 +337,10 @@ export function initCalculator(container: HTMLElement): void {
 
   resetBtn?.addEventListener('click', () => {
     form.reset();
-    setTimeout(update, 20);
+    setTimeout(() => {
+      formatAllCurrencyInputs();
+      update();
+    }, 20);
   });
 
   copyBtn?.addEventListener('click', async () => {
@@ -256,5 +357,44 @@ export function initCalculator(container: HTMLElement): void {
     }
   });
 
+  // Currency persistence + locale suggestion (all finance calculators). A saved
+  // choice always wins, and an explicit user selection is never overridden.
+  if (currencySelect) {
+    const isValidCode = (code: string | null): code is string =>
+      !!code && CURRENCIES.some((c) => c.code === code);
+
+    let preferred: string | null = null;
+    try {
+      preferred = localStorage.getItem(CURRENCY_KEY);
+    } catch {}
+
+    if (!isValidCode(preferred)) {
+      preferred = detectUserCurrency().code;
+    }
+
+    if (isValidCode(preferred) && preferred !== currencySelect.value) {
+      currencySelect.value = preferred;
+    }
+
+    activeCurrency = currencySelect.value;
+
+    currencySelect.addEventListener('change', () => {
+      const nextCode = currencySelect.value;
+      // Re-group existing amounts from the previous locale into the new one.
+      currencyInputs.forEach((input) => {
+        const value = parseAmountInput(input.value, activeCurrency);
+        input.value = formatAmountInput(String(value), nextCode);
+      });
+      activeCurrency = nextCode;
+      try {
+        localStorage.setItem(CURRENCY_KEY, nextCode);
+      } catch {}
+      updateCurrencyUnits();
+    });
+
+    updateCurrencyUnits();
+  }
+
+  formatAllCurrencyInputs();
   update();
 }
