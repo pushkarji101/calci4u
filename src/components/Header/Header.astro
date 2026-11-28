@@ -1,6 +1,5 @@
 ---
 import { calculators } from '../../data/calculators';
-import { categories } from '../../data/categories';
 
 interface Props {
   currentPath?: string;
@@ -17,12 +16,12 @@ const { currentPath = '/' } = Astro.props;
 const navLinks: NavLink[] = [
   { href: '/', label: 'Home', active: currentPath === '/' },
   { href: '/calculators/', label: 'Calculators', active: currentPath.startsWith('/calculators') },
-  { href: '/categories/', label: 'Categories', active: currentPath.startsWith('/categories') },
   {
     href: '/unit-converter/',
-    label: 'Unit Converter',
+    label: 'Unit Converters',
     active: currentPath.startsWith('/unit-converter')
-  }
+  },
+  { href: '/about/', label: 'About', active: currentPath.startsWith('/about') }
 ];
 
 const navLinkBaseClass =
@@ -43,12 +42,7 @@ function navLinkStyle(active: boolean) {
     : 'color:var(--c4u-text-muted,#616161)';
 }
 
-const categoryLinks = categories.map(cat => ({
-  href: `/categories/${cat.slug}/`,
-  label: cat.shortTitle,
-  icon: cat.icon,
-  active: currentPath.startsWith(`/categories/${cat.slug}`)
-}));
+
 ---
 
 <header class="c4u-header sticky top-0 z-50 backdrop-blur-md border-b shadow-[0_1px_2px_rgba(14,23,38,0.04)]" style="background-color:var(--c4u-nav-bg,rgba(255,255,255,0.90));border-color:var(--c4u-nav-border,rgba(226,232,240,0.80))">
@@ -209,29 +203,7 @@ const categoryLinks = categories.map(cat => ({
         ))}
       </div>
 
-      <!-- Category Links -->
-      <div class="space-y-2">
-        <h2 class="px-4 text-xs font-semibold tracking-wider uppercase" style="color:var(--c4u-text-muted,#616161)">Categories</h2>
-        <div class="space-y-1">
-          {categoryLinks.map((link) => (
-            <a
-              href={link.href}
-              class={`flex items-center gap-3 px-4 py-3 text-[15px] rounded-[8px] transition-colors duration-200 ${
-                link.active
-                  ? 'bg-blue-50 text-[#0078d4] font-semibold'
-                  : 'font-medium'
-              }`}
-              style={link.active
-                ? 'background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)'
-                : 'color:var(--c4u-text-muted,#616161)'}
-              aria-current={link.active ? 'page' : undefined}
-            >
-              <span class="text-lg" aria-hidden="true">{link.icon}</span>
-              <span>{link.label}</span>
-            </a>
-          ))}
-        </div>
-      </div>
+
 
       <!-- CTA Button -->
       <div class="pt-2">

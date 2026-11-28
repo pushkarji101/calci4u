@@ -16,7 +16,8 @@ const description = shortDescription ?? category.description;
 
 <a
   href={`/categories/${category.slug}/`}
-  class="c4u-card-borderless group block rounded-xl p-5 sm:p-6 hover:-translate-y-0.5"
+  class="group block rounded-xl border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#0078d4]/40 dark:hover:border-[#58a6ff]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+  style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
 >
   <div class="flex items-start gap-3 mb-3">
     <div
@@ -34,7 +35,7 @@ const description = shortDescription ?? category.description;
       </span>
     </div>
   </div>
-  <p class={`text-[13px] leading-relaxed line-clamp-1 ${hideCta ? '' : 'mb-4'}`} style="color:var(--c4u-text-muted,#616161)">
+  <p class={`text-[13px] leading-relaxed line-clamp-2 ${hideCta ? '' : 'mb-4'}`} style="color:var(--c4u-text-muted,#616161)">
     {description}
   </p>
   {!hideCta && (

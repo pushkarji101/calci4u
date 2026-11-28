@@ -1,6 +1,5 @@
 ---
 import { categories } from '../../data/categories';
-import { calculators } from '../../data/calculators';
 
 interface Props {
   placeholder?: string;
@@ -8,7 +7,7 @@ interface Props {
 }
 
 const {
-  placeholder = `Search ${calculators.length}+ calculators (e.g. EMI, BMI, Age, Tax, Tip, Percentage)...`,
+  placeholder = 'Search calculators...',
   size = 'large'
 } = Astro.props;
 ---
@@ -16,20 +15,36 @@ const {
 <div class="relative w-full sm:max-w-3xl mx-auto" id="calci-search-container" role="search">
   <!-- Search Form -->
   <div class="c4u-search-wrap relative flex items-center shadow-[0_2px_10px_rgba(14,23,38,0.06)] hover:shadow-[0_4px_16px_rgba(14,23,38,0.09)] transition-shadow duration-200 rounded-[50px] border focus-within:border-[#0078d4] focus-within:ring-2 focus-within:ring-[#0078d4]/20" style="background-color:var(--c4u-search-bg,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
-    <!-- Category dropdown pill (hidden on mobile, shown on sm+) -->
-    <div class="hidden sm:flex items-center pl-4 pr-2 border-r" style="border-color:var(--c4u-border,#e2e8f0)">
-      <select
-        id="search-category-filter"
-        class={`bg-transparent font-semibold focus:outline-none cursor-pointer pr-2 ${size === 'large' ? 'text-[12px] py-[14px]' : 'text-xs py-3'}`}
-        style="color:var(--c4u-text,#0e1726);min-height:40px"
-        aria-label="Filter search by category"
-      >
-        <option value="all">All Categories</option>
-        {categories.map(cat => (
-          <option value={cat.name}>{cat.shortTitle}</option>
-        ))}
-      </select>
-    </div>
+      <!-- Mobile category filter -->
+      <div class="sm:hidden flex items-center pl-3 pr-1 border-r" style="border-color:var(--c4u-border,#e2e8f0)">
+        <label class="sr-only" for="search-category-filter-mobile">Filter by category</label>
+        <select
+          id="search-category-filter-mobile"
+          class="bg-transparent text-xs font-semibold focus:outline-none cursor-pointer pr-1 min-h-[40px]"
+          style="color:var(--c4u-text,#0e1726)"
+          aria-label="Filter search by category"
+        >
+          <option value="all">All</option>
+          {categories.map(cat => (
+            <option value={cat.name}>{cat.shortTitle}</option>
+          ))}
+        </select>
+      </div>
+      <!-- Category dropdown pill (hidden on mobile, shown on sm+) -->
+      <div class="hidden sm:flex items-center pl-4 pr-2 border-r" style="border-color:var(--c4u-border,#e2e8f0)">
+        <label class="sr-only" for="search-category-filter">Filter by category</label>
+        <select
+          id="search-category-filter"
+          class={`bg-transparent font-semibold focus:outline-none cursor-pointer pr-2 ${size === 'large' ? 'text-[12px] py-[14px]' : 'text-xs py-3'}`}
+          style="color:var(--c4u-text,#0e1726);min-height:40px"
+          aria-label="Filter search by category"
+        >
+          <option value="all">All Categories</option>
+          {categories.map(cat => (
+            <option value={cat.name}>{cat.shortTitle}</option>
+          ))}
+        </select>
+      </div>
 
     <!-- Search Input Icon -->
     <div class="pl-4 flex items-center pointer-events-none" style="color:var(--c4u-text-muted,#616161)">
@@ -63,33 +78,44 @@ const {
     </button>
   </div>
 
-  <!-- Live Dropdown Results -->
-  <div 
-    id="search-results-dropdown"
-    class="c4u-search-dropdown hidden absolute top-full left-0 right-0 mt-2 rounded-[12px] border shadow-xl overflow-hidden z-50 max-h-[400px] overflow-y-auto w-full"
-    style="background-color:var(--c4u-search-bg,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
-    role="listbox"
-    aria-label="Search results"
-  >
-    <div id="search-results-list"></div>
-    <div class="c4u-search-hint p-2.5 text-center text-xs flex justify-between items-center px-4" style="background-color:var(--c4u-bg-muted,#f8fafc);color:var(--c4u-text-muted,#616161)">
-      <span>Use <kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono border" style="background-color:var(--c4u-kbd-bg,#ffffff);border-color:var(--c4u-kbd-border,#d1d5db)">↑</kbd> <kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono border" style="background-color:var(--c4u-kbd-bg,#ffffff);border-color:var(--c4u-kbd-border,#d1d5db)">↓</kbd> to navigate</span>
-      <span class="font-medium text-[#0078d4]">Instant Discovery</span>
+    <!-- Live Dropdown Results -->
+    <div 
+      id="search-results-dropdown"
+      class="c4u-search-dropdown hidden absolute top-full left-0 right-0 mt-2 rounded-[12px] border shadow-xl overflow-hidden z-50 max-h-[400px] overflow-y-auto w-full"
+      style="background-color:var(--c4u-search-bg,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
+      role="listbox"
+      aria-label="Search results"
+    >
+      <div id="search-results-list"></div>
+      <div id="search-results-empty" class="hidden p-4 text-sm" style="color:var(--c4u-text-muted,#616161)">
+        No calculators found. Try a different keyword or browse categories below.
+      </div>
+      <div class="c4u-search-hint p-2.5 text-center text-xs flex justify-between items-center px-4" style="background-color:var(--c4u-bg-muted,#f8fafc);color:var(--c4u-text-muted,#616161)">
+        <span>Use <kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono border" style="background-color:var(--c4u-kbd-bg,#ffffff);border-color:var(--c4u-kbd-border,#d1d5db)">↑</kbd> <kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono border" style="background-color:var(--c4u-kbd-bg,#ffffff);border-color:var(--c4u-kbd-border,#d1d5db)">↓</kbd> to navigate</span>
+        <span class="font-medium text-[#0078d4]">Enter to open</span>
+      </div>
     </div>
-  </div>
 </div>
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('calci-global-search');
     const categoryFilter = document.getElementById('search-category-filter');
+    const categoryFilterMobile = document.getElementById('search-category-filter-mobile');
     const resultsDropdown = document.getElementById('search-results-dropdown');
     const resultsList = document.getElementById('search-results-list');
+    const emptyState = document.getElementById('search-results-empty');
     const searchContainer = document.getElementById('calci-search-container');
+    const submitBtn = document.getElementById('search-submit-btn');
     let selectedIndex = -1;
     let searchIndex = [];
     let indexLoaded = false;
     let indexPromise = null;
+
+    function activeCategory() {
+      if (window.matchMedia('(min-width: 640px)').matches) return categoryFilter?.value || 'all';
+      return categoryFilterMobile?.value || categoryFilter?.value || 'all';
+    }
 
     function loadSearchIndex() {
       if (indexLoaded) return Promise.resolve();
@@ -123,6 +149,8 @@ const {
       if (!query || query.trim().length === 0) {
         resultsDropdown.classList.add('hidden');
         searchInput.setAttribute('aria-expanded', 'false');
+        if (emptyState) emptyState.classList.add('hidden');
+        resultsList.replaceChildren();
         return;
       }
 
@@ -131,28 +159,20 @@ const {
         const matchesCategory = category === 'all' || !category || item.category.toLowerCase().includes(category.toLowerCase());
         const matchesQuery = item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
         return matchesCategory && matchesQuery;
-      }).slice(0, 7);
+      }).slice(0, 8);
 
       if (filtered.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'p-4 text-center text-xs text-gray-500';
-        empty.append(
-          document.createTextNode('No calculators found for "'),
-          createSpan('font-semibold text-gray-700', query),
-          document.createTextNode('". Try another term like ')
-        );
-        ['EMI', 'BMI', 'Percentage'].forEach((term, idx) => {
-          if (idx > 0) empty.append(document.createTextNode(', '));
-          const em = document.createElement('em');
-          em.textContent = term;
-          empty.append(em);
-        });
-        empty.append(document.createTextNode('.'));
-        resultsList.replaceChildren(empty);
+        resultsList.replaceChildren();
+        if (emptyState) {
+          emptyState.textContent = `No calculators found for "${query}". Try a different keyword or browse categories below.`;
+          emptyState.classList.remove('hidden');
+        }
         resultsDropdown.classList.remove('hidden');
         searchInput.setAttribute('aria-expanded', 'true');
         return;
       }
+
+      if (emptyState) emptyState.classList.add('hidden');
 
       const resultNodes = filtered.map((item, idx) => {
         const link = document.createElement('a');
@@ -194,13 +214,27 @@ const {
     searchInput?.addEventListener('input', async (e) => {
       selectedIndex = -1;
       await loadSearchIndex();
-      renderResults(e.target.value, categoryFilter?.value);
+      renderResults(e.target.value, activeCategory());
     });
 
     categoryFilter?.addEventListener('change', async () => {
+      if (categoryFilterMobile) categoryFilterMobile.value = categoryFilter.value;
       selectedIndex = -1;
       await loadSearchIndex();
-      renderResults(searchInput.value, categoryFilter.value);
+      renderResults(searchInput.value, activeCategory());
+    });
+    categoryFilterMobile?.addEventListener('change', async () => {
+      if (categoryFilter) categoryFilter.value = categoryFilterMobile.value;
+      selectedIndex = -1;
+      await loadSearchIndex();
+      renderResults(searchInput.value, activeCategory());
+    });
+
+    submitBtn?.addEventListener('click', async () => {
+      await loadSearchIndex();
+      const items = resultsList.querySelectorAll('.search-result-item');
+      if (items[0]) items[0].click();
+      else searchInput?.focus();
     });
 
     // Keyboard navigation

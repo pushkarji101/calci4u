@@ -29,7 +29,8 @@ const displayDescription = description ?? calculator.shortDescription;
 
 <a
   href={calculator.urlPath ?? `/calculators/${calculator.slug}/`}
-  class="c4u-card-borderless group relative block rounded-xl p-4 sm:p-5 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+  class="group relative block rounded-xl border p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#0078d4]/40 dark:hover:border-[#58a6ff]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+  style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
   title={calculator.title}
 >
   <div class="flex items-start gap-3 mb-2">

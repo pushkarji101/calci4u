@@ -7,615 +7,182 @@ import FAQ from '../components/FAQ/FAQ.astro';
 import Icon from '../components/Icon/Icon.astro';
 import { categories } from '../data/categories';
 import { calculators } from '../data/calculators';
-import { getCalculatorIcon } from '../utils/icons';
 import { unitCategories } from '../data/units/units';
-import {
-  getPopularCalculators,
-  getRecommendedCalculators,
-  getRecentlyAddedCalculators
-} from '../data/calculators';
 
-const popularCalculators = getPopularCalculators();
-const recommendedCalculators = getRecommendedCalculators();
-const recentlyAddedCalculators = getRecentlyAddedCalculators();
-const recentCalcMap = calculators.map((c) => ({ slug: c.slug, title: c.title, icon: getCalculatorIcon(c.slug) }));
-const recentCalcMapJson = JSON.stringify(recentCalcMap).replace(/</g, '\\u003c');
-
-const categoryShortDescriptions: Record<string, string> = {
-  'finance': 'Calculate EMIs, loans, savings, taxes, and investments.',
-  'age-date': 'Calculate age, date differences, and important days.',
-  'health-fitness': 'Estimate BMI, calories, BMR, and fitness metrics.',
-  'mathematics': 'Solve percentages, fractions, ratios, and roots.',
-  'business': 'Calculate GST, margins, markup, and business returns.',
-  'education': 'Calculate grades, CGPA, percentages, and exam scores.',
-  'conversions': 'Convert length, weight, temperature, speed, and more.',
-  'everyday-life': 'Split bills, estimate tips, fuel, and daily expenses.',
-  'precious-metals': 'Estimate gold and silver value, making charges, and GST.',
-  'competitive-exams': 'Estimate JEE, NEET, and UPSC practice scores.'
-};
-
-const unitConverterDescriptions: Record<string, string> = {
-  'length': 'Convert meters, feet, inches, and kilometers.',
-  'weight': 'Convert kilograms, pounds, grams, and ounces.',
-  'temperature': 'Convert Celsius, Fahrenheit, and Kelvin.',
-  'area': 'Convert square meters, feet, acres, and hectares.',
-  'volume': 'Convert liters, gallons, and milliliters.',
-  'speed': 'Convert km/h, mph, and meters per second.',
-  'time': 'Convert seconds, minutes, hours, and days.',
-  'data-storage': 'Convert KB, MB, GB, and TB.'
-};
-
-const unitConverterIcons: Record<string, string> = {
-  'length': 'ruler',
-  'weight': 'scale',
-  'temperature': 'thermometer',
-  'data-storage': 'database',
-  'speed': 'gauge',
-  'area': 'box',
-  'volume': 'droplet',
-  'time': 'clock'
-};
-
-// Homepage calculator directory — four simple, crawlable categories.
-// Every calculator and unit converter is rendered as a real <a href> in the
-// homepage HTML so search engines can discover each internal page.
-const calculatorDirectoryGroups = [
-  {
-    id: 'financial',
-    title: 'Financial Calculators',
-    icon: 'wallet',
-    categoryIds: ['finance', 'business', 'precious-metals']
-  },
-  {
-    id: 'health',
-    title: 'Health & Fitness Calculators',
-    icon: 'heart-pulse',
-    categoryIds: ['health-fitness']
-  },
-  {
-    id: 'math',
-    title: 'Math Calculators',
-    icon: 'sigma',
-    categoryIds: ['mathematics', 'education']
-  },
-  {
-    id: 'other',
-    title: 'Other Calculators & Unit Converters',
-    icon: 'repeat',
-    categoryIds: ['age-date', 'everyday-life', 'competitive-exams', 'conversions']
-  }
+const popularSlugs = [
+  'emi-calculator',
+  'percentage-calculator',
+  'bmi-calculator',
+  'age-calculator',
+  'compound-interest-calculator',
+  'loan-calculator',
+  'investment-calculator',
+  'date-difference-calculator',
+  'ratio-calculator',
+  'fraction-calculator',
+  'hours-calculator',
+  'cgpa-calculator',
 ];
 
-const calculatorDirectory = calculatorDirectoryGroups.map((group) => ({
+const popularCalculators = popularSlugs
+  .map((slug) => calculators.find((c) => c.slug === slug))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const categoryShortDescriptions: Record<string, string> = {
+  finance: 'Loans, EMI, interest, taxes, and investments.',
+  'age-date': 'Age, date differences, and working days.',
+  'health-fitness': 'BMI, calories, BMR, and wellness metrics.',
+  mathematics: 'Percentages, fractions, ratios, and averages.',
+  business: 'GST, margins, ROI, and break-even tools.',
+  education: 'Grades, CGPA, and exam score calculators.',
+  conversions: 'Length, weight, temperature, and unit conversions.',
+  'everyday-life': 'Tips, bills, fuel, and daily utilities.',
+  'precious-metals': 'Gold, silver, rates, and making charges.',
+  'competitive-exams': 'JEE, NEET, and UPSC score estimators.',
+};
+
+const directoryGroups = [
+  { id: 'finance', title: 'Finance', icon: 'wallet', categoryIds: ['finance', 'business', 'precious-metals'] },
+  { id: 'health', title: 'Health & Math', icon: 'heart-pulse', categoryIds: ['health-fitness', 'mathematics', 'education'] },
+  { id: 'everyday', title: 'Date, Everyday & Exams', icon: 'calendar', categoryIds: ['age-date', 'everyday-life', 'competitive-exams'] },
+  { id: 'conversions', title: 'Conversions', icon: 'repeat', categoryIds: ['conversions'] },
+];
+
+const calculatorDirectory = directoryGroups.map((group) => ({
   ...group,
   links: calculators
     .filter((calc) => group.categoryIds.includes(calc.categoryId))
-    .map((calc) => ({ title: calc.title, href: calc.urlPath ?? `/calculators/${calc.slug}/` }))
+    .map((calc) => ({ title: calc.title, href: calc.urlPath ?? `/calculators/${calc.slug}/` })),
 }));
-
-const directoryUnitConverterLinks = unitCategories.map((cat) => ({
-  title: cat.name,
-  href: `/unit-converter/${cat.key}/`
-}));
-
-const conciseCalculatorDescriptions: Record<string, string> = {
-  'emi-calculator': 'Calculate monthly loan EMIs, total interest, and repayment schedules.',
-  'loan-calculator': 'Compute loan repayment costs, interest overhead, and amortization.',
-  'compound-interest-calculator': 'Forecast wealth growth with compound interest and periodic deposits.',
-  'investment-calculator': 'Estimate returns on monthly SIPs and systematic investments.',
-  'age-calculator': 'Calculate exact chronological age in years, months, weeks, and days.',
-  'date-difference-calculator': 'Compute exact days, weeks, and months between any two calendar dates.',
-  'bmi-calculator': 'Check your Body Mass Index (BMI) and healthy target weight range.',
-  'bmr-calculator': 'Calculate your Basal Metabolic Rate (BMR) and resting calorie needs.',
-  'mortgage-calculator': 'Estimate monthly home payments, down payment impact, and interest.',
-  'calorie-calculator': 'Determine daily calorie needs (TDEE) for weight loss or gain.',
-  'percentage-calculator': 'Calculate percentages, increases, decreases, and proportions instantly.',
-  'profit-margin-calculator': 'Calculate gross profit margin percentage and markup on product cost.',
-  'marks-percentage-calculator': 'Convert exam marks into academic percentage and letter grades.',
-  'tip-calculator': 'Calculate restaurant tips and split bills evenly among friends.',
-  'simple-interest-calculator': 'Calculate simple interest and maturity value on principal amounts.',
-  'salary-calculator': 'Convert gross annual CTC into monthly take-home salary after deductions.',
-  'working-days-calculator': 'Count business working days between two dates, excluding weekends.',
-  'water-intake-calculator': 'Estimate your optimal daily water intake for proper hydration.',
-  'break-even-calculator': 'Find the sales volume needed to cover fixed and variable business costs.',
-  'exam-score-calculator': 'Calculate the final exam score needed to reach your target course grade.',
-  'grade-calculator': 'Compute weighted course grades across assignments, quizzes, and exams.',
-  'data-storage-converter': 'Convert digital storage sizes across Bytes, KB, MB, GB, and TB.'
-};
 
 const platformFaqs = [
-  {
-    question: 'What is Calci4U?',
-    answer: 'Calci4U is a free online calculator platform offering precision tools for finance, health, mathematics, dates, business, conversions, and everyday decisions. All calculations run in your browser — no data is sent to servers.'
-  },
-  {
-    question: 'Are all calculators completely free?',
-    answer: 'Yes. Every tool on Calci4U is free with unlimited calculations. No subscriptions, paywalls, registration requirements, or usage limits.'
-  },
-  {
-    question: 'Is my data private?',
-    answer: 'Yes. All calculations happen locally in your browser using JavaScript. Your financial figures, health data, and personal inputs are never transmitted, stored, or logged on any server.'
-  },
-  {
-    question: 'How are formulas verified?',
-    answer: 'Calculators use established standards: WHO guidelines for BMI, Mifflin-St Jeor for BMR, Devine formula for ideal weight, standard amortization for loans, and CBSE/AICTE formulas for academic conversions. Each calculator page shows the exact formula and a worked example.'
-  },
-  {
-    question: 'Do the calculators work on mobile?',
-    answer: 'Yes. All tools are built mobile-first with touch-friendly inputs and responsive layouts that work on iOS, Android, tablets, and desktop.'
-  },
-  {
-    question: 'Can I share calculation results?',
-    answer: 'Each calculator includes a copy button that formats your results and breakdown as clean text for pasting into emails, spreadsheets, or messages.'
-  },
-  {
-    question: 'Where can I find free online calculators?',
-    answer: 'Calci4U offers 85+ free online calculators across finance, health, mathematics, education, business, conversions, everyday life, precious metals, and competitive exams. All tools are free with no sign-up or usage limits.'
-  },
-  {
-    question: 'How do I choose the right calculator?',
-    answer: 'Browse by category (finance, health, math, etc.) or use the search bar. Each calculator has a clear description and example to help you identify the right tool for your needs.'
-  },
-  {
-    question: 'How do I convert between different measurement units?',
-    answer: 'Use our universal unit converter at /unit-converter/. It supports length, weight, temperature, area, volume, speed, time, and data storage conversions with instant, precise results.'
-  }
+  { question: 'Are Calci4U calculators free?', answer: 'Yes. All calculators on Calci4U are free to use, with no account required.' },
+  { question: 'Is my data private?', answer: 'Yes. Calculations run in your browser. Your inputs are not sent to our servers.' },
+  { question: 'Do calculators work on mobile?', answer: 'Yes. The site is responsive and designed for phones, tablets, and desktop.' },
+  { question: 'How do I find the right calculator?', answer: 'Use the search bar to find calculators by name or keyword, or browse by category below.' },
 ];
 
 const websiteSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Calci4U",
-  "alternateName": "Calci4U Free Online Calculator",
-  "url": "https://calci4u.com/",
-  "description": `Free online calculator platform offering ${calculators.length}+ precision tools for finance, health, dates, mathematics, and business calculations.`,
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": {
-      "@type": "EntryPoint",
-      "urlTemplate": "https://calci4u.com/calculators/?q={search_term_string}"
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Calci4U',
+  alternateName: 'Calci4U Free Online Calculator',
+  url: 'https://calci4u.com/',
+  description: `Free online calculator platform offering ${calculators.length}+ precision tools for finance, health, dates, mathematics, and business calculations.`,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: 'https://calci4u.com/calculators/?q={search_term_string}',
     },
-    "query-input": "required name=search_term_string"
-  }
+    'query-input': 'required name=search_term_string',
+  },
 };
 ---
 
 <MainLayout
-  title="Free Online Calculators for Everyday Decisions | Calci4U"
-  description="Calculate loans, percentages, health metrics, dates, and more with accurate, easy-to-use online calculators. All tools run privately in your browser."
+  title="Free Online Calculators – Math, Finance, Health & More | Calci4U"
+  description="Use free online calculators for finance, math, health, dates and everyday calculations. Get accurate results instantly with Calci4U."
   canonicalPath="/"
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   </Fragment>
 
-  <!-- 1. Hero Section -->
-  <section class="pt-8 sm:pt-14 pb-8 sm:pb-10 text-center relative" aria-labelledby="homepage-hero-heading">
-    <div class="inline-flex flex-wrap justify-center items-center gap-2 max-w-full px-3.5 py-1.5 rounded-full text-[#0078d4] dark:text-[#58a6ff] text-[12px] sm:text-[13px] font-semibold border mb-6" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
-      <span class="w-2 h-2 rounded-full bg-[#0078d4]" aria-hidden="true"></span>
-      <span>{calculators.length} Free Precision Calculators · No Sign-Up</span>
-    </div>
+  <section class="pt-10 sm:pt-16 pb-8 sm:pb-12" aria-labelledby="home-hero-title">
+    <div class="max-w-3xl mx-auto text-center">
+      <h1
+        id="home-hero-title"
+        class="text-[32px] sm:text-[46px] lg:text-[56px] font-extrabold tracking-tight text-balance leading-[1.1]"
+        style="color:var(--c4u-text,#0e1726)"
+      >
+        Free <span class="text-[#0078D4]">Online</span> Calculators for Everyday Decisions
+      </h1>
+      <p class="mt-4 text-[15px] sm:text-[17px] leading-relaxed max-w-2xl mx-auto" style="color:var(--c4u-text-muted,#616161)">
+        Find the right calculator fast. Search by name, browse popular tools, or explore categories.
+      </p>
 
-    <h1 id="homepage-hero-heading" class="text-[30px] sm:text-[42px] lg:text-[50px] font-extrabold tracking-tight text-balance max-w-3xl mx-auto leading-[1.14]" style="color:var(--c4u-text,#0e1726)">
-      Free Online Calculators for Everyday Decisions
-    </h1>
-
-    <p class="mt-4 sm:mt-5 text-[15px] sm:text-[17px] max-w-xl mx-auto leading-[1.65]" style="color:var(--c4u-text-muted,#616161)">
-      Calculate loans, percentages, health metrics, dates, and more with accurate, private tools.
-    </p>
-
-    <div class="mt-7 sm:mt-9 max-w-2xl mx-auto">
-      <SearchBar size="large" />
-    </div>
-
-    <nav class="mt-6 sm:mt-7 flex flex-wrap justify-center items-center gap-2" aria-label="Quick launch popular calculators">
-      <span class="text-[12px] sm:text-[13px] font-medium" style="color:var(--c4u-text-faint,#9ca3af)">Popular:</span>
-      <a href="/calculators/emi-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">EMI Calculator</a>
-      <a href="/calculators/bmi-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">BMI Calculator</a>
-      <a href="/calculators/age-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Age Calculator</a>
-      <a href="/calculators/percentage-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Percentage Calculator</a>
-      <a href="/calculators/compound-interest-calculator/" class="px-3.5 py-1.5 text-[12px] sm:text-[13px] border hover:shadow-sm rounded-full transition-all duration-200 font-medium hover:text-[#0078d4] dark:hover:text-[#58a6ff]" style="background-color:var(--c4u-pill-bg,#ffffff);color:var(--c4u-text,#0e1726);border-color:var(--c4u-border,#e2e8f0)">Compound Interest</a>
-    </nav>
-  </section>
-
-  <!-- Recently Used Calculators -->
-  <section id="recently-used-section" style="display:none" class="pt-6 sm:pt-8 c4u-cv" aria-labelledby="recently-used-title">
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-5 sm:mb-6">
-      <div class="min-w-0">
-        <h2 id="recently-used-title" class="text-[18px] sm:text-[21px] font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">🕒</span> Recently Used
-        </h2>
-        <p class="text-[13px] sm:text-[14px] mt-1" style="color:var(--c4u-text-muted,#616161)">
-          Quick access to calculators you've visited recently.
-        </p>
-      </div>
-      <button id="clear-recent-history" type="button" class="text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline shrink-0">
-        Clear history
-      </button>
-    </div>
-    <div id="recently-used-grid" class="grid grid-cols-2 min-[480px]:grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-3 sm:gap-4 auto-rows-fr"></div>
-  </section>
-
-  <script type="application/json" id="calci4u-calcmap" set:html={recentCalcMapJson} />
-
-  <script is:inline>
-    (function () {
-      const KEY = 'calci4u_recent';
-      const MAX = 6;
-      const SVG_NS = 'http://www.w3.org/2000/svg';
-      const section = document.getElementById('recently-used-section');
-      const grid = document.getElementById('recently-used-grid');
-      const clearBtn = document.getElementById('clear-recent-history');
-      if (!section || !grid) return;
-
-      const map = new Map();
-      try {
-        const calcmapEl = document.getElementById('calci4u-calcmap');
-        const raw = calcmapEl ? calcmapEl.textContent : '[]';
-        const data = JSON.parse(raw);
-        if (Array.isArray(data)) {
-          for (let i = 0; i < data.length; i++) {
-            const c = data[i];
-            if (!c || typeof c.slug !== 'string' || typeof c.title !== 'string' || typeof c.icon !== 'string') continue;
-            map.set(c.slug, c);
-          }
-        }
-      } catch (e) {}
-
-      function fallbackIcon() {
-        const svg = document.createElementNS(SVG_NS, 'svg');
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        svg.setAttribute('stroke-width', '1.8');
-        svg.setAttribute('stroke-linecap', 'round');
-        svg.setAttribute('stroke-linejoin', 'round');
-        const rect = document.createElementNS(SVG_NS, 'rect');
-        rect.setAttribute('x', '2');
-        rect.setAttribute('y', '4');
-        rect.setAttribute('width', '20');
-        rect.setAttribute('height', '16');
-        rect.setAttribute('rx', '2');
-        const path = document.createElementNS(SVG_NS, 'path');
-        path.setAttribute('d', 'M6 8h12M6 12h8M6 16h4');
-        svg.append(rect, path);
-        return svg;
-      }
-
-      function createIcon(markup) {
-        if (typeof markup !== 'string' || !markup.trim()) return fallbackIcon();
-
-        let source;
-        try {
-          const doc = new DOMParser().parseFromString(markup, 'image/svg+xml');
-          source = doc.documentElement;
-          if (!source || source.localName !== 'svg' || doc.getElementsByTagName('parsererror').length > 0) {
-            return fallbackIcon();
-          }
-        } catch (e) {
-          return fallbackIcon();
-        }
-
-        const svg = document.importNode(source, true);
-        svg.setAttribute('viewBox', '0 0 24 24');
-        svg.setAttribute('width', '20');
-        svg.setAttribute('height', '20');
-        svg.setAttribute('fill', 'none');
-        svg.setAttribute('stroke', 'currentColor');
-        svg.setAttribute('stroke-linecap', 'round');
-        svg.setAttribute('stroke-linejoin', 'round');
-        svg.setAttribute('aria-hidden', 'true');
-        svg.setAttribute('focusable', 'false');
-        svg.style.width = '20px';
-        svg.style.height = '20px';
-        svg.style.maxWidth = 'none';
-        svg.style.display = 'block';
-        return svg;
-      }
-
-      function readHistory() {
-        let list;
-        try { list = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
-        if (!Array.isArray(list)) return [];
-
-        const seen = new Set();
-        const kept = [];
-        for (let i = 0; i < list.length && kept.length < MAX; i++) {
-          const slug = list[i];
-          if (typeof slug !== 'string' || seen.has(slug) || !map.has(slug)) continue;
-          seen.add(slug);
-          kept.push(slug);
-        }
-        return kept;
-      }
-
-      function render() {
-        if (!section || !grid) return;
-        const list = readHistory();
-        if (list.length === 0) {
-          section.style.display = 'none';
-          grid.replaceChildren();
-          return;
-        }
-
-        section.style.display = '';
-        const cards = [];
-        for (let i = 0; i < list.length; i++) {
-          const slug = list[i];
-          const c = map.get(slug);
-
-          const card = document.createElement('a');
-          card.href = '/calculators/' + encodeURIComponent(slug) + '/';
-          card.className = 'group flex h-full min-h-[60px] min-w-0 items-center gap-2.5 rounded-[10px] border p-3 transition-[box-shadow,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#0078d4] hover:shadow-md dark:hover:border-[#58a6ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]';
-          card.setAttribute('style', 'background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)');
-          card.title = c.title;
-
-          const iconWrap = document.createElement('span');
-          iconWrap.className = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px]';
-          iconWrap.setAttribute('style', 'background-color:var(--c4u-brand-light,#eff6fc);color:var(--c4u-brand,#0078d4)');
-          iconWrap.setAttribute('aria-hidden', 'true');
-          iconWrap.append(createIcon(c.icon));
-
-          const title = document.createElement('span');
-          title.className = 'min-w-0 flex-1 line-clamp-2 text-[13px] sm:text-sm font-semibold leading-snug';
-          title.setAttribute('style', 'color:var(--c4u-text,#0e1726)');
-          title.textContent = c.title;
-
-          card.append(iconWrap, title);
-          cards.push(card);
-        }
-        grid.replaceChildren(...cards);
-      }
-
-      if (clearBtn) {
-        clearBtn.addEventListener('click', function () {
-          try { localStorage.removeItem(KEY); } catch (e) {}
-          render();
-        });
-      }
-      render();
-    })();
-  </script>
-
-  <!-- 2. Popular Calculators -->
-  <section class="pt-10 sm:pt-12 c4u-cv" aria-labelledby="popular-tools-title">
-    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-5 sm:mb-7">
-      <div class="min-w-0">
-        <h2 id="popular-tools-title" class="text-[20px] sm:text-[26px] font-extrabold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">🔥</span> Popular Calculators
-        </h2>
-        <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
-          Most-used tools for finance, health, math, and everyday decisions.
-        </p>
+      <div class="mt-8 sm:mt-10">
+        <SearchBar size="large" />
       </div>
     </div>
+  </section>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-      {popularCalculators.slice(0, 8).map((calc) => (
-        <CalculatorCard
-          calculator={calc}
-          description={conciseCalculatorDescriptions[calc.slug]}
-          hideCta
-        />
+  <section class="py-10 sm:py-14" aria-labelledby="popular-calculators-title">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 sm:mb-8">
+      <div>
+        <p class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#0078d4] dark:text-[#58a6ff]">Popular tools</p>
+        <h2 id="popular-calculators-title" class="mt-1 text-[24px] sm:text-[32px] font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+          Popular Calculators
+        </h2>
+      </div>
+      <a href="/calculators/" class="text-sm font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] rounded">
+        View all calculators
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+      {popularCalculators.map((calc) => (
+        <CalculatorCard calculator={calc} hideCta />
       ))}
     </div>
   </section>
 
-  <!-- 3. Browse Calculators by Category -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="browse-categories-title">
-    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-      <h2 id="browse-categories-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
-        Browse Calculators by Category
+  <section class="py-10 sm:py-14 border-t" style="border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="browse-categories-title">
+    <div class="max-w-2xl mb-6 sm:mb-8">
+      <p class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#0078d4] dark:text-[#58a6ff]">Categories</p>
+      <h2 id="browse-categories-title" class="mt-1 text-[24px] sm:text-[32px] font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+        Browse by Category
       </h2>
-      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
-        Find the right calculator for finance, health, mathematics, education, conversions, and everyday needs.
+      <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        Explore calculators by topic. Every category links to its full tool list.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
       {categories.map((category) => (
-        <CategoryCard
-          category={category}
-          shortDescription={categoryShortDescriptions[category.id]}
-          hideCta
-        />
+        <CategoryCard category={category} shortDescription={categoryShortDescriptions[category.id]} hideCta />
       ))}
     </div>
   </section>
 
-  <!-- 3b. Find the Right Calculator for Your Needs -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="find-calculator-title">
-    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-      <h2 id="find-calculator-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
-        Find the Right Calculator for Your Needs
+  <section class="py-10 sm:py-14 border-t" style="border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="all-calculators-title">
+    <div class="max-w-2xl mb-6 sm:mb-8">
+      <p class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#0078d4] dark:text-[#58a6ff]">Directory</p>
+      <h2 id="all-calculators-title" class="mt-1 text-[24px] sm:text-[32px] font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+        All Calculators
       </h2>
-      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
-        Whether you need financial planning, health tracking, or academic help, we have you covered.
-      </p>
-    </div>
-    <div class="max-w-3xl mx-auto text-left space-y-3" style="color:var(--c4u-text-muted,#616161)">
-      <p>
-        Calci4U organizes <a href="/categories/finance/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">finance calculators</a> for loans and investments, <a href="/categories/health-fitness/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">health tools</a> for BMI and calories, <a href="/categories/mathematics/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">math solvers</a> for percentages and fractions, <a href="/categories/business/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">business calculators</a> for GST and margins, <a href="/categories/education/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">education tools</a> for grades and CGPA, <a href="/categories/conversions/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">unit converters</a> for length and weight, and <a href="/categories/everyday-life/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">everyday calculators</a> for tips and bills.
-      </p>
-      <p>
-        Each category contains specialized tools with step-by-step formulas, concrete examples, and frequently asked questions. All calculations run privately in your browser.
-      </p>
-    </div>
-  </section>
-
-  <!-- 3c. What Can You Calculate with Calci4U? -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="what-can-calculate-title">
-    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-      <h2 id="what-can-calculate-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
-        What Can You Calculate with Calci4U?
-      </h2>
-    </div>
-    <div class="max-w-3xl mx-auto text-left space-y-3" style="color:var(--c4u-text-muted,#616161)">
-      <p><strong>Loan EMI and investment returns:</strong> Calculate <a href="/calculators/emi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">EMI</a>, <a href="/calculators/compound-interest-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">compound interest</a>, and <a href="/calculators/investment-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">investment growth</a>.</p>
-      <p><strong>BMI and calorie estimates:</strong> Check your <a href="/calculators/bmi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">BMI</a>, <a href="/calculators/bmr-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">BMR</a>, and <a href="/calculators/calorie-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">daily calories</a>.</p>
-      <p><strong>Percentages and math:</strong> Solve <a href="/calculators/percentage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">percentages</a>, <a href="/calculators/fraction-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">fractions</a>, and <a href="/calculators/ratio-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">ratios</a> with step-by-step solutions.</p>
-      <p><strong>GST and business margins:</strong> Compute <a href="/calculators/gst-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">GST</a>, <a href="/calculators/profit-margin-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">profit margins</a>, and <a href="/calculators/roi-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">ROI</a>.</p>
-      <p><strong>Academic grades and exam scores:</strong> Calculate <a href="/calculators/cgpa-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">CGPA</a>, <a href="/calculators/marks-percentage-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">marks percentage</a>, and <a href="/calculators/grade-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">exam grades</a>.</p>
-      <p><strong>Everyday calculations:</strong> Split <a href="/calculators/split-bill-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">bills</a>, calculate <a href="/calculators/tip-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">tips</a>, and estimate <a href="/calculators/fuel-cost-calculator/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">fuel costs</a>.</p>
-    </div>
-  </section>
-
-  <!-- 4. Unit Converter -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="unit-converter-title">
-    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-      <h2 id="unit-converter-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
-        Unit Converter
-      </h2>
-      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
-        Convert between metric, imperial, and digital units instantly.
+      <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        A complete, crawlable directory of calculators and unit converters.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      {unitCategories.map((cat) => (
-        <a
-          href={`/unit-converter/${cat.key}/`}
-          class="c4u-card-borderless group block rounded-xl p-4 sm:p-5 hover:-translate-y-0.5"
-        >
-          <div class="flex items-start gap-3 mb-2">
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105" style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4)">
-              <Icon name={unitConverterIcons[cat.key] || 'calculator'} size={18} className="text-[#0078d4] dark:text-[#58a6ff]" />
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="text-[14px] sm:text-[15px] font-bold tracking-tight leading-tight group-hover:text-[#0078d4] dark:group-hover:text-[#58a6ff] transition-colors duration-200" style="color:var(--c4u-text,#0e1726)">
-                {cat.name}
-              </h3>
-            </div>
-          </div>
-          <p class="text-[12px] sm:text-[13px] leading-relaxed line-clamp-1" style="color:var(--c4u-text-muted,#616161)">
-            {unitConverterDescriptions[cat.key] || cat.description}
-          </p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <!-- 4b. Explore Our Unit Converters -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="explore-converters-title">
-    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-      <h2 id="explore-converters-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
-        Explore Our Unit Converters
-      </h2>
-      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
-        Convert between metric, imperial, and digital units instantly.
-      </p>
-    </div>
-    <div class="max-w-3xl mx-auto text-left space-y-3" style="color:var(--c4u-text-muted,#616161)">
-      <p>
-        Our <a href="/unit-converter/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">universal unit converter</a> supports conversions across length, weight, temperature, area, volume, speed, time, and data storage. Whether you need to convert <a href="/unit-converter/length/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">kilometers to miles</a>, <a href="/unit-converter/weight/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">kilograms to pounds</a>, or <a href="/unit-converter/temperature/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">Celsius to Fahrenheit</a>, you will get instant, precise results.
-      </p>
-      <p>
-        Each converter category includes multiple units with exact conversion factors, so you can switch between any two units with full precision.
-      </p>
-    </div>
-  </section>
-
-  <!-- 4c. How to Use Calci4U -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="how-to-use-title">
-    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-      <h2 id="how-to-use-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
-        How to Use Calci4U
-      </h2>
-    </div>
-    <div class="max-w-3xl mx-auto text-left space-y-3" style="color:var(--c4u-text-muted,#616161)">
-      <p><strong>Identify your calculation or conversion requirement.</strong> Think about what you need to compute—whether it is a loan payment, a BMI score, or a unit conversion.</p>
-      <p><strong>Browse the relevant category.</strong> Use the <a href="/categories/" class="text-[#0078d4] dark:text-[#58a6ff] hover:underline">category directory</a> or the search bar to find the right tool.</p>
-      <p><strong>Open the appropriate tool.</strong> Click on the calculator or converter that matches your needs.</p>
-      <p><strong>Enter the required values.</strong> Fill in the input fields with your data. All fields are clearly labeled with units and examples.</p>
-      <p><strong>Review the result.</strong> Get your answer instantly with step-by-step breakdowns, formulas, and explanations.</p>
-      <p>
-        All calculations run locally in your browser—no data is sent to servers, and there are no sign-ups or usage limits.
-      </p>
-    </div>
-  </section>
-
-  <!-- 5. Recommended Calculators -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="recommended-tools-title">
-    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-5 sm:mb-7">
-      <div class="min-w-0">
-        <h2 id="recommended-tools-title" class="text-[20px] sm:text-[26px] font-extrabold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">✨</span> Recommended for You
-        </h2>
-        <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
-          Hand-picked financial, health, and academic tools for daily planning.
-        </p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-      {recommendedCalculators.slice(0, 8).map((calc) => (
-        <CalculatorCard
-          calculator={calc}
-          description={conciseCalculatorDescriptions[calc.slug]}
-          hideCta
-        />
-      ))}
-    </div>
-  </section>
-
-  <!-- 6. Recently Added Calculators -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="recently-added-title">
-    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 mb-5 sm:mb-7">
-      <div class="min-w-0">
-        <h2 id="recently-added-title" class="text-[20px] sm:text-[26px] font-extrabold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
-          <span class="text-[#0078d4] dark:text-[#58a6ff]" aria-hidden="true">🆕</span> Recently Added
-        </h2>
-        <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
-          Explore our newest calculators added to the platform.
-        </p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-      {recentlyAddedCalculators.slice(0, 8).map((calc) => (
-        <CalculatorCard
-          calculator={calc}
-          description={conciseCalculatorDescriptions[calc.slug]}
-          showNewBadge={true}
-          hideCta
-        />
-      ))}
-    </div>
-  </section>
-
-  <!-- 6b. Calculator Directory — simple, crawlable internal links -->
-  <section class="pt-12 sm:pt-16 c4u-cv" aria-labelledby="calculator-directory-title">
-    <div class="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
-      <h2 id="calculator-directory-title" class="text-[20px] sm:text-[26px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
-        Explore All Calculators
-      </h2>
-      <p class="text-[13px] sm:text-[14px] mt-2" style="color:var(--c4u-text-muted,#616161)">
-        Free online calculators and unit converters for finance, health, mathematics, and everyday needs.
-      </p>
-    </div>
-
-    <div class="rounded-2xl border bg-white p-6 sm:p-8 lg:p-10 dark:bg-[#161b22]" style="border-color:var(--c4u-border,#e2e8f0)">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
+    <div class="rounded-2xl border p-5 sm:p-7" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {calculatorDirectory.map((group) => (
-          <div class="min-w-0">
-            <h3 class="flex items-center gap-2 text-[15px] sm:text-base font-bold mb-3 pb-2.5 border-b" style="color:#107c41;border-color:var(--c4u-border,#e2e8f0)">
-              <Icon name={group.icon} size={18} className="shrink-0 text-[#107c41] dark:text-emerald-400" />
+          <div>
+            <h3 class="flex items-center gap-2 text-[15px] font-bold mb-3" style="color:var(--c4u-text,#0e1726)">
+              <Icon name={group.icon} size={18} className="text-[#0078d4] dark:text-[#58a6ff]" />
               <span>{group.title}</span>
             </h3>
             <ul class="space-y-1.5">
               {group.links.map((link) => (
                 <li>
-                  <a href={link.href} class="text-[13px] sm:text-sm text-[#0078d4] hover:text-[#0067b8] hover:underline transition-colors dark:text-[#58a6ff] dark:hover:text-[#79b8ff]">{link.title}</a>
+                  <a href={link.href} class="text-[13px] leading-relaxed text-[#0078d4] dark:text-[#58a6ff] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] rounded">
+                    {link.title}
+                  </a>
                 </li>
               ))}
-              {group.id === 'other' && (
+              {group.id === 'conversions' && (
                 <>
-                  <li class="pt-3 mt-3 border-t" style="border-color:var(--c4u-border,#e2e8f0)">
-                    <span class="text-[11px] font-bold uppercase tracking-wider" style="color:#107c41">Unit Converters</span>
+                  <li class="pt-3 mt-2 border-t list-none" style="border-color:var(--c4u-border,#e2e8f0)">
+                    <span class="text-[11px] font-bold uppercase tracking-wider" style="color:var(--c4u-text-muted,#616161)">Unit converters</span>
                   </li>
-                  {directoryUnitConverterLinks.map((link) => (
+                  {unitCategories.map((cat) => (
                     <li>
-                      <a href={link.href} class="text-[13px] sm:text-sm text-[#0078d4] hover:text-[#0067b8] hover:underline transition-colors dark:text-[#58a6ff] dark:hover:text-[#79b8ff]">{link.title}</a>
+                      <a href={`/unit-converter/${cat.key}/`} class="text-[13px] leading-relaxed text-[#0078d4] dark:text-[#58a6ff] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] rounded">
+                        {cat.name}
+                      </a>
                     </li>
                   ))}
                 </>
@@ -627,6 +194,19 @@ const websiteSchema = {
     </div>
   </section>
 
-  <!-- 7. Platform FAQ Section -->
   <FAQ faqs={platformFaqs} heading="Frequently Asked Questions" id="homepage-faq" cv />
+
+  <section class="py-10 sm:py-14 border-t" style="border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="about-calci4u-title">
+    <div class="max-w-3xl mx-auto">
+      <p class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#0078d4] dark:text-[#58a6ff]">About</p>
+      <h2 id="about-calci4u-title" class="mt-1 text-[24px] sm:text-[32px] font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+        About Calci4U
+      </h2>
+      <div class="mt-5 space-y-4 text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+        <p>Calci4U is built to make everyday calculations simple, fast, and accessible. Our goal is to provide a comprehensive collection of free online calculators across areas such as finance, mathematics, health, fitness, education, business, and everyday life. Whether you need to calculate a loan payment, convert measurements, solve a mathematical problem, or make an important financial decision, Calci4U helps you find the right tool without unnecessary complexity.</p>
+        <p>All our calculators are available free of charge, with no registration required. We focus on creating easy-to-use tools with clear inputs, understandable results, and reliable calculations. We continuously improve our calculators and welcome feedback whenever you discover an error or have an idea that could make a tool better.</p>
+        <p>Most calculators are designed for general use, while certain tools may follow country-specific rules, currencies, or regulations. Where applicable, we aim to clearly identify these limitations so users can understand the context of their results.</p>
+      </div>
+    </div>
+  </section>
 </MainLayout>
