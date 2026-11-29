@@ -27,6 +27,7 @@ interface Props {
   showStandardContent?: boolean;
 }
 const { calculator, title, description, initialResult, showFaq = true, showStandardContent = true } = Astro.props;
+const showPageStandardContent = showStandardContent && calculator.slug !== 'fraction-calculator';
 const category = getCategoryById(calculator.categoryId);
 const ogImage = category?.ogImage || 'https://calci4u.com/og-image.svg';
 
@@ -145,7 +146,7 @@ const webAppSchema = {
   <slot name="educational" />
 
   <!-- 7 & 8. Formula Used for Calculation & Example Calculation -->
-  {showStandardContent && (
+  {showPageStandardContent && (
     <section class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm my-8 sm:my-10 space-y-5 sm:space-y-6" style="background-color:var(--c4u-calc-card-bg,#ffffff);border-color:var(--c4u-calc-card-border,#e2e8f0)">
       <FormulaSection
         formula={calculator.formula}
@@ -181,7 +182,7 @@ const webAppSchema = {
   )}
 
   <!-- Optional: How It Works & Common Use Cases -->
-  {showStandardContent && (calculator.howItWorks || (calculator.useCases && calculator.useCases.length > 0)) && (
+  {showPageStandardContent && (calculator.howItWorks || (calculator.useCases && calculator.useCases.length > 0)) && (
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 my-8 sm:my-10" aria-label="How This Calculator Works">
       {calculator.howItWorks && (
         <div class="rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-calc-card-bg,#ffffff);border-color:var(--c4u-calc-card-border,#e2e8f0)">

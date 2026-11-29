@@ -6,6 +6,12 @@
  * Everything is static HTML (no client-side rendering).
  */
 import Icon from '../Icon/Icon.astro';
+import { calculators } from '../../data/calculators';
+
+const calculator = calculators.find((item) => item.slug === 'fraction-calculator');
+if (!calculator) {
+  throw new Error('Missing calculator data for slug: fraction-calculator');
+}
 
 /* ------------------------------------------------------------------ *
  * Table of contents
@@ -127,15 +133,17 @@ const faqSchema = {
 
 <section class="edu" aria-labelledby="edu-title">
   <header class="edu-header">
-    <p class="edu-eyebrow">Mathematics Learning Center</p>
-    <h2 id="edu-title" class="edu-h2 edu-h2--lead">
-      Fractions Explained: From First Principles to Step-by-Step Calculation
-    </h2>
-    <p class="edu-lead">
-      A fraction names a part of a whole. This guide works from the definition through the types of
-      fractions, all four operations, simplification, conversions, and everyday uses — with every rule
-      worked out in full and written for the <strong>Fraction Calculator</strong>.
-    </p>
+    <div class="edu-header__intro">
+      <p class="edu-eyebrow">Mathematics Learning Center</p>
+      <h2 id="edu-title" class="edu-h2 edu-h2--lead">
+        Fractions Explained: From First Principles to Step-by-Step Calculation
+      </h2>
+      <p class="edu-lead">
+        A fraction names a part of a whole. This guide works from the definition through the types of
+        fractions, all four operations, simplification, conversions, and everyday uses — with every rule
+        worked out in full and written for the <strong>Fraction Calculator</strong>.
+      </p>
+    </div>
 
     <nav class="edu-toc" aria-label="On this page">
       <p class="edu-toc__title">In this guide</p>
@@ -151,8 +159,12 @@ const faqSchema = {
 
   <!-- 01 ─────────────────────────────────────────────────────────── -->
   <section id="what-is-a-fraction" class="edu-section" aria-labelledby="what-is-a-fraction-h">
-    <p class="edu-section__num" aria-hidden="true">01</p>
-    <h2 id="what-is-a-fraction-h" class="edu-h2">What Is a Fraction?</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">01</p>
+      <h2 id="what-is-a-fraction-h" class="edu-h2">What Is a Fraction?</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <p class="edu-definition">
       A <strong>fraction</strong> is a number that describes a part of a whole, or a part of a set. It
@@ -208,12 +220,17 @@ const faqSchema = {
       A fraction is inherently a part-to-whole relationship: the denominator is the whole, and the
       numerator is the part you are considering.
     </p>
+    </div>
   </section>
 
   <!-- 02 ─────────────────────────────────────────────────────────── -->
   <section id="types-of-fractions" class="edu-section" aria-labelledby="types-of-fractions-h">
-    <p class="edu-section__num" aria-hidden="true">02</p>
-    <h2 id="types-of-fractions-h" class="edu-h2">Types of Fractions</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">02</p>
+      <h2 id="types-of-fractions-h" class="edu-h2">Types of Fractions</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <div class="edu-prose">
       <p>
@@ -290,12 +307,17 @@ const faqSchema = {
         </p>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- 03 ─────────────────────────────────────────────────────────── -->
   <section id="how-to-calculate-fractions" class="edu-section" aria-labelledby="how-to-calculate-fractions-h">
-    <p class="edu-section__num" aria-hidden="true">03</p>
-    <h2 id="how-to-calculate-fractions-h" class="edu-h2">How to Calculate Fractions</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">03</p>
+      <h2 id="how-to-calculate-fractions-h" class="edu-h2">How to Calculate Fractions</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <div class="edu-prose">
       <p>
@@ -303,6 +325,16 @@ const faqSchema = {
         result is simplified to lowest terms using the greatest common divisor (GCD).
       </p>
     </div>
+
+    <h3 class="edu-h3">Fraction formulas</h3>
+    <div class="edu-math edu-math--block">{calculator.formula}</div>
+    <div class="edu-prose">
+      <p>{calculator.formulaExplanation}</p>
+    </div>
+    <p class="edu-note">
+      <span class="edu-note__label">How this calculator works</span>
+      {calculator.howItWorks}
+    </p>
 
     <div class="edu-table-wrap">
       <table class="edu-table">
@@ -355,12 +387,17 @@ const faqSchema = {
         = 3/4
       </div>
     </div>
+    </div>
   </section>
 
   <!-- 04 ─────────────────────────────────────────────────────────── -->
   <section id="how-to-simplify-fractions" class="edu-section" aria-labelledby="how-to-simplify-fractions-h">
-    <p class="edu-section__num" aria-hidden="true">04</p>
-    <h2 id="how-to-simplify-fractions-h" class="edu-h2">How to Simplify Fractions</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">04</p>
+      <h2 id="how-to-simplify-fractions-h" class="edu-h2">How to Simplify Fractions</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <div class="edu-prose">
       <p>
@@ -413,16 +450,26 @@ const faqSchema = {
       <code>2/3</code>.
     </p>
 
+    <p class="edu-note">
+      <span class="edu-note__label">Limits &amp; precision</span>
+      {calculator.limitations}
+    </p>
+
     <p class="edu-caption">
       Find the divisor instantly with the
       <a href="/calculators/lcm-gcd-calculator/">LCM &amp; GCD Calculator</a>.
     </p>
+    </div>
   </section>
 
   <!-- 05 ─────────────────────────────────────────────────────────── -->
   <section id="add-subtract-fractions" class="edu-section" aria-labelledby="add-subtract-fractions-h">
-    <p class="edu-section__num" aria-hidden="true">05</p>
-    <h2 id="add-subtract-fractions-h" class="edu-h2">How to Add and Subtract Fractions</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">05</p>
+      <h2 id="add-subtract-fractions-h" class="edu-h2">How to Add and Subtract Fractions</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <h3 class="edu-h3">Same denominator (like fractions)</h3>
     <div class="edu-prose">
@@ -487,12 +534,17 @@ const faqSchema = {
         </li>
       </ol>
     </div>
+    </div>
   </section>
 
   <!-- 06 ─────────────────────────────────────────────────────────── -->
   <section id="multiply-divide-fractions" class="edu-section" aria-labelledby="multiply-divide-fractions-h">
-    <p class="edu-section__num" aria-hidden="true">06</p>
-    <h2 id="multiply-divide-fractions-h" class="edu-h2">How to Multiply and Divide Fractions</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">06</p>
+      <h2 id="multiply-divide-fractions-h" class="edu-h2">How to Multiply and Divide Fractions</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <h3 class="edu-h3">Multiplying fractions</h3>
     <div class="edu-prose">
@@ -532,12 +584,17 @@ const faqSchema = {
         = 3/9 = 1/3
       </div>
     </div>
+    </div>
   </section>
 
   <!-- 07 ─────────────────────────────────────────────────────────── -->
   <section id="converting-fractions" class="edu-section" aria-labelledby="converting-fractions-h">
-    <p class="edu-section__num" aria-hidden="true">07</p>
-    <h2 id="converting-fractions-h" class="edu-h2">Converting Fractions</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">07</p>
+      <h2 id="converting-fractions-h" class="edu-h2">Converting Fractions</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <div class="edu-table-wrap">
       <table class="edu-table">
@@ -583,12 +640,17 @@ const faqSchema = {
         </tbody>
       </table>
     </div>
+    </div>
   </section>
 
   <!-- 08 ─────────────────────────────────────────────────────────── -->
   <section id="fractions-in-everyday-life" class="edu-section" aria-labelledby="fractions-in-everyday-life-h">
-    <p class="edu-section__num" aria-hidden="true">08</p>
-    <h2 id="fractions-in-everyday-life-h" class="edu-h2">Fractions in Everyday Life</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">08</p>
+      <h2 id="fractions-in-everyday-life-h" class="edu-h2">Fractions in Everyday Life</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <div class="edu-prose">
       <p>
@@ -616,7 +678,7 @@ const faqSchema = {
       </li>
       <li>
         <span class="edu-uses__term">Shopping discounts</span>
-        <span class="edu-uses__desc">"One-third off" means paying 2/3 of the original price.</span>
+        <span class="edu-uses__desc">“One-third off” means paying 2/3 of the original price.</span>
       </li>
       <li>
         <span class="edu-uses__term">Construction</span>
@@ -632,6 +694,15 @@ const faqSchema = {
       </li>
     </ul>
 
+    {calculator.useCases && calculator.useCases.length > 0 && (
+      <div class="edu-work">
+        <p class="edu-work__title">Calculator use cases</p>
+        <ul class="edu-use-list">
+          {calculator.useCases.map((useCase) => <li>{useCase}</li>)}
+        </ul>
+      </div>
+    )}
+
     <div class="edu-work">
       <p class="edu-work__title">Worked example — sharing a bill</p>
       <div class="edu-prose">
@@ -643,16 +714,26 @@ const faqSchema = {
       </div>
       <p class="edu-work__foot">Each person pays ₹200, which is exactly 1/4 of the total.</p>
     </div>
+    </div>
   </section>
 
   <!-- 09 ─────────────────────────────────────────────────────────── -->
   <section id="practical-fraction-examples" class="edu-section" aria-labelledby="practical-fraction-examples-h">
-    <p class="edu-section__num" aria-hidden="true">09</p>
-    <h2 id="practical-fraction-examples-h" class="edu-h2">Practical Fraction Examples</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">09</p>
+      <h2 id="practical-fraction-examples-h" class="edu-h2">Practical Fraction Examples</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <div class="edu-prose">
       <p>Five fully worked problems covering different operations and fraction types.</p>
     </div>
+
+    <p class="edu-note">
+      <span class="edu-note__label">Quick example</span>
+      {calculator.example}
+    </p>
 
     <div class="edu-examples">
       <article class="edu-example">
@@ -715,12 +796,17 @@ const faqSchema = {
     <p class="edu-caption">
       Try these in the <strong>Fraction Calculator</strong> to see the step-by-step working for each.
     </p>
+    </div>
   </section>
 
   <!-- 10 ────────────────────────────────────────────────────────── -->
   <section id="fraction-faq" class="edu-section" aria-labelledby="fraction-faq-h">
-    <p class="edu-section__num" aria-hidden="true">10</p>
-    <h2 id="fraction-faq-h" class="edu-h2">Frequently Asked Questions</h2>
+    <div class="edu-section__head">
+      <p class="edu-section__num" aria-hidden="true">10</p>
+      <h2 id="fraction-faq-h" class="edu-h2">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="edu-section__body">
 
     <div class="edu-faq">
       {faqs.map((faq) => (
@@ -732,6 +818,7 @@ const faqSchema = {
           <p class="edu-faq__a">{faq.answer}</p>
         </details>
       ))}
+    </div>
     </div>
   </section>
 
@@ -756,7 +843,7 @@ const faqSchema = {
     --edu-surface: var(--c4u-bg-subtle, #f8fafc);
     --edu-surface-2: var(--c4u-bg-muted, #f1f5f9);
 
-    margin-top: 3.5rem;
+    margin-top: 2rem;
     color: var(--edu-body);
   }
 
@@ -764,87 +851,94 @@ const faqSchema = {
     scroll-margin-top: 5.5rem;
   }
 
-  /* ---------- Header ---------- */
+  /* ---------- Header + contents ---------- */
   .edu-header {
-    padding-bottom: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 1rem 2rem;
+    align-items: end;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--edu-rule);
+  }
+
+  .edu-header__intro {
+    min-width: 0;
   }
 
   .edu-eyebrow {
-    margin: 0 0 0.5rem;
-    font-size: 0.6875rem;
+    margin: 0 0 .375rem;
+    font-size: .6875rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--edu-brand);
   }
 
   .edu-h2 {
     margin: 0;
-    font-size: 1.5rem;
-    line-height: 1.25;
+    font-size: 1.25rem;
+    line-height: 1.3;
     font-weight: 800;
-    letter-spacing: -0.015em;
+    letter-spacing: -.015em;
     color: var(--edu-ink);
     text-wrap: balance;
   }
 
   .edu-h2--lead {
-    font-size: 1.75rem;
-    max-width: 30ch;
+    font-size: 1.625rem;
   }
 
   .edu-h3 {
-    margin: 2rem 0 0.5rem;
-    font-size: 1rem;
+    margin: 1.25rem 0 .4rem;
+    font-size: .9375rem;
     font-weight: 700;
-    letter-spacing: -0.005em;
+    letter-spacing: -.005em;
     color: var(--edu-ink);
+    text-wrap: balance;
   }
 
   .edu-lead {
-    margin: 0.75rem 0 0;
-    max-width: 66ch;
-    font-size: 1rem;
-    line-height: 1.7;
+    margin: .625rem 0 0;
+    font-size: .9375rem;
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
-  /* ---------- Table of contents ---------- */
   .edu-toc {
-    margin-top: 1.75rem;
-    padding: 1.125rem 1.25rem;
+    margin-top: 0;
+    padding: .875rem 1rem;
     border: 1px solid var(--edu-rule);
     border-radius: 10px;
     background-color: var(--edu-surface);
   }
 
   .edu-toc__title {
-    margin: 0 0 0.625rem;
-    font-size: 0.6875rem;
+    margin: 0 0 .5rem;
+    font-size: .625rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--edu-body);
   }
 
   .edu-toc__list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0.25rem 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .15rem 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: edu-toc;
   }
 
   .edu-toc__list a {
     display: inline-block;
-    padding: 0.2rem 0;
-    font-size: 0.875rem;
+    padding: .15rem 0;
+    font-size: .8125rem;
     line-height: 1.4;
     color: var(--edu-ink);
     text-decoration: none;
     border-bottom: 1px solid transparent;
-    transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: color 200ms cubic-bezier(.16, 1, .3, 1), border-color 200ms cubic-bezier(.16, 1, .3, 1);
   }
 
   .edu-toc__list a:hover,
@@ -853,31 +947,45 @@ const faqSchema = {
     border-bottom-color: var(--edu-brand);
   }
 
-  /* ---------- Sections ---------- */
+  /* ---------- Section shell ---------- */
   .edu-section {
-    padding-top: 2.25rem;
-    margin-top: 2.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+    gap: 1.25rem 2rem;
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
     border-top: 1px solid var(--edu-rule);
   }
 
+  .edu-section__head {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .edu-section__body {
+    min-width: 0;
+  }
+
   .edu-section__num {
-    margin: 0 0 0.375rem;
-    font-size: 0.6875rem;
+    margin: 0 0 .25rem;
+    font-size: .6875rem;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: .14em;
     color: var(--edu-brand);
     font-variant-numeric: tabular-nums;
   }
 
   .edu-prose {
-    margin-top: 0.875rem;
-    max-width: 68ch;
-    font-size: 0.9375rem;
-    line-height: 1.75;
+    margin-top: .625rem;
+    font-size: .875rem;
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .edu-prose p {
-    margin: 0 0 0.875rem;
+    margin: 0 0 .625rem;
   }
 
   .edu-prose p:last-child {
@@ -895,39 +1003,39 @@ const faqSchema = {
     text-decoration-thickness: 2px;
   }
 
+  .edu a:focus-visible,
+  .edu summary:focus-visible {
+    outline: 2px solid var(--edu-brand);
+    outline-offset: 3px;
+  }
+
   .edu code {
-    padding: 0.1em 0.35em;
+    padding: .1em .35em;
     border: 1px solid var(--edu-rule);
     border-radius: 5px;
     background-color: var(--edu-surface-2);
     font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.875em;
+    font-size: .875em;
     font-weight: 600;
     color: var(--edu-ink);
   }
 
-  /* ---------- Definition (featured-snippet block) ---------- */
+  /* ---------- Definition, visual and notes ---------- */
   .edu-definition {
-    margin: 1.125rem 0 0;
-    padding: 1.125rem 1.25rem;
-    max-width: 68ch;
+    margin: .75rem 0 0;
+    padding: .875rem 1rem;
     border-left: 3px solid var(--edu-brand);
     border-radius: 0 10px 10px 0;
     background-color: var(--edu-surface);
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: 1rem;
+    line-height: 1.6;
     color: var(--edu-ink);
     text-wrap: pretty;
   }
 
-  .edu-definition--compact {
-    font-size: 1rem;
-  }
-
-  /* ---------- Parts illustration ---------- */
   .edu-figure {
-    margin: 1.5rem 0 0;
-    padding: 1.25rem;
+    margin: 1rem 0 0;
+    padding: 1rem;
     border: 1px solid var(--edu-rule);
     border-radius: 10px;
     background-color: var(--edu-surface);
@@ -956,109 +1064,83 @@ const faqSchema = {
   }
 
   .edu-figcap {
-    margin: 0.875rem 0 0;
-    max-width: 66ch;
-    font-size: 0.8125rem;
+    margin: .75rem 0 0;
+    font-size: .8125rem;
     line-height: 1.6;
   }
 
-  /* ---------- Definition list ---------- */
-  .edu-defs {
-    margin: 0.5rem 0 0;
-    border-top: 1px solid var(--edu-rule);
-  }
-
-  .edu-defs__row {
-    display: grid;
-    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
-    gap: 0.5rem 1.25rem;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--edu-rule);
-  }
-
-  .edu-defs dt {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    color: var(--edu-ink);
-  }
-
-  .edu-defs__hint {
-    font-weight: 500;
-    color: var(--edu-body);
-  }
-
-  .edu-defs dd {
-    margin: 0;
-    max-width: 62ch;
-    font-size: 0.875rem;
-    line-height: 1.6;
-  }
-
-  /* ---------- Notes ---------- */
   .edu-note {
-    margin: 1.5rem 0 0;
-    padding: 0.875rem 1.125rem;
-    max-width: 68ch;
+    margin: 1rem 0 0;
+    padding: .75rem 1rem;
     border: 1px solid var(--edu-rule);
     border-left: 3px solid var(--edu-green);
     border-radius: 0 8px 8px 0;
     background-color: var(--edu-surface);
-    font-size: 0.875rem;
-    line-height: 1.65;
+    font-size: .8125rem;
+    line-height: 1.6;
+    text-wrap: pretty;
   }
 
   .edu-note__label {
     display: block;
-    margin-bottom: 0.25rem;
-    font-size: 0.625rem;
+    margin-bottom: .2rem;
+    font-size: .625rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--edu-green);
   }
 
-  /* ---------- Worked example ---------- */
+  /* ---------- Worked blocks and steps ---------- */
   .edu-work {
-    margin: 1.5rem 0 0;
-    padding: 1.25rem;
+    margin: 1rem 0 0;
+    padding: 1rem;
     border: 1px solid var(--edu-rule);
     border-radius: 10px;
     background-color: var(--edu-surface);
   }
 
   .edu-work__title {
-    margin: 0 0 0.875rem;
-    font-size: 0.6875rem;
+    margin: 0 0 .75rem;
+    font-size: .6875rem;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--edu-ink);
   }
 
   .edu-work__foot {
-    margin: 1rem 0 0;
-    padding-top: 0.875rem;
-    max-width: 66ch;
+    margin: .75rem 0 0;
+    padding-top: .625rem;
     border-top: 1px solid var(--edu-rule);
-    font-size: 0.8125rem;
+    font-size: .8125rem;
     line-height: 1.6;
   }
 
-  /* ---------- Steps ---------- */
+  .edu-use-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem 1.25rem;
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: .8125rem;
+    line-height: 1.6;
+  }
+
   .edu-steps {
     margin: 0;
     padding: 0;
     list-style: none;
     counter-reset: edu-step;
     display: grid;
-    gap: 0.75rem;
+    gap: .625rem;
   }
 
   .edu-steps > li {
     counter-increment: edu-step;
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
-    gap: 0.5rem 0.875rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: .25rem .75rem;
     align-items: start;
   }
 
@@ -1067,12 +1149,12 @@ const faqSchema = {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: 50%;
     background-color: var(--edu-brand);
-    color: #ffffff;
-    font-size: 0.75rem;
+    color: #fff;
+    font-size: .6875rem;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
@@ -1080,7 +1162,7 @@ const faqSchema = {
   .edu-steps__label {
     display: block;
     grid-column: 2;
-    font-size: 0.8125rem;
+    font-size: .8125rem;
     font-weight: 700;
     color: var(--edu-ink);
   }
@@ -1090,7 +1172,7 @@ const faqSchema = {
   }
 
   .edu-steps--flat {
-    margin-top: 1rem;
+    margin-top: .75rem;
   }
 
   .edu-steps--flat .edu-math {
@@ -1101,41 +1183,40 @@ const faqSchema = {
   /* ---------- Math ---------- */
   .edu-math {
     display: block;
-    padding: 0.625rem 0.875rem;
+    padding: .5rem .75rem;
     border: 1px solid var(--edu-rule);
     border-radius: 8px;
     background-color: var(--c4u-formula-bg, #f1f5f9);
     font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.8125rem;
-    line-height: 1.85;
+    font-size: .8125rem;
+    line-height: 1.75;
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
     color: var(--edu-ink);
     overflow-x: auto;
   }
 
   .edu-math--result {
     border-color: var(--edu-brand);
-    font-size: 0.9375rem;
+    font-size: .875rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
+    letter-spacing: .04em;
     color: var(--edu-brand);
   }
 
   .edu-math--block {
-    margin-top: 0.875rem;
-    max-width: 34rem;
+    margin-top: .625rem;
   }
 
   .edu-caption {
-    margin: 0.75rem 0 0;
-    max-width: 68ch;
-    font-size: 0.8125rem;
+    margin: .625rem 0 0;
+    font-size: .8125rem;
     line-height: 1.6;
   }
 
   /* ---------- Tables ---------- */
   .edu-table-wrap {
-    margin: 1.5rem 0 0;
+    margin: 1rem 0 0;
     border: 1px solid var(--edu-rule);
     border-radius: 10px;
     overflow: hidden;
@@ -1144,25 +1225,22 @@ const faqSchema = {
   .edu-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.875rem;
+    font-size: .8125rem;
     line-height: 1.5;
     text-align: left;
-  }
-
-  .edu-table caption {
-    text-align: left;
+    font-variant-numeric: tabular-nums;
   }
 
   .edu-table thead th {
     position: sticky;
     top: 0;
     z-index: 1;
-    padding: 0.625rem 0.875rem;
+    padding: .5rem .75rem;
     background-color: var(--edu-surface-2);
     border-bottom: 1px solid var(--edu-rule);
-    font-size: 0.625rem;
+    font-size: .625rem;
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: .1em;
     text-transform: uppercase;
     color: var(--edu-body);
     white-space: nowrap;
@@ -1170,7 +1248,7 @@ const faqSchema = {
 
   .edu-table tbody th,
   .edu-table tbody td {
-    padding: 0.5625rem 0.875rem;
+    padding: .5rem .75rem;
     border-bottom: 1px solid var(--edu-rule);
     vertical-align: top;
   }
@@ -1193,72 +1271,64 @@ const faqSchema = {
     background-color: var(--edu-surface);
   }
 
-  .edu-num {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  /* ---------- Use cases ---------- */
+  /* ---------- Uses, examples and FAQ ---------- */
   .edu-uses {
-    margin: 1.25rem 0 0;
+    margin: 1rem 0 0;
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 0 1.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
     border-top: 1px solid var(--edu-rule);
   }
 
   .edu-uses li {
     display: grid;
-    gap: 0.15rem;
-    padding: 0.875rem 0;
+    gap: .1rem;
+    padding: .75rem 0;
     border-bottom: 1px solid var(--edu-rule);
   }
 
   .edu-uses__term {
-    font-size: 0.875rem;
+    font-size: .8125rem;
     font-weight: 700;
     color: var(--edu-ink);
   }
 
   .edu-uses__desc {
-    max-width: 46ch;
-    font-size: 0.8125rem;
+    font-size: .8125rem;
     line-height: 1.6;
   }
 
-  /* ---------- Examples ---------- */
   .edu-examples {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .875rem;
+    margin-top: 1rem;
   }
 
   .edu-example {
     display: grid;
     align-content: start;
-    gap: 0.625rem;
-    padding: 1.125rem;
+    gap: .5rem;
+    padding: 1rem;
     border: 1px solid var(--edu-rule);
     border-radius: 10px;
-    background-color: var(--c4u-bg-card, #ffffff);
+    background-color: var(--c4u-bg-card, #fff);
   }
 
   .edu-example__tag {
     margin: 0;
-    font-size: 0.625rem;
+    font-size: .625rem;
     font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--edu-brand);
   }
 
   .edu-example__q {
     margin: 0;
-    font-size: 0.875rem;
+    font-size: .875rem;
     font-weight: 600;
     line-height: 1.5;
     color: var(--edu-ink);
@@ -1266,17 +1336,19 @@ const faqSchema = {
 
   .edu-example__a {
     margin: 0;
-    padding-top: 0.625rem;
+    padding-top: .5rem;
     border-top: 1px solid var(--edu-rule);
-    font-size: 0.8125rem;
+    font-size: .8125rem;
     line-height: 1.6;
     font-weight: 600;
     color: var(--edu-ink);
   }
 
-  /* ---------- FAQ ---------- */
   .edu-faq {
-    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    margin-top: 1rem;
     border-top: 1px solid var(--edu-rule);
   }
 
@@ -1289,14 +1361,14 @@ const faqSchema = {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.875rem 0;
+    padding: .75rem 0;
     list-style: none;
     cursor: pointer;
-    font-size: 0.9375rem;
+    font-size: .875rem;
     font-weight: 600;
     line-height: 1.45;
     color: var(--edu-ink);
-    transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: color 200ms cubic-bezier(.16, 1, .3, 1);
   }
 
   .edu-faq__q::-webkit-details-marker {
@@ -1310,7 +1382,7 @@ const faqSchema = {
   .edu-faq__icon {
     flex: none;
     color: var(--edu-body);
-    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 200ms cubic-bezier(.16, 1, .3, 1);
   }
 
   .edu-faq__item[open] .edu-faq__icon {
@@ -1319,10 +1391,9 @@ const faqSchema = {
 
   .edu-faq__a {
     margin: 0;
-    padding: 0 2rem 1rem 0;
-    max-width: 70ch;
-    font-size: 0.875rem;
-    line-height: 1.7;
+    padding: 0 1.5rem .875rem 0;
+    font-size: .8125rem;
+    line-height: 1.65;
   }
 
   /* ---------- Closing links ---------- */
@@ -1330,22 +1401,21 @@ const faqSchema = {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.5rem 1.25rem;
-    margin: 2.5rem 0 0;
-    padding-top: 1.25rem;
+    gap: .5rem 1.25rem;
+    margin: 1.5rem 0 0;
+    padding-top: 1rem;
     border-top: 1px solid var(--edu-rule);
-    font-size: 0.8125rem;
+    font-size: .8125rem;
   }
 
   .edu-links__label {
-    font-size: 0.625rem;
+    font-size: .625rem;
     font-weight: 800;
-    letter-spacing: 0.12em;
+    letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--edu-body);
   }
 
-  /* ---------- Screen reader only ---------- */
   .edu-sr-only {
     position: absolute;
     width: 1px;
@@ -1359,22 +1429,53 @@ const faqSchema = {
   }
 
   /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .edu-header {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .edu-toc {
+      margin-top: .5rem;
+    }
+
+    .edu-section {
+      grid-template-columns: 1fr;
+      gap: .75rem;
+    }
+
+    .edu-section__head {
+      position: static;
+    }
+  }
+
   @media (max-width: 640px) {
     .edu {
-      margin-top: 2.5rem;
+      margin-top: 1.5rem;
     }
 
     .edu-h2--lead {
       font-size: 1.375rem;
     }
 
+    .edu-toc__list {
+      grid-template-columns: 1fr;
+    }
+
     .edu-definition {
-      font-size: 1rem;
-      padding: 1rem;
+      font-size: .9375rem;
+      padding: .875rem;
+    }
+
+    .edu-uses,
+    .edu-examples,
+    .edu-faq,
+    .edu-use-list {
+      grid-template-columns: 1fr;
     }
 
     .edu-example {
-      padding: 1rem;
+      padding: .875rem;
     }
   }
 
