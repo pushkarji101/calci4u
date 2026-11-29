@@ -1,5 +1,9 @@
 ---
 import BMIGauge from '../BMIGauge/BMIGauge.astro';
+import CalculatorResult from '../Calculator/CalculatorResult.astro';
+import CalculatorResultBreakdown from '../Calculator/CalculatorResultBreakdown.astro';
+import CalculatorResultSteps from '../Calculator/CalculatorResultSteps.astro';
+import CalculatorCopyButton from '../Calculator/CalculatorCopyButton.astro';
 
 interface Props {
   calculatorId: string;
@@ -8,16 +12,37 @@ interface Props {
     primaryLabel: string;
     breakdown: { label: string; value: string; highlight?: boolean }[];
     steps: string[];
+    visualBreakdown?: {
+      years: number;
+      months: number;
+      days: number;
+      totalMonths: number;
+      totalWeeks: number;
+      totalDays: number;
+      totalHours: number;
+      nextBirthday: {
+        date: string;
+        weekday: string;
+        daysUntil: number;
+      };
+    };
+    additionalStats?: {
+      heartbeats: number;
+      breaths: number;
+      sleeps: number;
+      blinks: number;
+    };
   };
 }
 
 const { calculatorId, initialResult } = Astro.props;
+const isBmi = calculatorId === 'bmi-calculator';
 ---
 
-<div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm flex flex-col justify-between" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
+<div class="rounded-[12px] border p-4 sm:p-6 shadow-sm flex flex-col justify-between" style="background-color:var(--c4u-calc-card-bg,#ffffff);border-color:var(--c4u-calc-card-border,#e2e8f0)">
   <div>
     <!-- Result Header -->
-    <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+    <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-calc-card-border,#e2e8f0)">
       <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
         <span class="w-6 h-6 rounded-full text-emerald-600 flex items-center justify-center text-xs" style="background-color:var(--c4u-step-green-bg,#ecfdf5)">2</span>
         <span>Calculation Result</span>
@@ -31,54 +56,25 @@ const { calculatorId, initialResult } = Astro.props;
     <!-- Live Output Container -->
     <div id={`result-container-${calculatorId}`} class="space-y-3 sm:space-y-4" aria-live="polite">
       <!-- Primary Big Metric Block -->
-      <div id="primary-result-block" class="p-4 sm:p-5 rounded-[10px] border text-center transition-colors duration-200" style="background:linear-gradient(135deg,var(--c4u-info-box,rgba(239,246,255,0.70)),var(--c4u-bg-card,#fff));border-color:var(--c4u-info-border,rgba(191,219,254,0.70))">
-        <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider block mb-1" id="primary-metric-label" style="color:var(--c4u-text-muted,#616161)">
-          {initialResult?.primaryLabel ?? 'Estimated Value'}
-        </span>
-        <output class="text-3xl sm:text-4xl font-extrabold text-[#0078d4] block font-mono tracking-tight" id="primary-output" aria-labelledby="primary-metric-label">
-          {initialResult?.primaryResult ?? '--'}
-        </output>
-      </div>
+      <CalculatorResult
+        label={initialResult?.primaryLabel ?? 'Estimated Value'}
+        value={initialResult?.primaryResult ?? '--'}
+        variant="primary"
+      />
 
       <!-- BMI Health Status Indicator (BMI calculator only) -->
-      {calculatorId === 'bmi-calculator' && (
-        <BMIGauge />
-      )}
+      {isBmi && <BMIGauge />}
 
       <!-- Secondary Breakdown Details -->
-      <div class="space-y-1.5 sm:space-y-2 text-xs pt-1" id="breakdown-list">
-        {initialResult?.breakdown?.map((b) => (
-          <div class="flex justify-between items-center py-1.5 border-b border-b-0 last:border-b-0 text-xs" style="border-color:var(--c4u-border-muted,#f1f5f9)">
-            <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">{b.label}:</span>
-            <span class={b.highlight ? 'font-bold text-[#0078d4] text-sm font-mono' : 'font-bold text-[#0e1726] font-mono'} style={b.highlight ? 'color:#0078d4' : 'color:var(--c4u-text-dark,#0e1726)'}>{b.value}</span>
-          </div>
-        )) ?? ''}
-      </div>
+      <CalculatorResultBreakdown items={initialResult?.breakdown ?? []} />
 
       <!-- Step-by-Step Walkthrough Section -->
-      <div class="pt-3 sm:pt-4 border-t" id="calculation-steps-container" style="border-color:var(--c4u-border-muted,#f1f5f9)">
-        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider block mb-2" style="color:var(--c4u-text-faint,#9ca3af)">Step-by-Step Breakdown:</span>
-        <ol class="list-decimal list-inside space-y-1.5 text-xs p-3 sm:p-4 rounded-[8px] border" id="calculation-steps-list" style="background-color:var(--c4u-result-step-bg,#f8fafc);border-color:var(--c4u-border-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)">
-          {initialResult?.steps?.map((s) => (
-            <li>{s}</li>
-          )) ?? <li>Enter your values on the left to see the step-by-step formula execution.</li>}
-        </ol>
-      </div>
+      <CalculatorResultSteps steps={initialResult?.steps ?? []} />
     </div>
   </div>
 
   <!-- Result Actions -->
-  <div class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t flex flex-col sm:flex-row items-center gap-2 sm:gap-3" style="border-color:var(--c4u-border-muted,#f1f5f9)">
-    <button
-      type="button"
-      id="copy-result-btn"
-      class="w-full sm:w-auto flex-1 min-h-[44px] px-4 py-2.5 text-xs font-bold text-[#0078d4] border rounded-[8px] transition-colors duration-200 flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[#0078d4]"
-      style="background-color:var(--c4u-info-box,rgba(239,246,255,0.60));border-color:rgba(0,120,212,0.30)"
-    >
-      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-      </svg>
-      <span id="copy-btn-text">Copy Result</span>
-    </button>
+  <div class="mt-5 sm:mt-6 pt-4 sm:pt-5 border-t flex flex-col sm:flex-row items-center gap-2 sm:gap-3" style="border-color:var(--c4u-calc-card-border,#e2e8f0)">
+    <CalculatorCopyButton label="Copy Result" />
   </div>
 </div>

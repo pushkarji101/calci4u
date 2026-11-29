@@ -1,5 +1,6 @@
 ---
 import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import CalculatorCard from '../../components/Calculator/CalculatorCard.astro';
 import GradeCalculatorForm from '../../components/GradeCalculator/GradeCalculatorForm.astro';
 import GradeCalculatorResult from '../../components/GradeCalculator/GradeCalculatorResult.astro';
 import { calculators } from '../../data/calculators';
@@ -26,21 +27,25 @@ const initialPlan = computeFinalGradePlan(initial.weightedPointsSum, defaultTarg
   description="Free weighted grade calculator. Enter assignments, exams and their weights to get your course grade, letter grade, and exactly what you need on remaining work to reach your target."
 >
   <div slot="calculator-form" class="h-full">
-    <GradeCalculatorForm
-      calculatorId={calculator.id}
-      components={defaultComponents}
-      targetGrade={defaultTarget}
-      gradingScale="standard"
-    />
+    <CalculatorCard className="h-full">
+      <GradeCalculatorForm
+        calculatorId={calculator.id}
+        components={defaultComponents}
+        targetGrade={defaultTarget}
+        gradingScale="standard"
+      />
+    </CalculatorCard>
   </div>
 
   <div slot="calculator-result" class="h-full">
-    <GradeCalculatorResult
-      calculatorId={calculator.id}
-      initial={initial}
-      plan={initialPlan}
-      targetGrade={defaultTarget}
-    />
+    <CalculatorCard className="h-full">
+      <GradeCalculatorResult
+        calculatorId={calculator.id}
+        initial={initial}
+        plan={initialPlan}
+        targetGrade={defaultTarget}
+      />
+    </CalculatorCard>
   </div>
 
   <section slot="extra-content" class="my-8 sm:my-10 space-y-6">

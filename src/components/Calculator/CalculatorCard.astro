@@ -1,0 +1,23 @@
+---
+/**
+ * CalculatorCard — universal container for calculator form or result content.
+ * Consistent card surface, border, radius and padding across all calculator
+ * pages. Presentational only: no calculation logic.
+ */
+interface Props {
+  className?: string;
+  style?: string;
+}
+
+const {
+  className = '',
+  style = ''
+} = Astro.props;
+---
+
+<div
+  class={['rounded-[12px] border p-4 sm:p-6 shadow-sm flex flex-col', className].filter(Boolean).join(' ')}
+  style={`background-color:var(--c4u-calc-card-bg,#ffffff);border-color:var(--c4u-calc-card-border,#e2e8f0);${style}`}
+>
+  <slot />
+</div>

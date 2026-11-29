@@ -1,0 +1,147 @@
+---
+/**
+ * CalculatorInput — a single labelled form field with optional unit badge,
+ * help text and inline error message. Every input receives a persistent,
+ * visible label (never placeholder-only) so the control is understandable in
+ * isolation. Keeps the stable DOM IDs the calculator client script relies on.
+ */
+import type { CalculatorInput as CalcInput } from '../../data/calculators';
+
+interface Props {
+  /** Calculator id used to namespace field ids. */
+  calculatorId: string;
+  /** Field definition from the calculator data. */
+  input: CalcInput;
+  /** Pre-rendered display value (used for currency locale grouping). */
+  value: string | number;
+  /** Unit label shown as a small badge beside the field (e.g. ₹, %, Years). */
+  unitLabel?: string;
+  /** When true, styles the unit badge as a currency symbol. */
+  currencyField?: boolean;
+  /** Currency symbol for the unit badge / data attributes. */
+  currencySymbol?: string;
+  /** Help text rendered below the field. */
+  helpText?: string;
+  /** Validation error message; when non-empty the field is marked invalid. */
+  errorMessage?: string;
+  /** Extra data attributes forwarded to the input element. */
+  dataAttrs?: Record<string, string>;
+  /** Whether the field is required. */
+  required?: boolean;
+}
+
+const {
+  calculatorId,
+  input,
+  value,
+  unitLabel,
+  currencyField = false,
+  currencySymbol,
+  helpText = input.helpText,
+  errorMessage = '',
+  dataAttrs = {},
+  required = input.defaultValue !== ''
+} = Astro.props;
+
+const fieldId = `input-${input.name}`;
+const helpId = helpText ? `help-${input.name}` : undefined;
+const errorId = `error-${input.name}`;
+const unitId = unitLabel ? `unit-${input.name}-${calculatorId}` : undefined;
+const describedBy = [helpId, errorId].filter(Boolean).join(' ') || undefined;
+
+const isSelect = input.type === 'select';
+const isCurrencyText = currencyField;
+---
+
+<div class="space-y-1" data-field={input.name}>
+  <div class="flex justify-between items-center mb-1 gap-2">
+    <label
+      for={fieldId}
+      class="text-xs sm:text-sm font-semibold leading-none block"
+      style="color:var(--c4u-calc-label,#0e1726)"
+    >
+      {input.label}
+    </label>
+    {unitLabel && (
+      <span
+        id={unitId}
+        class="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-[4px] shrink-0 whitespace-nowrap"
+        style="color:var(--c4u-calc-unit-text,#616161);background-color:var(--c4u-calc-unit-bg,#f1f5f9)"
+        data-currency-symbol={currencyField ? currencySymbol ?? undefined : undefined}
+      >
+        {unitLabel}
+      </span>
+    )}
+  </div>
+
+  {isSelect ? (
+    <select
+      id={fieldId}
+      name={input.name}
+      class="c4u-input w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200 cursor-pointer"
+      style="background-color:var(--c4u-calc-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-calc-input-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+      autocomplete="off"
+      aria-describedby={describedBy}
+      aria-invalid={errorMessage ? 'true' : 'false'}
+      required={required}
+    >
+      {input.options?.map((opt) => (
+        <option value={opt.value} selected={String(opt.value) === String(input.defaultValue)}>
+          {opt.label}
+        </option>
+      ))}
+    </select>
+  ) : isCurrencyText ? (
+    <input
+      type="text"
+      id={fieldId}
+      name={input.name}
+      value={value}
+      inputmode="decimal"
+      required={required}
+      autocomplete="off"
+      class="c4u-input w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200"
+      style="background-color:var(--c4u-calc-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-calc-input-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+      aria-describedby={describedBy}
+      aria-invalid={errorMessage ? 'true' : 'false'}
+      data-currency-input="true"
+      data-currency-symbol={currencySymbol ?? ''}
+      data-min={input.min ?? ''}
+      data-max={input.max ?? ''}
+      {...dataAttrs}
+    />
+  ) : (
+    <input
+      type={input.type as 'number' | 'text' | 'date' | 'time'}
+      id={fieldId}
+      name={input.name}
+      value={value}
+      min={input.min ?? undefined}
+      max={input.max ?? undefined}
+      step="any"
+      required={required}
+      autocomplete="off"
+      inputmode={input.type === 'number' ? 'decimal' : undefined}
+      class="c4u-input w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200"
+      style="background-color:var(--c4u-calc-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-calc-input-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
+      aria-describedby={describedBy}
+      aria-invalid={errorMessage ? 'true' : 'false'}
+      {...dataAttrs}
+    />
+  )}
+
+  {helpText && (
+    <p id={helpId} class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-calc-help-text,#616161)">
+      {helpText}
+    </p>
+  )}
+  <p
+    id={errorId}
+    class={['mt-1 text-[11px] font-semibold', errorMessage ? 'text-[#a80000] dark:text-[#f85149]' : 'hidden'].filter(Boolean).join(' ')}
+    role="alert"
+    aria-live="polite"
+    style="color:var(--c4u-calc-error-text,#a80000)"
+  >
+    {errorMessage}
+  </p>
+</div>

@@ -3,6 +3,7 @@ import EmiEducation from '../../components/EmiEducation/EmiEducation.astro';
 import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
 import CalculatorForm from '../../components/CalculatorForm/CalculatorForm.astro';
 import ResultCard from '../../components/ResultCard/ResultCard.astro';
+import CalculatorCard from '../../components/Calculator/CalculatorCard.astro';
 import { calculators } from '../../data/calculators';
 import { executeCalculator } from '../../utils/calculations';
 
@@ -43,11 +44,15 @@ const webPageSchema = {
   </Fragment>
 
   <div slot="calculator-form" class="h-full" data-calculator data-slug={calculator.slug} data-calc-id={calculator.id}>
-    <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} categoryId={calculator.categoryId} slug={calculator.slug} />
+    <CalculatorCard className="h-full">
+      <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} categoryId={calculator.categoryId} slug={calculator.slug} />
+    </CalculatorCard>
   </div>
 
   <div slot="calculator-result" class="h-full">
-    <ResultCard calculatorId={calculator.id} initialResult={initialResult} />
+    <CalculatorCard className="h-full">
+      <ResultCard calculatorId={calculator.id} initialResult={initialResult} />
+    </CalculatorCard>
   </div>
 
   <EmiEducation slot="educational" />

@@ -56,10 +56,26 @@ const calculatorDirectory = directoryGroups.map((group) => ({
 }));
 
 const platformFaqs = [
-  { question: 'Are Calci4U calculators free?', answer: 'Yes. All calculators on Calci4U are free to use, with no account required.' },
-  { question: 'Is my data private?', answer: 'Yes. Calculations run in your browser. Your inputs are not sent to our servers.' },
-  { question: 'Do calculators work on mobile?', answer: 'Yes. The site is responsive and designed for phones, tablets, and desktop.' },
-  { question: 'How do I find the right calculator?', answer: 'Use the search bar to find calculators by name or keyword, or browse by category below.' },
+  {
+    question: 'What is Calci4U, and how does it work?',
+    answer: `Calci4U is a platform of free online calculators for finance, health, mathematics, dates, and unit conversions. Enter your values, and each tool applies a standard formula to return an instant result — all calculated locally in your browser, with nothing to install.`,
+  },
+  {
+    question: 'Are Calci4U calculators free to use?',
+    answer: `Yes. Every calculator on Calci4U is free to use. No account, registration, or payment is required, and you can run unlimited calculations directly in your browser.`,
+  },
+  {
+    question: 'How accurate are the calculations on Calci4U?',
+    answer: `Calci4U calculations use standard formulas and run locally in your browser. Results are intended for general informational purposes and may not reflect country-specific rules, taxes, or regulations. For critical financial or health decisions, verify figures with a qualified professional.`,
+  },
+  {
+    question: 'Do Calci4U calculators work on mobile phones?',
+    answer: `Yes. Calci4U is fully responsive, so calculators adapt to phones, tablets, and desktops. Touch-friendly inputs and readable results make them practical on any device — no app to download.`,
+  },
+  {
+    question: 'Do I need to create an account to use Calci4U?',
+    answer: `No. You don't need an account or registration. Open any calculator and start using it immediately.`,
+  },
 ];
 
 const websiteSchema = {
@@ -108,41 +124,63 @@ const websiteSchema = {
     </div>
   </section>
 
-  <section class="py-10 sm:py-14" aria-labelledby="popular-calculators-title">
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6 sm:mb-8">
-      <div>
-        <p class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#0078d4] dark:text-[#58a6ff]">Popular tools</p>
-        <h2 id="popular-calculators-title" class="mt-1 text-[24px] sm:text-[32px] font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
-          Popular Calculators
-        </h2>
+  <section class="py-10 sm:py-16" aria-labelledby="popular-calculators-title">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[50px] text-xs font-bold border mb-3" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0078d4]" aria-hidden="true"></span>
+            <span style="color:#0078d4">Popular tools</span>
+          </div>
+          <h2 id="popular-calculators-title" class="text-[26px] sm:text-[34px] font-extrabold tracking-tight leading-[1.15]" style="color:var(--c4u-text,#0e1726)">
+            Popular Calculators
+          </h2>
+          <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            Most-used calculation tools trusted by students, professionals, and everyday users.
+          </p>
+        </div>
+        <a href="/calculators/" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-5 py-2.5 text-[14px] font-semibold text-white bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] rounded-[8px] shadow-sm hover:shadow-md hover:-translate-y-px active:translate-y-0 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]">
+          <span>View all calculators</span>
+          <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+        </a>
       </div>
-      <a href="/calculators/" class="text-sm font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] rounded">
-        View all calculators
-      </a>
-    </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-      {popularCalculators.map((calc) => (
-        <CalculatorCard calculator={calc} hideCta />
-      ))}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+        {popularCalculators.map((calc, i) => (
+          <CalculatorCard
+            calculator={calc}
+            hideCta={false}
+            ctaLabel="Open Calculator"
+            showNewBadge={calc.isRecentlyAdded}
+            showPopularBadge={calc.isPopular && i > 0}
+          />
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="py-10 sm:py-14 border-t" style="border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="browse-categories-title">
-    <div class="max-w-2xl mb-6 sm:mb-8">
-      <p class="text-[12px] font-semibold tracking-[0.08em] uppercase text-[#0078d4] dark:text-[#58a6ff]">Categories</p>
-      <h2 id="browse-categories-title" class="mt-1 text-[24px] sm:text-[32px] font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
-        Browse by Category
-      </h2>
-      <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
-        Explore calculators by topic. Every category links to its full tool list.
-      </p>
-    </div>
+  <section class="py-10 sm:py-16 border-t" style="border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="browse-categories-title">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 sm:gap-6 mb-8 sm:mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-[50px] text-xs font-bold border mb-3" style="background-color:var(--c4u-step-bg,#eff6fc);border-color:rgba(191,219,254,0.70)">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0078d4]" aria-hidden="true"></span>
+            <span style="color:#0078d4">Categories</span>
+          </div>
+          <h2 id="browse-categories-title" class="text-[26px] sm:text-[34px] font-extrabold tracking-tight leading-[1.15]" style="color:var(--c4u-text,#0e1726)">
+            Browse by Category
+          </h2>
+          <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+            Explore calculators organized by topic. Every category links to its full tool list with formulas and step-by-step examples.
+          </p>
+        </div>
+      </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-      {categories.map((category) => (
-        <CategoryCard category={category} shortDescription={categoryShortDescriptions[category.id]} hideCta />
-      ))}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+        {categories.map((category) => (
+          <CategoryCard category={category} shortDescription={categoryShortDescriptions[category.id]} hideCta />
+        ))}
+      </div>
     </div>
   </section>
 

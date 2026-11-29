@@ -3,6 +3,7 @@ import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
 import RatioCalculatorForm from '../../components/RatioCalculator/RatioCalculatorForm.astro';
 import RatioCalculatorResult from '../../components/RatioCalculator/RatioCalculatorResult.astro';
 import RatioEducation from '../../components/RatioEducation/RatioEducation.astro';
+import CalculatorCard from '../../components/Calculator/CalculatorCard.astro';
 import { calculators } from '../../data/calculators';
 import { solveRatio } from '../../utils/calculations/ratio';
 
@@ -47,11 +48,15 @@ const webPageSchema = {
   </Fragment>
 
   <div slot="calculator-form" class="h-full" data-ratio-calculator>
-    <RatioCalculatorForm />
+    <CalculatorCard className="h-full">
+      <RatioCalculatorForm />
+    </CalculatorCard>
   </div>
 
   <div slot="calculator-result" class="h-full">
-    <RatioCalculatorResult initialResult={defaultSolution} />
+    <CalculatorCard className="h-full">
+      <RatioCalculatorResult initialResult={defaultSolution} />
+    </CalculatorCard>
   </div>
 
   <RatioEducation slot="educational" />

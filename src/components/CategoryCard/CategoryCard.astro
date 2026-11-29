@@ -16,31 +16,32 @@ const description = shortDescription ?? category.description;
 
 <a
   href={`/categories/${category.slug}/`}
-  class="group block rounded-xl border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[#0078d4]/40 dark:hover:border-[#58a6ff]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+  class="group relative block rounded-[12px] border p-5 sm:p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-[#0078d4]/50 dark:hover:border-[#58a6ff]/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
   style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)"
 >
-  <div class="flex items-start gap-3 mb-3">
-    <div
-      class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
-      style={`background-color: ${category.color}15;`}
-    >
-      <span class="text-lg" aria-hidden="true">{category.icon}</span>
+  <div class="overflow-hidden">
+    <div class="flex items-start gap-3 mb-3">
+      <div
+        class="w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110"
+        style={`background-color: ${category.color}15;border:1px solid ${category.color}33`}
+      >
+        <span class="text-xl" aria-hidden="true">{category.icon}</span>
+      </div>
+      <div class="min-w-0 flex-1">
+        <h3 class="text-[15px] sm:text-[16px] font-bold tracking-tight leading-tight group-hover:text-[#0078d4] dark:group-hover:text-[#58a6ff] transition-colors duration-200" style="color:var(--c4u-text,#0e1726)">
+          {category.shortTitle}
+        </h3>
+        <span class="inline-flex items-center gap-1.5 mt-1 text-[11px] font-semibold rounded-full px-2 py-0.5" style="background-color:var(--c4u-tag-category,#eff6fc);color:var(--c4u-step-text,#0078d4)">
+          <span aria-hidden="true">🧮</span> {categoryCalculators.length} tools
+        </span>
+      </div>
     </div>
-    <div class="min-w-0 flex-1">
-      <h3 class="text-[15px] sm:text-[16px] font-bold tracking-tight leading-tight group-hover:text-[#0078d4] dark:group-hover:text-[#58a6ff] transition-colors duration-200" style="color:var(--c4u-text,#0e1726)">
-        {category.shortTitle}
-      </h3>
-      <span class="text-[12px] font-medium text-[#0078d4] dark:text-[#58a6ff]">
-        {categoryCalculators.length} calculators
-      </span>
+    <p class={`text-[13px] leading-relaxed line-clamp-2 ${hideCta ? '' : 'mb-4'}`} style="color:var(--c4u-text-muted,#616161)">
+      {description}
     </div>
-  </div>
-  <p class={`text-[13px] leading-relaxed line-clamp-2 ${hideCta ? '' : 'mb-4'}`} style="color:var(--c4u-text-muted,#616161)">
-    {description}
-  </p>
   {!hideCta && (
-    <span class="inline-flex items-center gap-1 text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline">
-      <span>Explore Category</span>
+    <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline transition-colors duration-200">
+      <span>Explore {category.shortTitle}</span>
       <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
     </span>
   )}

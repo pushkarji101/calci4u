@@ -1,0 +1,65 @@
+---
+/**
+ * CalculatorHeader — page header for a calculator: category tag, optional
+ * popularity badge, H1 title and short description. Mirrors the header that
+ * previously lived in CalculatorLayout so every calculator page keeps a
+ * consistent title area.
+ */
+import type { Calculator } from '../../data/calculators';
+
+interface Props {
+  calculator: Calculator;
+  title?: string;
+  description?: string;
+  /** Override the category label chip. */
+  categoryLabel?: string;
+  /** Hide the category chip entirely. */
+  hideCategoryChip?: boolean;
+}
+
+const {
+  calculator,
+  title,
+  description,
+  categoryLabel,
+  hideCategoryChip = false
+} = Astro.props;
+
+const displayTitle = title ?? calculator.title;
+const displayDescription = description ?? calculator.fullDescription;
+const chipLabel = categoryLabel ?? calculator.categoryName.replace(' Calculators', '');
+---
+
+<header class="my-6 sm:my-8 space-y-3">
+  <div class="flex flex-wrap items-center gap-2">
+    {!hideCategoryChip && (
+      <span
+        class="inline-block px-3 py-1 text-xs font-bold rounded-[50px] border"
+        style="background-color:var(--c4u-step-bg,#eff6fc);color:var(--c4u-step-text,#0078d4);border-color:rgba(191,219,254,0.70)"
+      >
+        {chipLabel}
+      </span>
+    )}
+    {calculator.isPopular && (
+      <span
+        class="inline-block px-2.5 py-0.5 text-xs font-bold rounded-[50px] border"
+        style="background-color:var(--c4u-tag-popular,#fffbeb);color:#b45309;border-color:rgba(252,211,77,0.60)"
+      >
+        <span aria-hidden="true">★</span> Popular Tool
+      </span>
+    )}
+  </div>
+
+  <h1
+    class="text-3xl sm:text-4xl font-extrabold tracking-tight"
+    style="color:var(--c4u-text,#0e1726)"
+  >
+    {displayTitle}
+  </h1>
+
+  {displayDescription && (
+    <p class="text-sm sm:text-base max-w-3xl leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      {displayDescription}
+    </p>
+  )}
+</header>

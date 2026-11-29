@@ -102,9 +102,9 @@ const organizationSchema = {
       (function () {
         try {
           var saved = localStorage.getItem('c4u-theme');
-          // Default to dark (night) mode for new visitors. Only a previously
+          // Default to light mode for new visitors. Only a previously
           // saved explicit choice ("light" or "dark") overrides this default.
-          var isDark = saved ? saved === 'dark' : true;
+          var isDark = saved ? saved === 'dark' : false;
           if (isDark) {
             document.documentElement.classList.add('dark');
           } else {

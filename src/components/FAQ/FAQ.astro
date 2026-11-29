@@ -16,6 +16,8 @@ interface Props {
 
 const { faqs, heading = 'Frequently Asked Questions', id = 'faq', cv = false, structuredData = true } = Astro.props;
 
+const stripHtml = (html = '') => String(html).replace(/<[^>]*>/g, '');
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -24,32 +26,64 @@ const faqSchema = {
     name: faq.question,
     acceptedAnswer: {
       '@type': 'Answer',
-      text: faq.answer,
+      text: stripHtml(faq.answer),
     },
   })),
 };
 ---
 
-<section class:list={['mt-10 sm:mt-12 c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm', { 'c4u-cv': cv }]} aria-labelledby={`${id}-heading`} style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
-  <h2 id={`${id}-heading`} class="text-[20px] sm:text-[22px] font-bold tracking-tight" style="color:var(--c4u-text,#0e1726)">
+<section
+  id={id}
+  class:list={['mt-10 sm:mt-12 divide-y divide-y-solid', { 'c4u-cv': cv }]}
+  aria-labelledby={`${id}-heading`}
+  style="--tw-divide-color:var(--c4u-border-muted,#f1f5f9)"
+>
+  <h2 id={`${id}-heading`} class="text-[15px] sm:text-[16px] font-medium tracking-tight mb-6 sm:mb-8" style="color:var(--c4u-text,#0e1726)">
     {heading}
   </h2>
 
-  <div class="mt-5 divide-y border-t" style="border-color:var(--c4u-border-muted,#f1f5f9);--tw-divide-color:var(--c4u-border-muted,#f1f5f9)">
+  <div>
     {
       faqs.map((faq, index) => (
-          <details class="group py-3 sm:py-4" open={index === 0}>
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-[8px] text-[15px] sm:text-[16px] font-semibold transition-colors hover:text-[#0078d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] [&::-webkit-details-marker]:hidden" style="color:var(--c4u-text,#0e1726)">
+        <details class="c4u-faq-item group" open={index === 0}>
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-2 rounded-[8px] px-3 py-3.5 sm:py-4 text-[14px] sm:text-[15px] font-medium transition-colors hover:text-[#0078d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4] [&::-webkit-details-marker]:hidden"
+            style="color:var(--c4u-text,#0e1726)"
+          >
             <span>{faq.question}</span>
-            <Icon name="chevron-down" size={18} className="shrink-0 transition-transform duration-200 group-open:rotate-180" style="color:var(--c4u-text-muted,#616161)" />
+            <Icon
+              name="chevron-down"
+              size={14}
+              strokeWidth={1.5}
+              className="shrink-0 transition-transform duration-200 ease-out group-open:rotate-180"
+              style="color:var(--c4u-text-muted,#616161)"
+              aria-hidden="true"
+            />
           </summary>
-          <p class="mt-2 sm:mt-3 pr-8 text-xs sm:text-[14px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
-            {faq.answer}
-          </p>
+          <div class="mt-2.5 sm:mt-3 pr-2">
+            <p class="text-[13px] sm:text-[14px] leading-relaxed" set:html={faq.answer} style="color:var(--c4u-text-muted,#616161)" />
+          </div>
         </details>
       ))
     }
   </div>
 
   {structuredData && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+
+  <script>
+    (function () {
+      var script = document.currentScript;
+      var section = script && script.parentElement;
+      if (!(section instanceof HTMLElement)) return;
+      section.addEventListener('toggle', function (event) {
+        if (!section) return;
+        var target = event.target;
+        if (!(target instanceof HTMLDetailsElement)) return;
+        if (!target.open) return;
+        section.querySelectorAll('details').forEach(function (el) {
+          if (el !== target) el.removeAttribute('open');
+        });
+      });
+    })();
+  </script>
 </section>

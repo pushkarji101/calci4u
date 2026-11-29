@@ -1,0 +1,36 @@
+---
+/**
+ * CalculatorResultBreakdown — secondary result rows (label + value pairs).
+ * Highlighted rows use the accent colour. Keeps the stable breakdown-list id.
+ */
+interface Props {
+  items: { label: string; value: string; highlight?: boolean }[];
+  className?: string;
+}
+
+const { items = [], className = '' } = Astro.props;
+---
+
+<div
+  class={['space-y-1.5 sm:space-y-2 text-xs pt-1', className].filter(Boolean).join(' ')}
+  id="breakdown-list"
+>
+  {items.map((b) => (
+    <div class="flex justify-between items-center py-1.5 border-b border-b-0 last:border-b-0 text-xs" style="border-color:var(--c4u-calc-card-border,#e2e8f0)">
+      <span class="text-xs" style="color:var(--c4u-text-muted,#616161)">
+        {b.label}:
+      </span>
+      <span
+        class="font-bold font-mono"
+        style={b.highlight ? 'color:var(--c4u-calc-result-accent,#0078d4)' : 'color:var(--c4u-text-dark,#0e1726)'}
+      >
+        {b.value}
+      </span>
+    </div>
+  ))}
+  {items.length === 0 && (
+    <p class="text-xs text-center" style="color:var(--c4u-text-muted,#616161)">
+      Enter your values to see the result breakdown.
+    </p>
+  )}
+</div>

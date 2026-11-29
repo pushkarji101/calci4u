@@ -1,0 +1,46 @@
+---
+/**
+ * AdvancedOptions — collapsible section for optional / infrequently used
+ * settings. Keeps essential functionality immediately accessible while
+ * hiding complexity behind a clear disclosure.
+ */
+interface Props {
+  heading?: string;
+  summaryLabel?: string;
+  className?: string;
+  children?: any;
+}
+
+const {
+  heading = 'Advanced Options',
+  summaryLabel = 'Advanced Options',
+  className = '',
+  children
+} = Astro.props;
+---
+
+{children && (
+  <section class={['mt-6 sm:mt-8', className].filter(Boolean).join(' ')}>
+    <h2
+      id="advanced-options-heading"
+      class="text-xs sm:text-sm font-bold uppercase tracking-wider block mb-2"
+      style="color:var(--c4u-text-faint,#9ca3af)"
+    >
+      {heading}
+    </h2>
+    <details class="rounded-[8px] border" style="background-color:var(--c4u-calc-section-bg,#f8fafc);border-color:var(--c4u-calc-card-border,#e2e8f0)">
+      <summary
+        class="flex items-center justify-between p-3 sm:p-4 cursor-pointer list-none rounded-[8px]"
+        style="color:var(--c4u-text,#0e1726)"
+      >
+        <span class="text-sm font-semibold">{summaryLabel}</span>
+        <svg class="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </summary>
+      <div class="p-3 sm:p-4 space-y-3 sm:space-y-4">
+        {children}
+      </div>
+    </details>
+  </section>
+)}

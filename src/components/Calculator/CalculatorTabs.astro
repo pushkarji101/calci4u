@@ -1,0 +1,39 @@
+---
+/**
+ * CalculatorTabs — segmented control / tab list for dividing a calculator
+ * into clearly labelled modes. Provides keyboard-friendly role="tablist"
+ * markup; the active tab is controlled by the parent page.
+ */
+interface Props {
+  tabs: { id: string; label: string }[];
+  activeId: string;
+  className?: string;
+}
+
+const { tabs = [], activeId = '', className = '' } = Astro.props;
+---
+
+<div
+  class={['inline-flex flex-wrap gap-1', className].filter(Boolean).join(' ')}
+  role="tablist"
+  aria-label="Calculator mode"
+>
+  {tabs.map((tab) => {
+    const active = tab.id === activeId;
+    return (
+      <button
+        id={`tab-${tab.id}`}
+        role="tab"
+        aria-selected={active}
+        aria-controls={`panel-${tab.id}`}
+        class="px-3 py-2 text-xs font-medium rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+        style={active
+          ? 'background-color:var(--c4u-calc-btn-primary-bg,#0078d4);color:#ffffff'
+          : 'background-color:var(--c4u-btn-secondary-bg,#f1f5f9);color:var(--c4u-text,#0e1726);border:1px solid var(--c4u-calc-card-border,#e2e8f0)'
+        }
+      >
+        {tab.label}
+      </button>
+    );
+  })}
+</div>

@@ -1,0 +1,38 @@
+---
+/**
+ * CalculatorResultSteps — step-by-step calculation walkthrough. Keeps the
+ * stable IDs the client script populates after every calculation.
+ */
+interface Props {
+  steps: string[];
+  heading?: string;
+  emptyMessage?: string;
+  className?: string;
+}
+
+const {
+  steps = [],
+  heading = 'Step-by-Step Breakdown',
+  emptyMessage = 'Enter your values to see the step-by-step formula execution.',
+  className = ''
+} = Astro.props;
+---
+
+<div
+  class={['pt-3 sm:pt-4 border-t', className].filter(Boolean).join(' ')}
+  id="calculation-steps-container"
+  style="border-color:var(--c4u-calc-card-border,#e2e8f0)"
+>
+  <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider block mb-2" style="color:var(--c4u-text-faint,#9ca3af)">
+    {heading}:
+  </span>
+  <ol
+    class="list-decimal list-inside space-y-1.5 text-xs p-3 sm:p-4 rounded-[8px] border"
+    id="calculation-steps-list"
+    style="background-color:var(--c4u-result-step-bg,#f8fafc);border-color:var(--c4u-border-muted,#f1f5f9);color:var(--c4u-text-muted,#616161)"
+  >
+    {steps.length > 0
+      ? steps.map((s) => <li>{s}</li>)
+      : <li>{emptyMessage}</li>}
+  </ol>
+</div>

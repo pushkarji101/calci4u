@@ -88,17 +88,17 @@ const breadcrumbs = [
   </section>
 
   <!-- Browse by Category -->
-  <section class="py-10 sm:py-12 c4u-cv" aria-labelledby="browse-categories-heading">
-    <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-      <h2 id="browse-categories-heading" class="text-[22px] sm:text-[28px] font-extrabold" style="color:var(--c4u-text,#0e1726)">
+  <section class="py-10 sm:py-16 border-t c4u-cv" style="border-color:var(--c4u-border,#e2e8f0)" aria-labelledby="browse-categories-heading">
+    <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+      <h2 id="browse-categories-heading" class="text-[26px] sm:text-[34px] font-extrabold tracking-tight" style="color:var(--c4u-text,#0e1726)">
         Browse All Calculator Categories
       </h2>
-      <p class="text-[14px] sm:text-[15px] mt-2.5" style="color:var(--c4u-text-muted,#616161)">
+      <p class="mt-2 text-[14px] sm:text-[15px] leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
         Organized into {categories.length} dedicated categories designed to address your exact personal, professional, and academic calculation needs.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
       {categories.map((category) => (
         <CategoryCard category={category} />
       ))}

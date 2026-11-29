@@ -1,0 +1,25 @@
+---
+/**
+ * CalculatorPreset — a quick preset chip that fills example values into the
+ * calculator. Receives a handler name to wire up on the page.
+ */
+interface Props {
+  label: string;
+  values: Record<string, string | number>;
+  className?: string;
+}
+
+const { label, values = {} } = Astro.props;
+
+const valueJson = JSON.stringify(values);
+---
+
+<button
+  type="button"
+  class="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-[8px] border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[#0078d4]"
+  style="background-color:var(--c4u-btn-secondary-bg,#f1f5f9);color:var(--c4u-btn-secondary-text,#0e1726);border-color:var(--c4u-calc-card-border,#e2e8f0)"
+  data-preset={valueJson}
+>
+  <span aria-hidden="true">⚡</span>
+  {label}
+</button>

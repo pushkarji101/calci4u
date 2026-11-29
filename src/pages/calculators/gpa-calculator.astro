@@ -1,5 +1,6 @@
 ---
 import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import CalculatorCard from '../../components/Calculator/CalculatorCard.astro';
 import GpaCalculatorForm from '../../components/GpaCalculator/GpaCalculatorForm.astro';
 import GpaCalculatorResult from '../../components/GpaCalculator/GpaCalculatorResult.astro';
 import { calculators } from '../../data/calculators';
@@ -27,23 +28,27 @@ const initial = computeGpa(defaultCourses, defaultScale, defaultTarget, defaultF
   description="Free GPA calculator. Enter course grades and credits to get your weighted grade point average, percentage equivalent, and exactly what average you need on remaining credits to reach your target GPA."
 >
   <div slot="calculator-form" class="h-full">
-    <GpaCalculatorForm
-      calculatorId={calculator.id}
-      courses={defaultCourses}
-      scaleId={defaultScale}
-      targetGpa={defaultTarget}
-      futureCredits={defaultFuture}
-    />
+    <CalculatorCard className="h-full">
+      <GpaCalculatorForm
+        calculatorId={calculator.id}
+        courses={defaultCourses}
+        scaleId={defaultScale}
+        targetGpa={defaultTarget}
+        futureCredits={defaultFuture}
+      />
+    </CalculatorCard>
   </div>
 
   <div slot="calculator-result" class="h-full">
-    <GpaCalculatorResult
-      calculatorId={calculator.id}
-      initial={initial}
-      scaleMax={initial.scaleMax}
-      targetGpa={defaultTarget}
-      futureCredits={defaultFuture}
-    />
+    <CalculatorCard className="h-full">
+      <GpaCalculatorResult
+        calculatorId={calculator.id}
+        initial={initial}
+        scaleMax={initial.scaleMax}
+        targetGpa={defaultTarget}
+        futureCredits={defaultFuture}
+      />
+    </CalculatorCard>
   </div>
 
   <section slot="extra-content" class="my-8 sm:my-10 space-y-6">

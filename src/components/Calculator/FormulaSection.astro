@@ -1,0 +1,32 @@
+---
+/**
+ * FormulaSection — displays the calculator formula and its plain-language
+ * explanation in a styled code block. Reused by the quick-answer block and
+ * the standard educational content section.
+ */
+interface Props {
+  formula: string;
+  explanation: string;
+  heading?: string;
+  className?: string;
+}
+
+const { formula, explanation, heading = 'Formula', className = '' } = Astro.props;
+---
+
+<section class={['mt-4 sm:mt-6', className].filter(Boolean).join(' ')}>
+  <div class="flex items-center gap-2 mb-2">
+    <span class="text-lg" aria-hidden="true">📐</span>
+    <span class="text-sm font-bold" style="color:var(--c4u-text,#0e1726)">
+      {heading}
+    </span>
+  </div>
+  <div class="p-3 rounded-[8px] font-mono text-sm font-semibold overflow-x-auto border" style="background-color:var(--c4u-formula-bg,#f1f5f9);border-color:var(--c4u-formula-border,#e2e8f0);color:var(--c4u-formula-text,#0078d4)">
+    {formula}
+  </div>
+  {explanation && (
+    <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color:var(--c4u-text-muted,#616161)">
+      {explanation}
+    </p>
+  )}
+</section>

@@ -1,0 +1,59 @@
+---
+/**
+ * CalculatorResult — the primary (most important) result display. Visually
+ * distinct from the input fields: large value, accent colour, centred.
+ * Keeps stable DOM IDs the client script updates after every calculation.
+ */
+interface Props {
+  /** Label shown above the primary value (e.g. "Monthly EMI"). */
+  label: string;
+  /** The primary result value. */
+  value: string;
+  /** Accent variant: 'primary' (blue) | 'success' (green). */
+  variant?: 'primary' | 'success';
+  /** When true, shows a placeholder "--" instead of a value. */
+  empty?: boolean;
+  className?: string;
+}
+
+const {
+  label,
+  value,
+  variant = 'primary',
+  empty = false,
+  className = ''
+} = Astro.props;
+
+const isSuccess = variant === 'success';
+const bgColor = isSuccess
+  ? 'var(--c4u-calc-success-bg,rgba(236,253,245,0.50))'
+  : 'var(--c4u-calc-result-bg,rgba(239,246,255,0.50))';
+const borderColor = isSuccess
+  ? 'var(--c4u-tip-green-border,#a7f3d0)'
+  : 'var(--c4u-calc-result-border,rgba(191,219,254,0.70))';
+const textColor = isSuccess
+  ? 'var(--c4u-calc-success-text,#059669)'
+  : 'var(--c4u-calc-result-accent,#0078d4)';
+---
+
+<div
+  id="primary-result-block"
+  class={['p-4 sm:p-5 rounded-[10px] border text-center transition-colors duration-200', className].filter(Boolean).join(' ')}
+  style={`background:${bgColor};border-color:${borderColor}`}
+>
+  <span
+    class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider block mb-1"
+    id="primary-metric-label"
+    style="color:var(--c4u-text-muted,#616161)"
+  >
+    {label}
+  </span>
+  <output
+    class="text-3xl sm:text-4xl font-extrabold block font-mono tracking-tight"
+    id="primary-output"
+    aria-labelledby="primary-metric-label"
+    style={`color:${textColor}`}
+  >
+    {empty ? '—' : value}
+  </output>
+</div>

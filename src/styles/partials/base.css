@@ -119,3 +119,23 @@ button.c4u-quick-value,
 .c4u-fc-scroll::-webkit-scrollbar-thumb:hover {
   background: var(--c4u-scrollbar-hover);
 }
+
+/* ============================================================
+   FAQ ACCORDION — smooth open/close animation
+   Progressive enhancement: animates height in Chromium 127+,
+   snaps open/closed elsewhere. Native <details> keyboard behavior
+   and accessibility semantics are unchanged.
+   ============================================================ */
+.c4u-faq-item {
+  interpolate-size: allow-keywords;
+}
+.c4u-faq-item::details-content {
+  overflow: hidden;
+  transition: height 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c4u-faq-item::details-content {
+    transition: none;
+  }
+}

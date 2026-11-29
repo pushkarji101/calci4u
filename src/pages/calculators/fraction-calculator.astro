@@ -1,5 +1,6 @@
 ---
 import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import CalculatorCard from '../../components/Calculator/CalculatorCard.astro';
 import FractionGuide from '../../components/FractionEducation/FractionGuide.astro';
 import { calculators } from '../../data/calculators';
 import { executeCalculator } from '../../utils/calculations';
@@ -14,7 +15,8 @@ const initialResult = executeCalculator(calculator.slug, defaultValues);
 
 <CalculatorLayout calculator={calculator} initialResult={initialResult} showFaq={false}>
   <div slot="calculator-form" class="h-full" data-fraction-calc>
-    <p id="calc-error" class="text-xs font-bold text-[#a80000] mb-4 hidden" role="alert" aria-live="polite">Invalid input — denominator cannot be zero.</p>
+    <CalculatorCard className="h-full">
+      <p id="calc-error" class="text-xs font-bold text-[#a80000] mb-4 hidden" role="alert" aria-live="polite">Invalid input — denominator cannot be zero.</p>
 
     <!-- Expression builder -->
     <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm mb-6" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
@@ -64,9 +66,11 @@ const initialResult = executeCalculator(calculator.slug, defaultValues);
     </div>
   </div>
 
+    </CalculatorCard>
   </div>
 
   <div slot="calculator-result" class="h-full">
+    <CalculatorCard className="h-full">
       <!-- Result card -->
       <div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
         <div class="flex items-center justify-between mb-4">
@@ -115,6 +119,7 @@ const initialResult = executeCalculator(calculator.slug, defaultValues);
           </div>
         </details>
       </div>
+    </CalculatorCard>
     </div>
 
   <FractionGuide slot="educational" />

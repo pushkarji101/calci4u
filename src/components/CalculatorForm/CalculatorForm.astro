@@ -1,11 +1,13 @@
 ---
-import type { CalculatorInput } from '../../data/calculators';
+import type { CalculatorInput as CalculatorInputType } from '../../data/calculators';
 import CurrencySelector from '../CurrencySelector/CurrencySelector.astro';
 import { formatInputNumber, getCurrencyByCode } from '../../utils/currency';
+import CalculatorInput from '../Calculator/CalculatorInput.astro';
+import CalculatorActions from '../Calculator/CalculatorActions.astro';
 
 interface Props {
   calculatorId: string;
-  inputs: CalculatorInput[];
+  inputs: CalculatorInputType[];
   /** Category id of the calculator (used to enable the shared currency system). */
   categoryId?: string;
   /** Slug of the calculator (used to exclude the currency converter). */
@@ -34,10 +36,7 @@ const rows = inputs
       // with the default currency's locale.
       displayValue: currencyField
         ? formatInputNumber(Number(input.defaultValue), defaultCurrency)
-        : input.defaultValue,
-      describedBy: [input.helpText ? `help-${input.name}` : null, `error-${input.name}`]
-        .filter(Boolean)
-        .join(' ')
+        : input.defaultValue
     };
   });
 
@@ -50,8 +49,8 @@ const hasMonetaryField = rows.some((row) => row.currencyField);
 const showCurrencySelector = isFinanceCalculator && (currencyInput || hasMonetaryField);
 ---
 
-<div class="c4u-panel rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-bg-card,#ffffff);border-color:var(--c4u-border,#e2e8f0)">
-  <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-border-muted,#f1f5f9)">
+<div class="rounded-[12px] border p-4 sm:p-6 shadow-sm" style="background-color:var(--c4u-calc-card-bg,#ffffff);border-color:var(--c4u-calc-card-border,#e2e8f0)">
+  <div class="flex items-center justify-between pb-3 border-b mb-4 sm:mb-5" style="border-color:var(--c4u-calc-card-border,#e2e8f0)">
     <h2 class="text-sm font-bold flex items-center gap-2" style="color:var(--c4u-text,#0e1726)">
       <span class="w-6 h-6 rounded-full text-[#0078d4] flex items-center justify-center text-xs" style="background-color:var(--c4u-step-bg,#eff6fc)">1</span>
       <span>Input Parameters</span>
@@ -71,105 +70,19 @@ const showCurrencySelector = isFinanceCalculator && (currencyInput || hasMonetar
       </div>
     )}
 
-    {rows.map(({ input, currencyField, unitLabel, displayValue, describedBy }) => (
-      <div>
-        <div class="flex justify-between items-center mb-1 gap-2">
-          <label for={`input-${input.name}`} class="text-xs sm:text-sm font-semibold leading-none" style="color:var(--c4u-text-dark,#262626)">
-            {input.label}
-          </label>
-          {unitLabel && (
-            <span
-              id={`unit-${input.name}-${calculatorId}`}
-              class:list={['text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-[4px] shrink-0', { 'currency-unit': currencyField }]}
-              style="color:var(--c4u-text-muted,#616161);background-color:var(--c4u-bg-muted,#f1f5f9)"
-              data-currency-symbol={currencyField ? defaultSymbol : undefined}
-            >
-              {unitLabel}
-            </span>
-          )}
-        </div>
-
-        {input.type === 'select' ? (
-          <select
-            id={`input-${input.name}`}
-            name={input.name}
-            class="c4u-select w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200 cursor-pointer"
-            style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
-            autocomplete="off"
-            aria-describedby={describedBy}
-            aria-invalid="false"
-          >
-            {input.options?.map((opt) => (
-              <option value={opt.value} selected={String(opt.value) === String(input.defaultValue)}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        ) : currencyField ? (
-          // Monetary inputs are text so they can show locale grouping while typing.
-          <input
-            type="text"
-            id={`input-${input.name}`}
-            name={input.name}
-            value={displayValue}
-            inputmode="decimal"
-            required={input.defaultValue !== ''}
-            autocomplete="off"
-            class="c4u-input w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200"
-            style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
-            aria-describedby={describedBy}
-            aria-invalid="false"
-            data-currency-input="true"
-            data-currency-symbol={defaultSymbol}
-            data-min={input.min}
-            data-max={input.max}
-          />
-        ) : (
-          <input
-            type={input.type}
-            id={`input-${input.name}`}
-            name={input.name}
-            value={input.defaultValue}
-            min={input.min}
-            max={input.max}
-            step="any"
-            required={input.defaultValue !== ''}
-            autocomplete="off"
-            inputmode={input.type === 'number' ? 'decimal' : undefined}
-            class="c4u-input w-full px-3.5 py-3 sm:py-2.5 text-sm border rounded-[8px] focus:ring-1 focus:ring-[#0078d4] focus:outline-none transition-all duration-200"
-            style="background-color:var(--c4u-input-bg,rgba(249,250,251,0.70));border-color:var(--c4u-border,#d1d5db);color:var(--c4u-text,#0e1726);min-height:48px"
-            aria-describedby={describedBy}
-            aria-invalid="false"
-          />
-        )}
-
-        {input.helpText && (
-          <p id={`help-${input.name}`} class="mt-1 text-[10px] sm:text-[11px]" style="color:var(--c4u-text-muted,#616161)">
-            {input.helpText}
-          </p>
-        )}
-        <p id={`error-${input.name}`} class="hidden mt-1 text-[11px] font-semibold text-amber-600 dark:text-amber-400" role="alert" aria-live="polite"></p>
-      </div>
+    {rows.map(({ input, currencyField, unitLabel, displayValue }) => (
+      <CalculatorInput
+        calculatorId={calculatorId}
+        input={input}
+        value={displayValue}
+        unitLabel={unitLabel}
+        currencyField={currencyField}
+        currencySymbol={defaultSymbol}
+        errorMessage=""
+      />
     ))}
 
     <!-- Form Action Buttons -->
-    <div class="pt-4 sm:pt-5 border-t flex flex-col sm:flex-row items-center gap-3" style="border-color:var(--c4u-border-muted,#f1f5f9)">
-      <button
-        type="submit"
-        id="calc-submit-btn"
-        class="w-full sm:w-auto flex-1 min-h-[48px] px-5 py-3 sm:py-2.5 bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] text-white text-sm font-bold rounded-[8px] shadow-sm transition-all duration-200 flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
-      >
-        <span>Calculate</span>
-      </button>
-
-      <button
-        type="button"
-        id="calc-reset-btn"
-        class="w-full sm:w-auto min-h-[48px] px-4 py-3 sm:py-2.5 text-sm font-semibold rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
-        style="background-color:var(--c4u-bg-muted,#f1f5f9);color:var(--c4u-text,#0e1726)"
-      >
-        Reset
-      </button>
-    </div>
+    <CalculatorActions />
   </form>
 </div>

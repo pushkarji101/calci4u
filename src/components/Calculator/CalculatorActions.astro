@@ -1,0 +1,47 @@
+---
+/**
+ * CalculatorActions — the Calculate (primary) and Reset (secondary) buttons.
+ * Keeps the stable IDs the client calculator script queries. Presentational
+ * only; click/submit handling is wired by the page's client script.
+ */
+interface Props {
+  /** Label for the primary calculate button. */
+  calculateLabel?: string;
+  /** Label for the reset button. */
+  resetLabel?: string;
+  /** When true, disables both buttons. */
+  disabled?: boolean;
+  className?: string;
+}
+
+const {
+  calculateLabel = 'Calculate',
+  resetLabel = 'Reset',
+  disabled = false,
+  className = ''
+} = Astro.props;
+---
+
+<div
+  class={['pt-4 sm:pt-5 border-t flex flex-col sm:flex-row items-center gap-3', className].filter(Boolean).join(' ')}
+  style="border-color:var(--c4u-calc-card-border,#e2e8f0)"
+>
+  <button
+    type="submit"
+    id="calc-submit-btn"
+    disabled={disabled}
+    class="w-full sm:w-auto flex-1 min-h-[48px] px-5 py-3 sm:py-2.5 bg-[#0078d4] hover:bg-[#0067b8] active:bg-[#005a9e] text-white text-sm font-bold rounded-[8px] shadow-sm transition-all duration-200 flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067b8]"
+  >
+    {calculateLabel}
+  </button>
+
+  <button
+    type="button"
+    id="calc-reset-btn"
+    disabled={disabled}
+    class="w-full sm:w-auto min-h-[48px] px-4 py-3 sm:py-2.5 text-sm font-semibold rounded-[8px] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0078d4]"
+    style="background-color:var(--c4u-btn-secondary-bg,#f1f5f9);color:var(--c4u-btn-secondary-text,#0e1726)"
+  >
+    {resetLabel}
+  </button>
+</div>

@@ -101,64 +101,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['loan-calculator', 'mortgage-calculator', 'compound-interest-calculator', 'home-affordability-calculator'],
     faqs: [
       {
-        question: 'What is an EMI calculator?',
-        answer: 'An EMI calculator is a free online tool that helps you compute your Equated Monthly Installment for any loan. Enter the loan amount, interest rate, and tenure to instantly see your monthly payment, total interest payable, and total repayment amount.'
-      },
-      {
-        question: 'How is EMI calculated?',
-        answer: 'EMI is calculated using the formula: EMI = P × r × (1 + r)^n / ((1 + r)^n − 1), where P is the principal loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the total number of monthly installments (tenure in years × 12).'
-      },
-      {
-        question: 'Is this EMI calculator free to use?',
-        answer: 'Yes, Calci4U\'s EMI calculator is completely free to use. No registration, sign-up, or payment is required. You can perform unlimited calculations.'
+        question: 'What is EMI and how does this calculator help?',
+        answer: 'EMI (Equated Monthly Installment) is the fixed monthly payment you make toward a loan. Enter your loan amount, annual interest rate, and tenure in years to instantly see your monthly EMI, total interest payable, and total repayment amount.'
       },
       {
         question: 'What is the EMI formula?',
-        answer: 'The standard EMI formula is: EMI = P × r × (1 + r)^n / ((1 + r)^n − 1). This formula calculates the fixed monthly payment that covers both principal and interest over the loan tenure using the reducing balance method.'
+        answer: 'EMI = P × r × (1 + r)^n / ((1 + r)^n − 1), where P is the loan principal, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the total number of monthly payments (tenure in years × 12).'
       },
       {
-        question: 'Can I calculate home loan EMI with this calculator?',
-        answer: 'Yes. This calculator works for home loans, personal loans, car loans, education loans, and any other loan with fixed monthly installments. Simply enter your loan amount, interest rate, and repayment period.'
+        question: 'How do interest rate and loan tenure affect my EMI?',
+        answer: 'A higher interest rate increases your monthly EMI and total interest cost. Extending the tenure lowers the monthly EMI but raises the total interest paid over the life of the loan.'
       },
       {
-        question: 'Can I calculate personal loan EMI?',
-        answer: 'Absolutely. Personal loans typically have higher interest rates (10–24%) and shorter tenures (1–5 years). Enter your personal loan details to get an accurate EMI estimate.'
+        question: 'Are the EMI results accurate?',
+        answer: 'Results follow the standard reducing-balance formula used by lenders. They exclude processing fees, insurance, prepayment charges, and floating-rate changes, so confirm the final figures with your lender.'
       },
       {
-        question: 'How does interest rate affect EMI?',
-        answer: 'Interest rate has a direct impact on EMI. A higher interest rate increases your monthly EMI and significantly raises the total interest paid over the loan tenure. Even a 0.5% difference can change your EMI by a noticeable amount.'
-      },
-      {
-        question: 'Does a longer loan tenure reduce EMI?',
-        answer: 'Yes, extending the loan tenure lowers your monthly EMI because the principal is spread over more months. However, a longer tenure dramatically increases the total interest you pay over the life of the loan.'
-      },
-      {
-        question: 'What is the difference between principal and interest in EMI?',
-        answer: 'Each EMI payment consists of two parts: principal repayment (reduces your outstanding loan balance) and interest payment (the cost of borrowing). In early months, the interest portion is higher; over time, the principal portion increases.'
-      },
-      {
-        question: 'Can I use this calculator in USD or other currencies?',
-        answer: 'Yes. Select your preferred currency from the dropdown (30+ currencies supported including USD, EUR, GBP, CAD, AUD, AED, SAR, JPY, SGD, and more). The calculator will format numbers according to that currency\'s locale conventions.'
-      },
-      {
-        question: 'Does the calculator support INR and other currencies?',
-        answer: 'Yes. The calculator supports 30+ currencies with proper locale-aware number formatting. Indian numbering (1,00,000) is used for INR, while international grouping (100,000) is used for USD, EUR, GBP, etc.'
-      },
-      {
-        question: 'How do I calculate total loan interest?',
-        answer: 'Total interest = (Monthly EMI × Number of months) − Principal loan amount. Our calculator automatically shows this breakdown along with the total repayment amount (principal + interest).'
-      },
-      {
-        question: 'Can I calculate EMI without registration?',
-        answer: 'Yes. No account creation, email, or login is required. The calculator works instantly in your browser with full functionality.'
-      },
-      {
-        question: 'Is EMI calculated monthly?',
-        answer: 'Yes, EMI (Equated Monthly Installment) is by definition a monthly payment. The calculator computes the fixed amount you pay each month for the entire loan tenure.'
-      },
-      {
-        question: 'Are EMI calculator results accurate?',
-        answer: 'Results are mathematically accurate based on the standard reducing balance formula. However, actual lender terms may include processing fees, insurance, prepayment charges, or floating rates that can affect your final EMI. Always confirm with your lender.'
+        question: 'Can I use this for home, car, or personal loans in any currency?',
+        answer: 'Yes. It works for any fixed-installment loan (home, car, personal, education). Pick your currency from over 30 options; this only changes number formatting — it does not convert exchange rates.'
       }
     ],
     seoTitle: 'EMI Calculator – Calculate Monthly Loan Payments Online | Calci4U',
@@ -232,8 +192,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['simple-interest-calculator', 'investment-calculator', 'emi-calculator'],
     faqs: [
       {
-        question: 'Why does more frequent compounding increase returns?',
-        answer: 'Because interest earned is added back into your principal earlier, allowing interest itself to generate interest in subsequent periods.'
+        question: 'What is compound interest and how does this calculator help?',
+        answer: 'Compound interest earns interest on both your principal and previously earned interest. Enter your deposit, annual rate, time horizon, and compounding frequency to see the future maturity value and total interest earned.'
+      },
+      {
+        question: 'What is the compound interest formula?',
+        answer: 'A = P × (1 + r/n)^(n × t), where A is the future balance, P is the initial principal, r is the annual rate (decimal), n is compounding cycles per year, and t is years.'
+      },
+      {
+        question: 'Does more frequent compounding increase returns?',
+        answer: 'Yes. Interest is added to your principal sooner, so interest itself earns interest in later periods. Monthly compounding generally yields more than annual compounding at the same nominal rate.'
+      },
+      {
+        question: 'Are the results guaranteed?',
+        answer: 'No. The calculator assumes a constant annual rate throughout the term. Real investment returns can vary, so treat the result as a planning estimate.'
+      },
+      {
+        question: 'Which compounding frequency should I choose?',
+        answer: 'Match the frequency your bank or investment product actually uses (annually, semi-annually, quarterly, or monthly). More frequent compounding typically produces slightly higher returns.'
       }
     ]
   },
@@ -258,8 +234,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['compound-interest-calculator', 'loan-calculator'],
     faqs: [
       {
-        question: 'When is simple interest applied in real life?',
-        answer: 'Simple interest is commonly used for short-term personal lending, select automotive loans, and government treasury bills.'
+        question: 'What is simple interest and how does this calculator help?',
+        answer: 'Simple interest is calculated only on the original principal, without compounding. Enter the principal sum, annual rate, and duration in years to get the interest and maturity amount.'
+      },
+      {
+        question: 'What is the simple interest formula?',
+        answer: 'SI = (P × R × T) / 100, where P is the principal, R is the annual percentage rate, and T is the duration in years.'
+      },
+      {
+        question: 'When is simple interest used in real life?',
+        answer: 'It is common for short-term personal loans, some auto loans, and certain government securities where interest does not compound.'
+      },
+      {
+        question: 'How does simple interest differ from compound interest?',
+        answer: 'Simple interest is earned only on the principal; compound interest is earned on principal plus accumulated interest, so compound returns grow faster over time.'
+      },
+      {
+        question: 'Does the calculator reinvest earned interest?',
+        answer: 'No. Simple interest does not reinvest yields, so long-term totals will be lower than a compounding product at the same rate.'
       }
     ]
   },
@@ -285,8 +277,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['emi-calculator', 'loan-calculator'],
     faqs: [
       {
-        question: 'How much down payment should I ideally put down?',
-        answer: 'A minimum 20% down payment is recommended to lower borrowing costs and eliminate mortgage insurance requirements.'
+        question: 'What is a mortgage and how does this calculator help?',
+        answer: 'A mortgage is a home loan repaid in monthly installments over a set term. Enter the home price, down payment, interest rate, and loan term to see your monthly payment and principal-interest split.'
+      },
+      {
+        question: 'What is the mortgage formula?',
+        answer: 'Monthly = P × [r(1+r)^n] / [(1+r)^n − 1], where P is the net loan amount (home price minus down payment), r is the monthly rate, and n is the total number of monthly installments.'
+      },
+      {
+        question: 'How does the down payment affect my mortgage?',
+        answer: 'A larger down payment reduces the amount you borrow, lowering your monthly payment and total interest paid. A 20% down payment is a common benchmark.'
+      },
+      {
+        question: 'What costs are not included?',
+        answer: 'The calculator covers principal and interest only. Property tax, HOA fees, home insurance, and maintenance vary by location and are not included.'
+      },
+      {
+        question: 'Can I compare different loan terms?',
+        answer: 'Yes. A shorter term raises monthly payments but cuts total interest; a longer term lowers monthly payments but increases total interest over the life of the loan.'
       }
     ]
   },
@@ -311,7 +319,23 @@ export const calculators: Calculator[] = [
     faqs: [
       {
         question: 'What is the difference between CTC and take-home salary?',
-        answer: 'Cost to Company (CTC) includes employer contributions to retirement funds, bonuses, and insurance, whereas take-home pay is the cash deposited in your bank account.'
+        answer: 'CTC (Cost to Company) is the total employer cost including benefits; take-home pay is the cash deposited in your bank account after taxes and deductions.'
+      },
+      {
+        question: 'How is take-home salary calculated?',
+        answer: 'Net Monthly = (Gross Annual − Taxes) ÷ 12. Enter your gross annual package and estimated tax rate to see your monthly take-home pay.'
+      },
+      {
+        question: 'What taxes and deductions apply?',
+        answer: 'The calculator applies your estimated tax rate to the gross annual salary. It does not include provident fund, medical reimbursements, insurance, or state cess unless you factor them into the tax rate.'
+      },
+      {
+        question: 'Can I use this with a monthly salary?',
+        answer: 'It takes a gross annual salary and returns a monthly net figure. If you only have a monthly figure, multiply it by 12 to get the annual gross first.'
+      },
+      {
+        question: 'Is the result exact?',
+        answer: 'No. It is an estimate based on the tax rate you provide. Actual take-home pay depends on your tax slab, exemptions, and local rules.'
       }
     ]
   },
@@ -336,8 +360,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['compound-interest-calculator', 'emi-calculator'],
     faqs: [
       {
-        question: 'Why is a disciplined monthly SIP advantageous?',
-        answer: 'SIP averages your purchase cost through market volatility (Rupee Cost Averaging) and removes the stress of timing the market.'
+        question: 'What is a SIP and how does this calculator help?',
+        answer: 'A Systematic Investment Plan (SIP) lets you invest a fixed amount monthly in mutual funds. Enter your monthly deposit, expected return, and duration to see the projected maturity value and wealth gain.'
+      },
+      {
+        question: 'What is the SIP formula?',
+        answer: 'M = P × ([(1 + i)^n − 1] / i) × (1 + i), where P is the monthly deposit, i is the monthly expected return, and n is the number of monthly instalments.'
+      },
+      {
+        question: 'Are SIP returns guaranteed?',
+        answer: 'No. Returns depend on market performance and are not guaranteed. The calculator projects a figure based on the expected return you enter.'
+      },
+      {
+        question: 'Why invest monthly rather than a lump sum?',
+        answer: 'Monthly investing averages your purchase cost through market volatility (rupee cost averaging) and removes the need to time the market.'
+      },
+      {
+        question: 'What does the calculator not include?',
+        answer: 'It assumes a constant return and does not account for exit loads, expense ratios, inflation, or taxes on gains.'
       }
     ]
   },
@@ -363,8 +403,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['date-difference-calculator', 'age-difference-calculator', 'working-days-calculator'],
     faqs: [
       {
-        question: 'Does this calculator factor in leap years?',
-        answer: 'Yes, full calendar precision includes Feb 29 leap day shifts across all Gregorian cycles.'
+        question: 'How is my exact age calculated?',
+        answer: 'Your age is the calendar-aware difference between today and your date of birth, expressed in years, months, days, weeks, and hours. Leap years and varying month lengths are accounted for.'
+      },
+      {
+        question: 'Does the calculator account for leap years?',
+        answer: 'Yes. Full calendar precision includes February 29 leap-day shifts across all Gregorian cycles.'
+      },
+      {
+        question: 'Can I find my age on a future or past date?',
+        answer: 'The calculator uses today\'s date by default and shows your age as of now. For a specific date, use the Date Difference Calculator between your birth date and that date.'
+      },
+      {
+        question: 'What units of age are shown?',
+        answer: 'Age is shown in years, months, and days, plus total weeks, days, and hours lived since your date of birth.'
+      },
+      {
+        question: 'Is my date of birth stored or shared?',
+        answer: 'No. The calculation runs in your browser; nothing is uploaded or saved.'
       }
     ]
   },
@@ -388,8 +444,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['age-difference-calculator', 'working-days-calculator', 'age-calculator'],
     faqs: [
       {
-        question: 'Can I calculate past date intervals?',
-        answer: 'Yes, our engine computes the absolute span regardless of whether the dates are past or future.'
+        question: 'How is the date difference calculated?',
+        answer: 'It finds the absolute chronological span between your start and end dates, shown in days, weeks, and months. Calculations use standard UTC midnight timestamps.'
+      },
+      {
+        question: 'Can I calculate intervals for past dates?',
+        answer: 'Yes. The engine computes the absolute span regardless of whether the dates are in the past or future.'
+      },
+      {
+        question: 'Can I see the difference in weeks or months?',
+        answer: 'Yes. Along with total days, the result shows the equivalent in weeks and an approximate month count.'
+      },
+      {
+        question: 'Does it count the end date itself?',
+        answer: 'No. It measures the elapsed time between the two dates, so consecutive dates differ by one day.'
+      },
+      {
+        question: 'Are time zones a factor?',
+        answer: 'Calculations are based on standard UTC midnight timestamps, so local time-of-day is not included.'
       }
     ]
   },
@@ -413,8 +485,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['date-difference-calculator', 'age-calculator'],
     faqs: [
       {
-        question: 'Does this account for national bank holidays?',
-        answer: 'Currently it removes regular Saturday/Sunday weekends. Specific gazetted holidays depend on your country and company policy.'
+        question: 'How are working days calculated?',
+        answer: 'Working days = total calendar days minus Saturdays and Sundays. The calculator iterates through the date range and counts Monday through Friday business days.'
+      },
+      {
+        question: 'Does it include national or bank holidays?',
+        answer: 'No. It removes regular weekends only. Public holidays vary by country and state, so deduct them manually from the total.'
+      },
+      {
+        question: 'Can I use this for project deadlines?',
+        answer: 'Yes. It helps plan sprints, notice periods, and project timelines based on true business days without weekend interruptions.'
+      },
+      {
+        question: 'Does the order of start and end date matter?',
+        answer: 'No. It computes the span regardless of which date is entered first.'
+      },
+      {
+        question: 'Is the result inclusive of both dates?',
+        answer: 'It counts elapsed business days between the dates; adjust manually if you need both endpoints counted.'
       }
     ]
   },
@@ -441,12 +529,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['bmr-calculator', 'calorie-calculator', 'ideal-weight-calculator'],
     faqs: [
       {
-        question: 'What are the official WHO BMI categories?',
-        answer: 'Underweight: <18.5 | Normal weight: 18.5–24.9 | Overweight: 25–29.9 | Obesity: 30 or greater.'
+        question: 'What is BMI and how is it calculated?',
+        answer: 'BMI (Body Mass Index) = weight in kilograms divided by height in meters squared. Enter your weight and height to get your BMI value and WHO classification.'
       },
       {
-        question: 'Is BMI accurate for children and teenagers?',
-        answer: 'For youth aged 2-19, BMI-for-age percentiles should be used rather than adult BMI cutoff values.'
+        question: 'What are the WHO BMI categories?',
+        answer: 'Underweight: below 18.5 | Normal weight: 18.5–24.9 | Overweight: 25–29.9 | Obesity: 30 or greater.'
+      },
+      {
+        question: 'Is BMI accurate for everyone?',
+        answer: 'BMI does not distinguish between body fat and muscle. Highly muscular athletes may be classed as overweight despite low body fat, so use it as a general guide only.'
+      },
+      {
+        question: 'Is BMI suitable for children and teens?',
+        answer: 'No. For ages 2–19, BMI-for-age percentiles should be used instead of the adult cutoff values shown here.'
+      },
+      {
+        question: 'What units does the calculator use?',
+        answer: 'Enter weight in kilograms (kg) and height in centimeters (cm); the calculator converts height to meters for the BMI formula.'
       }
     ]
   },
@@ -481,8 +581,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['calorie-calculator', 'bmi-calculator', 'ideal-weight-calculator'],
     faqs: [
       {
-        question: 'Can you eat below your BMR to lose weight faster?',
-        answer: 'Consuming fewer calories than your BMR for extended periods is generally discouraged as it can slow metabolic function and trigger muscle loss.'
+        question: 'What is BMR and which formula is used?',
+        answer: 'BMR (Basal Metabolic Rate) is the calories your body burns at complete rest. This calculator uses the Mifflin-St Jeor equation based on weight, height, age, and sex.'
+      },
+      {
+        question: 'Can I eat below my BMR to lose weight faster?',
+        answer: 'Eating below your BMR for extended periods is generally discouraged, as it can slow metabolic function and cause muscle loss.'
+      },
+      {
+        question: 'Does BMR differ between men and women?',
+        answer: 'Yes. The formula includes a sex adjustment (+5 for men, −161 for women), so results differ even at the same weight, height, and age.'
+      },
+      {
+        question: 'Is BMR the same as total daily calories burned?',
+        answer: 'No. BMR is only resting calorie burn. Your total daily burn (TDEE) also includes activity, digestion, and movement.'
+      },
+      {
+        question: 'Are the results clinically exact?',
+        answer: 'No. BMR is an estimate; thyroid conditions, muscle mass, and other factors can shift actual metabolic rate.'
       }
     ]
   },
@@ -529,8 +645,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['bmr-calculator', 'bmi-calculator', 'water-intake-calculator'],
     faqs: [
       {
-        question: 'What is a safe calorie deficit for fat loss?',
-        answer: 'A deficit of 300 to 500 calories below your daily maintenance TDEE allows sustainable, steady fat reduction without fatigue.'
+        question: 'What is TDEE and how is it calculated?',
+        answer: 'TDEE (Total Daily Energy Expenditure) = BMR × Activity Multiplier. It estimates the calories you burn each day including your activity level.'
+      },
+      {
+        question: 'What calorie deficit is safe for fat loss?',
+        answer: 'A deficit of 300–500 calories below your maintenance TDEE supports steady, sustainable fat loss without excessive fatigue.'
+      },
+      {
+        question: 'Does activity level change the result?',
+        answer: 'Yes. A higher activity multiplier increases your TDEE, meaning you need more calories to maintain your current weight.'
+      },
+      {
+        question: 'Are food calorie labels exact?',
+        answer: 'No. Labels can have natural 5–10% variance. Track your weight over 2–3 weeks and adjust your intake based on real progress.'
+      },
+      {
+        question: 'Can I use this to gain weight?',
+        answer: 'Yes. Eat above your TDEE to create a surplus; combine it with strength training to favor muscle gain over fat.'
       }
     ]
   },
@@ -562,8 +694,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['bmi-calculator', 'bmr-calculator'],
     faqs: [
       {
-        question: 'Why does ideal weight differ between men and women of the same height?',
-        answer: 'Men typically possess higher bone mineral density, greater skeletal muscle mass, and narrower pelvis proportions on average.'
+        question: 'What is ideal body weight and which formula is used?',
+        answer: 'Ideal Body Weight (IBW) is a clinical estimate of a healthy target weight based on height and sex. This calculator uses the Devine formula.'
+      },
+      {
+        question: 'Why does ideal weight differ between men and women?',
+        answer: 'Men generally have higher bone density and greater skeletal muscle mass on average, so the Devine formula gives a higher IBW for men at the same height.'
+      },
+      {
+        question: 'Is ideal body weight a strict target?',
+        answer: 'No. It is a population average and does not account for frame size, muscularity, or body composition. Treat it as a reference, not a rule.'
+      },
+      {
+        question: 'What units are used?',
+        answer: 'Enter height in centimeters (cm); the result is returned in kilograms (kg).'
+      },
+      {
+        question: 'Should athletes use this calculator?',
+        answer: 'Not reliably. Muscular athletes may exceed the ideal weight while having low body fat, so BMI or body-fat measures may be more useful.'
       }
     ]
   },
@@ -587,8 +735,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['calorie-calculator', 'bmi-calculator'],
     faqs: [
       {
-        question: 'Does tea or coffee count toward daily hydration?',
-        answer: 'Yes, moderate coffee and herbal teas contribute toward hydration, although plain water remains optimal.'
+        question: 'How is daily water intake calculated?',
+        answer: 'Water (L) = (Weight × 0.035) + (Exercise Minutes ÷ 30 × 0.35). It uses a baseline of 35 ml per kg plus 350 ml for every 30 minutes of vigorous exercise.'
+      },
+      {
+        question: 'Does tea or coffee count toward hydration?',
+        answer: 'Yes, moderate coffee and herbal teas contribute toward daily fluid intake, though plain water remains the best choice.'
+      },
+      {
+        question: 'Does exercise change my water needs?',
+        answer: 'Yes. Vigorous exercise increases sweat loss, so the calculator adds 350 ml of water for every 30 minutes of workout.'
+      },
+      {
+        question: 'Do heat and humidity affect needs?',
+        answer: 'Yes. Hot or humid conditions raise sweat rates, so you may need extra fluid beyond the calculator\'s estimate.'
+      },
+      {
+        question: 'Is the result a medical recommendation?',
+        answer: 'No. It is a general guideline; individual hydration needs vary with health, diet, and climate.'
       }
     ]
   },
@@ -615,8 +779,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['average-calculator', 'ratio-calculator', 'discount-calculator', 'percentage-of-a-number-calculator', 'percent-change-calculator'],
     faqs: [
       {
-        question: 'How do you calculate percentage increase?',
-        answer: 'Percentage Increase = [(New Value - Original Value) / Original Value] × 100.'
+        question: 'How do I calculate a percentage of a number?',
+        answer: 'Percentage = (Part ÷ Total) × 100. For example, 25 out of 200 is (25 ÷ 200) × 100 = 12.5%.'
+      },
+      {
+        question: 'How do I calculate percentage increase or decrease?',
+        answer: 'Percentage Change = ((New Value − Original Value) ÷ Original Value) × 100. A positive result is an increase; a negative result is a decrease.'
+      },
+      {
+        question: 'Can I find what percent one number is of another?',
+        answer: 'Yes. Divide the smaller number by the total and multiply by 100 to express it as a percentage of the whole.'
+      },
+      {
+        question: 'Can the total value be zero?',
+        answer: 'No. The total is the divisor, so it cannot be zero — division by zero is undefined.'
+      },
+      {
+        question: 'Can I use negative values?',
+        answer: 'Yes. The calculator supports negative values, which is useful for tracking losses or declines.'
       }
     ]
   },
@@ -656,6 +836,10 @@ export const calculators: Calculator[] = [
       {
         question: 'Should I use the average calculator or the statistics calculator?',
         answer: 'Use the average calculator for mean, median and range. Use the statistics calculator when you also need variance, standard deviation and quartiles.'
+      },
+      {
+        question: 'Do outliers affect the average?',
+        answer: 'Yes. Extreme values can pull the mean away from the typical value; in that case, check the median for a more representative figure.'
       }
     ]
   },
@@ -683,39 +867,23 @@ export const calculators: Calculator[] = [
     faqs: [
       {
         question: 'What is a ratio calculator?',
-        answer: 'A ratio calculator compares quantities and performs ratio tasks such as simplifying, finding a missing value, generating equivalent ratios, comparing proportions and dividing amounts. Calci4U shows the formula and steps for each result.'
+        answer: 'A ratio calculator compares quantities and performs tasks such as simplifying ratios, finding missing values, generating equivalents, and dividing amounts. Calci4U shows the formula and steps for each result.'
       },
       {
         question: 'How do you simplify a ratio?',
         answer: 'Find the greatest common divisor (GCD) of the terms and divide each term by it. For example, GCD(24, 36) = 12, so 24 : 36 simplifies to 2 : 3.'
       },
       {
-        question: 'What are equivalent ratios?',
-        answer: 'Equivalent ratios express the same relationship, such as 2 : 3, 4 : 6 and 8 : 12. Multiply or divide every term by the same non-zero number to create one.'
-      },
-      {
         question: 'How do I find a missing ratio value?',
         answer: 'Write the proportion A : B = C : D and cross-multiply: A × D = B × C. For 3 : 4 = 600 : D, D = (4 × 600) ÷ 3 = 800.'
-      },
-      {
-        question: 'How do I convert a ratio to a percentage?',
-        answer: 'Add the ratio parts to get the whole, then divide each part by that total and multiply by 100. The ratio 2 : 3 becomes 40% : 60%.'
-      },
-      {
-        question: 'How do I convert a ratio to a fraction?',
-        answer: 'Write A : B as A/B and reduce by the GCD. To express each part of 2 : 3 as a fraction of the whole, use 2/5 and 3/5.'
-      },
-      {
-        question: 'Can a ratio have three or four numbers?',
-        answer: 'Yes. A three-number ratio such as 12 : 18 : 30 simplifies to 2 : 3 : 5, and 10 : 20 : 30 : 40 simplifies to 1 : 2 : 3 : 4.'
       },
       {
         question: 'How do I divide an amount in a ratio?',
         answer: 'Add the ratio parts, divide the amount by that sum to find one part, then multiply by each term. Dividing 10,000 in a 3 : 2 ratio gives 6,000 and 4,000.'
       },
       {
-        question: 'Can ratios contain zero or negative numbers?',
-        answer: 'Zero is allowed as a term, but a zero denominator has no decimal value. Negative terms work algebraically (for example, −2 : 4 = −1 : 2), while percentage shares and divided amounts require non-negative values.'
+        question: 'Can a ratio have three or more numbers?',
+        answer: 'Yes. A three-number ratio such as 12 : 18 : 30 simplifies to 2 : 3 : 5, and the same idea applies to four or more terms.'
       }
     ]
   },
@@ -737,8 +905,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['percentage-calculator'],
     faqs: [
       {
+        question: 'What is a square root and how is it calculated?',
+        answer: 'The square root of a number x is a value y such that y × y = x. Enter any non-negative number to get its principal (positive) square root and its square.'
+      },
+      {
         question: 'What is a perfect square?',
-        answer: 'A perfect square is an integer whose square root is a whole integer, like 9, 16, 25, 49, 100, and 144.'
+        answer: 'A perfect square is an integer whose square root is a whole number, such as 9, 16, 25, 49, 100, or 144.'
+      },
+      {
+        question: 'Can I find the square root of a negative number?',
+        answer: 'No. Real square roots are defined only for non-negative numbers (x ≥ 0); negative inputs are not valid here.'
+      },
+      {
+        question: 'Does the calculator show the squared value too?',
+        answer: 'Yes. Along with the root, it displays the inverse squared power so you can verify the result.'
+      },
+      {
+        question: 'Are the results exact?',
+        answer: 'Perfect squares give whole-number roots; other numbers return a decimal approximation rounded for display.'
       }
     ]
   },
@@ -765,8 +949,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['gst-calculator', 'roi-calculator', 'break-even-calculator'],
     faqs: [
       {
-        question: 'Why is markup percentage always higher than profit margin?',
-        answer: 'Because markup is divided by the smaller number (cost), while margin is divided by the larger number (selling price).'
+        question: 'What is profit margin and how is it calculated?',
+        answer: 'Profit margin expresses profit as a percentage of selling price (revenue). Margin % = [(Revenue − Cost) ÷ Revenue] × 100.'
+      },
+      {
+        question: 'What is the difference between margin and markup?',
+        answer: 'Margin is profit divided by selling price; markup is profit divided by cost. Because markup divides by the smaller number, it is always a higher percentage than margin for the same deal.'
+      },
+      {
+        question: 'What does the calculator not include?',
+        answer: 'It measures gross profit margin only. Overheads such as marketing, rent, salaries, and tax are needed to work out net margin.'
+      },
+      {
+        question: 'Can I use any currency?',
+        answer: 'Yes. Enter cost and selling price in the same currency; the percentages are currency-independent.'
+      },
+      {
+        question: 'What if my selling price is lower than cost?',
+        answer: 'You get a negative margin, meaning a loss on that sale rather than a profit.'
       }
     ]
   },
@@ -811,8 +1011,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['profit-margin-calculator', 'discount-calculator', 'roi-calculator'],
     faqs: [
       {
-        question: 'How do CGST and SGST split work?',
-        answer: 'For sales within the same state, GST is split equally (e.g., an 18% rate is 9% CGST to Central + 9% SGST to State).'
+        question: 'What does the GST calculator do?',
+        answer: 'It adds GST to a base amount (exclusive to inclusive) or removes GST from a total (inclusive to pre-tax base) using your chosen slab rate.'
+      },
+      {
+        question: 'How do I add GST to an amount?',
+        answer: 'Tax = Amount × Rate ÷ 100, and the inclusive total is Amount + Tax. For example, 18% GST on ₹1,000 is ₹180 tax, totaling ₹1,180.'
+      },
+      {
+        question: 'How do I remove GST from a total?',
+        answer: 'Base = Total ÷ (1 + Rate ÷ 100). This extracts the pre-tax amount from a GST-inclusive price.'
+      },
+      {
+        question: 'What is the CGST and SGST split?',
+        answer: 'For sales within the same state, GST is split equally between Central and State — for example, an 18% rate is 9% CGST and 9% SGST.'
+      },
+      {
+        question: 'Can I choose different GST slab rates?',
+        answer: 'Yes. The calculator offers standard slabs (5%, 12%, 18%, 28%) to match different goods and services.'
       }
     ]
   },
@@ -856,12 +1072,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['gst-calculator', 'profit-margin-calculator', 'discount-calculator'],
     faqs: [
       {
-        question: 'What is the difference between VAT and GST?',
-        answer: 'VAT (Value Added Tax) and GST (Goods and Services Tax) are both consumption taxes. GST subsumed VAT in India in 2017, but VAT terminology is still used in many countries.'
+        question: 'What does the VAT calculator do?',
+        answer: 'It adds VAT to a base amount (exclusive to inclusive) or removes VAT from a total (inclusive to pre-tax base) using your chosen VAT rate.'
       },
       {
-        question: 'Can I use this for inclusive pricing?',
-        answer: 'Yes. Select "Remove VAT" to extract the pre-tax base amount from a VAT-inclusive total price.'
+        question: 'What is the difference between VAT and GST?',
+        answer: 'Both are consumption taxes. GST subsumed VAT in India in 2017, but VAT terminology is still used in many other countries.'
+      },
+      {
+        question: 'How do I add VAT to an amount?',
+        answer: 'Tax = Amount × Rate ÷ 100, and the inclusive total is Amount + Tax. For example, 18% VAT on ₹1,000 is ₹180 tax, totaling ₹1,180.'
+      },
+      {
+        question: 'How do I remove VAT from a total?',
+        answer: 'Base = Total ÷ (1 + Rate ÷ 100). This extracts the pre-tax amount from a VAT-inclusive price.'
+      },
+      {
+        question: 'Do VAT rates vary by region?',
+        answer: 'Yes. Rates and applicable categories differ by country and product, so confirm the rate for your region before filing.'
       }
     ]
   },
@@ -884,8 +1112,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['profit-margin-calculator', 'break-even-calculator'],
     faqs: [
       {
+        question: 'What is ROI and how is it calculated?',
+        answer: 'Return on Investment (ROI) measures the profit from an investment as a percentage of the amount invested. ROI % = [(Amount Returned − Amount Invested) ÷ Amount Invested] × 100.'
+      },
+      {
         question: 'What is a good benchmark ROI?',
-        answer: 'While varying by risk profile, standard stock market index benchmarks average ~10-12% annual ROI over long cycles.'
+        answer: 'It varies by risk, but broad stock-market index benchmarks average roughly 10–12% annualized over long periods.'
+      },
+      {
+        question: 'Does ROI account for how long I held the investment?',
+        answer: 'No. This is a simple total ROI and does not annualize for holding duration, so compare investments over similar timeframes.'
+      },
+      {
+        question: 'Can ROI be negative?',
+        answer: 'Yes. If you receive less than you invested, the ROI is negative, indicating a loss.'
+      },
+      {
+        question: 'Does it include fees or taxes?',
+        answer: 'No. The calculator does not factor in entry/exit loads, brokerage, taxes, or inflation.'
       }
     ]
   },
@@ -910,8 +1154,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['profit-margin-calculator', 'roi-calculator'],
     faqs: [
       {
+        question: 'What is the break-even point and how is it calculated?',
+        answer: 'Break-even is the number of units you must sell to cover all fixed and variable costs. Break-Even Units = Fixed Costs ÷ (Selling Price − Variable Cost per Unit).'
+      },
+      {
         question: 'What is contribution margin?',
-        answer: 'Contribution margin is the selling price minus variable costs per unit. It represents the portion of sales revenue available to pay fixed expenses.'
+        answer: 'Contribution margin is the selling price minus variable cost per unit. It is the portion of each sale available to cover fixed expenses.'
+      },
+      {
+        question: 'What happens if the selling price is lower than variable cost?',
+        answer: 'You would never break even, because each unit sold loses money and adds to your losses.'
+      },
+      {
+        question: "Does the calculator assume constant costs and prices?",
+        answer: 'Yes. It assumes variable cost per unit and selling price stay the same regardless of how many units you sell.'
+      },
+      {
+        question: 'Can I see break-even revenue too?',
+        answer: 'Yes. Multiply break-even units by the selling price to get the revenue needed to break even.'
       }
     ]
   },
@@ -935,8 +1195,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['profit-margin-calculator', 'gst-calculator', 'tip-calculator', 'reverse-percentage-calculator', 'percentage-decrease-calculator'],
     faqs: [
       {
-        question: 'What is a double discount (e.g. 20% off plus extra 10%)?',
-        answer: 'The second discount is applied to the already discounted price, not the original price, amounting to a 28% total discount, not 30%.'
+        question: 'How do I calculate the final price after a discount?',
+        answer: 'Savings = Original Price × (Discount % ÷ 100), and Final Price = Original Price − Savings. For example, 25% off ₹1,200 saves ₹300, so you pay ₹900.'
+      },
+      {
+        question: 'How do I find the discount percentage from two prices?',
+        answer: 'Discount % = [(Original Price − Sale Price) ÷ Original Price] × 100.'
+      },
+      {
+        question: 'Does a second discount apply to the original price?',
+        answer: 'No. A double discount applies to the already reduced price, so the total saving is less than adding the two percentages together.'
+      },
+      {
+        question: 'Are taxes or delivery charges included?',
+        answer: 'No. The calculator works out the pre-tax discounted price; local taxes and delivery fees are not included.'
+      },
+      {
+        question: 'Can the discount be more than 100%?',
+        answer: 'No. A discount of 100% means the item is free, so values above 100% are not meaningful.'
       }
     ]
   },
@@ -972,15 +1248,19 @@ export const calculators: Calculator[] = [
       },
       {
         question: 'How do you calculate percentage across 5 subjects?',
-        answer: 'Sum the marks scored across all 5 subjects, divide by total possible marks (e.g. 500), and multiply by 100.'
+        answer: 'Sum the marks scored across all 5 subjects, divide by total possible marks, and multiply by 100.'
       },
       {
         question: 'What is the difference between a percentage and a grade?',
-        answer: 'A percentage is the numeric score out of 100; a letter grade is a band that percentage falls into (for example A for 90–100%). The cutoffs vary by institution.'
+        answer: 'A percentage is the numeric score out of 100; a letter grade is the band that percentage falls into (for example A for 90–100%). Cutoffs vary by institution.'
       },
       {
         question: 'How is this different from the Grade Calculator?',
         answer: 'This tool converts marks into a single percentage and letter grade. The Grade Calculator combines several weighted components (assignments, exams) into an overall course grade.'
+      },
+      {
+        question: 'Can marks scored exceed total marks?',
+        answer: 'No. Marks scored must be less than or equal to the total maximum marks; a higher score is not valid.'
       }
     ]
   },
@@ -1035,6 +1315,10 @@ export const calculators: Calculator[] = [
       {
         question: 'What if my university uses a different conversion?',
         answer: 'Choose the Custom Multiplier scale and enter the factor your institution uses (for example 10 for a direct 10× rule).'
+      },
+      {
+        question: 'What credits should I enter for each semester?',
+        answer: 'Enter the credit hours assigned to each semester by your institution. These weight each semester\'s GPA in the cumulative calculation.'
       }
     ]
   },
@@ -1059,8 +1343,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['marks-percentage-calculator', 'cgpa-calculator'],
     faqs: [
       {
+        question: 'What does this calculator do?',
+        answer: 'It finds the minimum score you need on your final exam to reach a target course grade, based on your current grade and the exam\'s weight.'
+      },
+      {
+        question: 'What is the formula?',
+        answer: 'Required Score = [Target − Current × (1 − Weight)] ÷ Weight, where Current is your current grade, Target is your desired course grade, and Weight is the final exam\'s weight as a decimal.'
+      },
+      {
         question: 'What if the required exam score exceeds 100%?',
-        answer: 'If the calculation returns over 100%, it means the target grade is mathematically impossible without extra credit.'
+        answer: 'If the result is over 100%, the target grade is mathematically impossible without extra credit.'
+      },
+      {
+        question: 'Can I use it for any weighted final?',
+        answer: 'Yes. Enter your current course average, the grade you want overall, and the final exam\'s percentage weight.'
+      },
+      {
+        question: 'Does it assume other coursework is already graded?',
+        answer: 'Yes. It assumes all other coursework components have been completed and finalized.'
       }
     ]
   },
@@ -1107,18 +1407,6 @@ export const calculators: Calculator[] = [
       {
         question: 'Can I use this for unweighted grades?',
         answer: 'Yes. Give every component the same weight (for example 1:1) to compute a simple average.'
-      },
-      {
-        question: 'How do I enter a missing or upcoming assignment?',
-        answer: 'Only enter completed components. The remaining weight is used to compute the score needed on future work.'
-      },
-      {
-        question: 'Does this support dropped lowest scores?',
-        answer: 'No. Manually exclude dropped scores from your entries.'
-      },
-      {
-        question: 'Is my data saved?',
-        answer: 'Calculations run in your browser; nothing is uploaded.'
       }
     ]
   },
@@ -1171,8 +1459,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['weight-converter', 'temperature-converter', 'data-storage-converter'],
     faqs: [
       {
+        question: 'How do I convert between length units?',
+        answer: 'Enter a value, pick the unit you are converting from and the unit you want, and the calculator gives the result instantly using exact SI and imperial conversion factors.'
+      },
+      {
         question: 'How many feet are in a meter?',
         answer: 'There are approximately 3.28084 feet in 1 meter.'
+      },
+      {
+        question: 'How do I convert kilometers to miles?',
+        answer: 'Multiply kilometers by 0.621371 to get miles (1 km ≈ 0.621371 mi).'
+      },
+      {
+        question: 'Which measurement systems are supported?',
+        answer: 'The calculator covers metric units (kilometers, meters, centimeters, millimeters) and imperial/US units (miles, yards, feet, inches).'
+      },
+      {
+        question: 'Is it limited to linear distance?',
+        answer: 'Yes. It applies to linear distance measurement only — not area or volume.'
       }
     ]
   },
@@ -1219,8 +1523,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['length-converter', 'bmi-calculator'],
     faqs: [
       {
+        question: 'How do I convert between weight units?',
+        answer: 'Enter a weight value, choose the source and target units, and the calculator returns the converted result using exact international avoirdupois and metric factors.'
+      },
+      {
         question: 'How many grams are in a pound?',
         answer: 'One international pound equals exactly 453.59237 grams.'
+      },
+      {
+        question: 'How many pounds are in a kilogram?',
+        answer: 'One kilogram equals approximately 2.20462 pounds.'
+      },
+      {
+        question: 'Which units are supported?',
+        answer: 'Kilograms, grams, pounds (lbs), ounces (oz), stones, metric tons, and carats.'
+      },
+      {
+        question: 'Is this affected by gravity?',
+        answer: 'It converts mass, which is constant. Weight force varies with gravity, but this calculator treats mass under standard conditions.'
       }
     ]
   },
@@ -1392,8 +1712,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['split-bill-calculator', 'discount-calculator'],
     faqs: [
       {
+        question: 'How is the tip and total calculated?',
+        answer: 'Total = Bill + (Bill × Tip %), and Per Person = Total ÷ number of people. Enter the bill, tip percentage, and number of people to see the total and each person\'s share.'
+      },
+      {
         question: 'Is tipping calculated before or after tax?',
         answer: 'Customarily, tipping is calculated on the pre-tax food and beverage subtotal.'
+      },
+      {
+        question: 'Can I split the bill among any number of people?',
+        answer: 'Yes. Enter any number of people from 1 upward and the total is divided equally among them.'
+      },
+      {
+        question: 'Does it itemize individual dishes?',
+        answer: 'No. It divides the total equally; it does not split custom items per person.'
+      },
+      {
+        question: "What tip percentages are common?",
+        answer: 'Common restaurant tips range from 10% to 20%, depending on service quality and local custom.'
       }
     ]
   },
@@ -1417,8 +1753,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['tip-calculator', 'fuel-cost-calculator'],
     faqs: [
       {
+        question: 'How is the bill split calculated?',
+        answer: 'Share = [Expense × (1 + Tip ÷ 100)] ÷ People. It adds any tip to the expense, then divides equally by the number of people.'
+      },
+      {
         question: 'How do you handle odd cents or coins in bill splits?',
-        answer: 'Our calculator rounds to standard two-decimal precision for exact electronic peer-to-peer transfers.'
+        answer: 'The calculator rounds to two-decimal precision, suitable for electronic peer-to-peer transfers.'
+      },
+      {
+        question: 'Can I include a tip in the split?',
+        answer: 'Yes. Enter a tip percentage and it is added to the total before dividing among the group.'
+      },
+      {
+        question: 'Does it assume everyone spent the same?',
+        answer: 'Yes. Equal division assumes all party members enjoyed comparable shares.'
+      },
+      {
+        question: 'Can I use this for rent and utilities?',
+        answer: 'Yes. It works for any shared expense such as rent, groceries, vacations, or utility bills.'
       }
     ]
   },
@@ -1443,8 +1795,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['electricity-bill-calculator', 'split-bill-calculator'],
     faqs: [
       {
-        question: 'How does vehicle speed affect highway fuel economy?',
-        answer: 'Driving over 90 km/h increases aerodynamic drag exponentially, reducing highway mileage by 10-15%.'
+        question: 'How is fuel cost calculated?',
+        answer: 'Liters = Distance ÷ Mileage, and Total Cost = Liters × Fuel Price per Liter. Enter your trip distance, vehicle mileage, and local fuel price.'
+      },
+      {
+        question: 'How does vehicle speed affect fuel economy?',
+        answer: 'Driving over 90 km/h increases aerodynamic drag, which can reduce highway mileage by roughly 10–15%.'
+      },
+      {
+        question: 'Should I enter one-way or round-trip distance?',
+        answer: 'Enter the total distance you will drive. For a round trip, double the one-way distance.'
+      },
+      {
+        question: 'Does traffic or AC affect real-world mileage?',
+        answer: 'Yes. City traffic, air conditioning, and uphill driving lower real-world fuel economy compared to the rated mileage.'
+      },
+      {
+        question: 'Is the cost exact?',
+        answer: 'No. It is an estimate; actual consumption varies with driving conditions, load, and vehicle condition.'
       }
     ]
   },
@@ -1469,8 +1837,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['fuel-cost-calculator'],
     faqs: [
       {
+        question: 'How is electricity consumption calculated?',
+        answer: 'kWh = (Watts × Hours per Day × Days) ÷ 1000, and Cost = kWh × Rate per kWh. Enter the appliance wattage, daily usage, and your utility rate.'
+      },
+      {
         question: 'What is 1 electrical "unit" on an electricity meter?',
-        answer: 'One billing unit corresponds to 1 Kilowatt-hour (kWh), which is 1,000 Watts operating continuously for 1 hour.'
+        answer: 'One billing unit equals 1 kilowatt-hour (kWh): 1,000 watts running for 1 hour.'
+      },
+      {
+        question: 'How do I calculate monthly cost?',
+        answer: 'Multiply the daily kWh by the number of days in the month, then multiply by your rate per kWh.'
+      },
+      {
+        question: 'Do slab rates affect the result?',
+        answer: 'Yes. Utility rates often rise as monthly consumption crosses tiered thresholds, so the actual bill may differ from a flat-rate estimate.'
+      },
+      {
+        question: 'Can I use this for any appliance?',
+        answer: 'Yes. Enter any appliance\'s wattage and usage hours — air conditioner, refrigerator, heater, PC, and so on.'
       }
     ]
   },
@@ -1520,6 +1904,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Does this calculator include cess and surcharge?',
         answer: 'It includes the 4% Health and Education Cess. Surcharge on very high incomes (above ₹50 lakh) is not included.'
+      },
+      {
+        question: 'Which financial years are supported?',
+        answer: 'The calculator supports FY 2024-25 and FY 2025-26, each under the Old and New tax regimes.'
+      },
+      {
+        question: 'Are the tax figures exact?',
+        answer: 'No. They are estimates based on the slabs you select. Actual liability may differ — consult a chartered accountant for filing.'
       }
     ]
   },
@@ -1547,12 +1939,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['investment-calculator', 'compound-interest-calculator', 'fd-calculator'],
     faqs: [
       {
-        question: 'What is an SIP?',
-        answer: 'A Systematic Investment Plan (SIP) lets you invest a fixed amount regularly (usually monthly) in mutual funds, benefiting from rupee cost averaging and compounding.'
+        question: 'What is an SIP and how does this calculator help?',
+        answer: 'A Systematic Investment Plan (SIP) lets you invest a fixed amount regularly, usually monthly, in mutual funds. Enter your monthly SIP amount, expected annual return, and tenure to estimate maturity value and wealth gain.'
       },
       {
         question: 'Are SIP returns guaranteed?',
         answer: 'No. Expected returns depend on the underlying mutual fund performance and market conditions.'
+      },
+      {
+        question: 'What is the SIP formula?',
+        answer: 'M = P × ([(1 + i)^n − 1] / i) × (1 + i), where P is the monthly SIP, i is the monthly expected return, and n is the number of monthly instalments.'
+      },
+      {
+        question: 'Does it account for exit loads or expense ratios?',
+        answer: 'No. It assumes a constant return and does not deduct exit loads, expense ratios, or inflation.'
+      },
+      {
+        question: 'Why invest through SIP instead of a lump sum?',
+        answer: 'SIP averages your purchase cost through market volatility (rupee cost averaging) and removes the need to time the market.'
       }
     ]
   },
@@ -1585,12 +1989,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['rd-calculator', 'compound-interest-calculator', 'sip-calculator'],
     faqs: [
       {
+        question: 'How is FD maturity calculated?',
+        answer: 'A = P × (1 + r/n)^(n × t), where P is the deposit, r is the annual rate, n is the compounding frequency per year, and t is the tenure in years. Interest earned is Maturity Value minus Principal.'
+      },
+      {
         question: 'How does compounding frequency affect FD returns?',
-        answer: 'More frequent compounding (e.g., quarterly) credits interest sooner, so interest itself earns interest, slightly increasing maturity value compared to annual compounding.'
+        answer: 'More frequent compounding (e.g., quarterly) credits interest sooner, so interest itself earns interest, slightly increasing maturity value versus annual compounding.'
       },
       {
         question: 'Is FD interest taxable?',
-        answer: 'Yes, interest earned on fixed deposits is taxable as per your income slab, and banks may deduct TDS if interest exceeds the specified threshold.'
+        answer: 'Yes. Interest earned on fixed deposits is taxable as per your income slab, and banks may deduct TDS if interest exceeds the specified threshold.'
+      },
+      {
+        question: 'Does the calculator assume a fixed rate?',
+        answer: 'Yes. It assumes the interest rate stays fixed throughout the tenure; premature withdrawal penalties are not included.'
+      },
+      {
+        question: 'Can I choose the compounding frequency?',
+        answer: 'Yes. Choose quarterly, half-yearly, or annual compounding to match your bank\'s terms.'
       }
     ]
   },
@@ -1623,8 +2039,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['fd-calculator', 'sip-calculator', 'compound-interest-calculator'],
     faqs: [
       {
+        question: 'What is an RD and how is maturity calculated?',
+        answer: 'A Recurring Deposit (RD) lets you deposit a fixed sum monthly. Maturity uses M = P × ([(1 + i)^n − 1] / i) × (1 + i), where P is the monthly deposit, i is the monthly rate, and n is the number of deposits.'
+      },
+      {
         question: 'RD vs SIP — what is the difference?',
         answer: 'An RD is a fixed-income bank deposit with guaranteed interest. An SIP invests in mutual funds where returns are market-linked.'
+      },
+      {
+        question: 'Does the calculator assume a fixed rate and monthly compounding?',
+        answer: 'Yes. It assumes a constant interest rate and monthly compounding; banks may compound quarterly, which can give slightly different results.'
+      },
+      {
+        question: 'Can I choose the compounding frequency?',
+        answer: 'Yes. Choose quarterly, half-yearly, or annual compounding to match your bank\'s terms.'
+      },
+      {
+        question: 'Is the maturity amount guaranteed?',
+        answer: 'For a bank RD it is generally fixed at the booked rate, but the calculator result is an estimate based on the rate you enter.'
       }
     ]
   },
@@ -1667,6 +2099,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Should I include my EPF/PPF in current savings?',
         answer: 'Yes. Include all retirement-dedicated savings (EPF, PPF, mutual funds, NPS) in current savings for an accurate on-track assessment.'
+      },
+      {
+        question: 'What does the calculator not account for?',
+        answer: 'It assumes constant returns and inflation, and does not include taxes, medical emergencies, lifestyle changes, or pension/Social Security income.'
+      },
+      {
+        question: 'Is the result a guarantee?',
+        answer: 'No. It is a planning estimate based on the figures and assumptions you provide.'
       }
     ]
   },
@@ -1693,12 +2133,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['percentage-calculator', 'marks-percentage-calculator', 'profit-margin-calculator', 'percentage-decrease-calculator', 'percent-change-calculator'],
     faqs: [
       {
+        question: 'How is percentage change calculated?',
+        answer: 'Percentage Change = ((New Value − Original Value) ÷ |Original Value|) × 100. A positive result is an increase; a negative result is a decrease.'
+      },
+      {
         question: 'What if the new value is lower than the original?',
         answer: 'The result is a percentage decrease.'
       },
       {
         question: 'Can I use this for salary hikes?',
         answer: 'Yes — enter your old salary as the original value and the new salary as the new value.'
+      },
+      {
+        question: 'Can the original value be zero?',
+        answer: 'No. Division by zero is undefined, so the original value cannot be zero.'
+      },
+      {
+        question: 'Are negative values supported?',
+        answer: 'Yes. Negative original values use the absolute value in the denominator so the percentage change is still computable.'
       }
     ]
   },
@@ -1791,8 +2243,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['hours-calculator', 'age-calculator', 'date-difference-calculator'],
     faqs: [
       {
+        question: 'How do I add or subtract time durations?',
+        answer: 'Enter two durations in hours, minutes, and seconds, choose Add or Subtract, and the calculator converts both to seconds, combines them, and converts the result back into hours, minutes, and seconds.'
+      },
+      {
         question: 'Can I subtract a longer duration from a shorter one?',
         answer: 'The result is clamped to zero; negative durations are not shown.'
+      },
+      {
+        question: 'What units can I enter?',
+        answer: 'Hours, minutes, and seconds for each of the two durations.'
+      },
+      {
+        question: 'Is the result shown in other units too?',
+        answer: 'Yes. The result is shown in hours, minutes, seconds, and its total equivalent in seconds.'
+      },
+      {
+        question: 'What is it useful for?',
+        answer: 'Tracking work hours, cooking times, workout durations, or project time estimates.'
       }
     ]
   },
@@ -1833,56 +2301,16 @@ export const calculators: Calculator[] = [
         answer: 'Both times are converted to minutes from midnight. The difference is the raw duration; subtract any unpaid break to get net working hours.'
       },
       {
-        question: 'Is this hour calculator free?',
-        answer: 'Yes. The hour calculator is free to use with no registration and no usage limits.'
-      },
-      {
         question: 'How do I subtract lunch breaks?',
-        answer: 'Enter your lunch duration in the Break Duration field. Choose "Unpaid Break" to deduct it from your working hours, or "Paid Break" to keep it counted as paid time.'
+        answer: 'Enter your lunch duration in the Break Duration field. An unpaid break is deducted from your shift; a paid break counts as paid time.'
       },
       {
         question: 'How do I calculate hours worked overnight?',
-        answer: 'Enter an end time that is earlier than the start time (for example, 10:00 PM to 6:00 AM). The calculator treats it as a shift that runs past midnight into the next day.'
+        answer: 'Enter an end time earlier than the start time (for example, 10:00 PM to 6:00 AM). The calculator treats it as a shift that runs past midnight into the next day.'
       },
       {
         question: 'How do I calculate hourly pay?',
-        answer: 'Enter your hourly pay rate and currency. The calculator multiplies your payable hours by the hourly rate to estimate your total earnings.'
-      },
-      {
-        question: 'What is the difference between paid and unpaid breaks?',
-        answer: 'A paid break counts toward your payable hours, so you are paid for that time. An unpaid break is deducted from your shift before pay is calculated.'
-      },
-      {
-        question: 'Can I calculate work hours in AM and PM?',
-        answer: 'Yes. The time inputs accept any 12-hour or 24-hour clock time, including AM and PM shifts.'
-      },
-      {
-        question: 'How do I calculate 8 hours of work?',
-        answer: 'Enter a start time and an end time exactly 8 hours apart (for example, 09:00 to 17:00), with no break, to get 8 hours of work.'
-      },
-      {
-        question: 'How do I calculate overtime?',
-        answer: 'Set the overtime threshold (default 8 hours) and multiplier (default 1.5×). Paid hours beyond the threshold are paid at the overtime rate.'
-      },
-      {
-        question: 'Can I use this calculator for timesheets?',
-        answer: 'Yes. It is well suited for logging daily shift hours, break deductions, and estimated earnings for timesheet records.'
-      },
-      {
-        question: 'How do I calculate weekly working hours?',
-        answer: 'Calculate each day\'s hours separately and add the daily net working hours together to get your weekly total.'
-      },
-      {
-        question: 'Does this calculator work on mobile?',
-        answer: 'Yes. The page is responsive and the calculator works on phones, tablets, and desktop computers.'
-      },
-      {
-        question: 'Can I calculate salary from working hours?',
-        answer: 'Enter your hourly rate and hours worked to estimate earnings. For a salary, multiply your regular weekly hours by your hourly rate and by the number of weeks.'
-      },
-      {
-        question: 'How accurate is the hour calculator?',
-        answer: 'It uses exact time arithmetic and handles overnight shifts. Results are estimates for earnings and are not an official payroll determination.'
+        answer: 'Enter your hourly pay rate. The calculator multiplies your payable hours by the hourly rate to estimate your total earnings.'
       }
     ]
   },
@@ -1940,6 +2368,10 @@ export const calculators: Calculator[] = [
       {
         question: 'How is GPA different from CGPA?',
         answer: 'GPA usually refers to one term or semester; CGPA is the cumulative average across your whole programme. Use the CGPA calculator to combine multiple semester GPAs.'
+      },
+      {
+        question: 'Is my data saved?',
+        answer: 'No. Calculations run in your browser; nothing is uploaded.'
       }
     ]
   },
@@ -1974,12 +2406,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['gpa-calculator', 'cgpa-calculator', 'marks-percentage-calculator'],
     faqs: [
       {
+        question: 'How is CGPA converted to percentage?',
+        answer: 'Percentage = CGPA × Multiplier, where the multiplier depends on your chosen scale. For CBSE/AICTE it is CGPA × 9.5.'
+      },
+      {
         question: 'Why does CBSE multiply by 9.5?',
         answer: 'The 9.5 multiplier was derived from the average percentage of candidates scoring between 91 and 100 marks.'
       },
       {
         question: 'Is 79.8% First Class with Distinction?',
         answer: 'Under common Indian classifications, 75%+ is First Class with Distinction; classifications vary by university.'
+      },
+      {
+        question: 'What if my university uses a different conversion?',
+        answer: 'Choose the Custom Multiplier scale and enter the factor your institution uses.'
+      },
+      {
+        question: 'Are the results official?',
+        answer: 'No. Some universities use their own conversion formula; verify with your official transcript or academic handbook.'
       }
     ]
   },
@@ -2007,8 +2451,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['fuel-cost-calculator', 'electricity-bill-calculator'],
     faqs: [
       {
+        question: 'How is fuel mileage calculated?',
+        answer: 'Mileage = Distance Travelled ÷ Fuel Consumed. The calculator also shows consumption in litres per 100 km and cost per kilometre at current fuel prices.'
+      },
+      {
         question: 'How is km/L different from L/100km?',
         answer: 'km/L is distance per unit fuel (higher is better); L/100km is fuel per fixed distance (lower is better).'
+      },
+      {
+        question: 'What affects real-world mileage?',
+        answer: 'Driving conditions, traffic, air conditioning, vehicle load, and maintenance all change real-world fuel economy versus the rated figure.'
+      },
+      {
+        question: 'How do I get cost per kilometre?',
+        answer: 'Cost per km = (Fuel Consumed × Price per Litre) ÷ Distance Travelled.'
+      },
+      {
+        question: 'Is the mileage exact?',
+        answer: 'No. It is a real-world estimate; actual figures vary with how and where you drive.'
       }
     ]
   },
@@ -2035,8 +2495,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['age-calculator', 'date-difference-calculator', 'working-days-calculator'],
     faqs: [
       {
+        question: 'How is the age difference calculated?',
+        answer: 'It finds the calendar-aware difference between two dates of birth, expressed in years, months, and days, plus total days between the dates. Leap years and varying month lengths are handled.'
+      },
+      {
         question: 'Does it account for leap years?',
         answer: 'Yes, the calendar-aware calculation handles leap years and varying month lengths.'
+      },
+      {
+        question: 'Does it show who is older?',
+        answer: 'Yes. The result identifies the older person and the gap between their birth dates.'
+      },
+      {
+        question: 'Can I enter future dates?',
+        answer: 'No. Both dates must be valid and not in the future.'
+      },
+      {
+        question: 'Is this the same as current age difference?',
+        answer: 'No. It shows the difference between the two birth dates, not their current ages.'
       }
     ]
   },
@@ -2072,6 +2548,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Can I use implicit multiplication?',
         answer: 'Yes, expressions like 2π, π(3+4), and 2(3+4) are automatically treated as multiplication.'
+      },
+      {
+        question: 'Are there domain restrictions?',
+        answer: 'Yes. Log and ln need positive arguments, sqrt needs non-negative input, factorial needs non-negative integers, and division by zero returns an error.'
+      },
+      {
+        question: 'Do results update live?',
+        answer: 'Yes. Results update as you type in the browser-based calculator.'
       }
     ]
   },
@@ -2106,12 +2590,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['average-calculator', 'percentage-calculator'],
     faqs: [
       {
+        question: 'What probability modes does it support?',
+        answer: 'Single event, combined union (P(A ∪ B)), conditional probability (P(B|A)), combinations (nCr), permutations (nPr), and binomial distribution (P(X=k)).'
+      },
+      {
         question: 'What is the difference between combinations and permutations?',
         answer: 'Combinations (nCr) count selections where order does not matter. Permutations (nPr) count arrangements where order matters.'
       },
       {
         question: 'How is conditional probability calculated?',
-        answer: 'P(B\|A) = P(A ∩ B) / P(A), the probability of B given that A has already occurred.'
+        answer: 'P(B|A) = P(A ∩ B) / P(A), the probability of B given that A has already occurred.'
+      },
+      {
+        question: 'Are there input restrictions?',
+        answer: 'Probabilities must be between 0 and 1. Conditional probability needs P(A) > 0, and combinations need 0 ≤ r ≤ n.'
+      },
+      {
+        question: 'Can I use it for binomial probability?',
+        answer: 'Yes. Select the Binomial mode and enter n trials, k successes, and the success probability p.'
       }
     ]
   },
@@ -2144,6 +2640,18 @@ export const calculators: Calculator[] = [
       {
         question: 'Can I enter more than two numbers?',
         answer: 'Yes. Enter any count of positive integers separated by commas or spaces; GCD and LCM are computed across the whole list.'
+      },
+      {
+        question: 'Which algorithm does it use?',
+        answer: 'GCD is computed with the Euclidean algorithm, and LCM uses the identity LCM(a, b) = |a × b| ÷ GCD(a, b).'
+      },
+      {
+        question: 'Are there input restrictions?',
+        answer: 'Positive integers only. Zero is not allowed for LCM, and at least two numbers are required.'
+      },
+      {
+        question: 'Is the LCM × GCD = a × b identity verified?',
+        answer: 'Yes. For two-number inputs the calculator verifies that LCM × GCD equals the product of the two numbers.'
       }
     ]
   },
@@ -2175,6 +2683,18 @@ export const calculators: Calculator[] = [
       {
         question: 'When do I use sample vs population variance?',
         answer: 'Use sample when your data is a subset of a larger population (denominator n−1). Use population when you have the complete dataset (denominator n).'
+      },
+      {
+        question: 'What statistics does it return?',
+        answer: 'Mean, median, mode, range, variance, standard deviation, min, max, count, sum, and quartiles (Q1, Q3).'
+      },
+      {
+        question: 'Are non-numeric entries allowed?',
+        answer: 'No. Non-numeric entries are ignored, and at least one numeric value is required.'
+      },
+      {
+        question: 'What happens if all values are identical?',
+        answer: 'Variance and standard deviation are zero because there is no spread in the data.'
       }
     ]
   },
@@ -2198,12 +2718,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['percentage-calculator', 'square-root-calculator'],
     faqs: [
       {
+        question: 'How does the quadratic solver work?',
+        answer: 'It solves ax² + bx + c = 0 using the quadratic formula x = (−b ± √(b² − 4ac)) / (2a) and classifies the roots by the discriminant.'
+      },
+      {
         question: 'What does the discriminant tell me?',
-        answer: 'D > 0: two distinct real roots. D = 0: one repeated real root. D < 0: two complex conjugate roots.'
+        answer: 'D > 0 gives two distinct real roots, D = 0 gives one repeated real root, and D < 0 gives two complex conjugate roots.'
       },
       {
         question: 'What if a = 0?',
         answer: 'The equation is no longer quadratic (it becomes linear). Enter a non-zero value for a.'
+      },
+      {
+        question: 'Does it show the vertex?',
+        answer: 'Yes. It computes the vertex (h = −b/(2a), k = f(h)) and axis of symmetry for graphing context.'
+      },
+      {
+        question: 'Are complex roots supported?',
+        answer: 'Yes. A negative discriminant returns complex roots in a ± bi format.'
       }
     ]
   },
@@ -2242,11 +2774,19 @@ export const calculators: Calculator[] = [
       },
       {
         question: 'What is the difference between EPF and EPS?',
-        answer: 'EPF is the employee’s provident fund account. Out of the employer’s 12% contribution, 8.33% (up to a ceiling) is diverted to the Employees’ Pension Scheme (EPS) and the remainder goes to EPF. This calculator models the combined 12% employer contribution for simplicity.'
+        answer: 'EPF is the employee\'s provident fund account. Out of the employer\'s 12% contribution, 8.33% (up to a ceiling) is diverted to the Employees\' Pension Scheme (EPS) and the remainder goes to EPF.'
       },
       {
         question: 'Is the EPF interest rate fixed for the whole career?',
         answer: 'No. EPFO revises the rate annually, so the actual corpus will differ from this projection. Use the calculator as a planning estimate.'
+      },
+      {
+        question: "Does the calculator model EPS withdrawals or transfers?",
+        answer: 'No. Employer EPS bifurcation, withdrawals, and transfers are not modelled; it projects the combined contribution growing at a constant rate.'
+      },
+      {
+        question: 'What assumptions does it make?',
+        answer: 'It assumes a constant interest rate, uninterrupted service, and monthly contributions on the full basic plus dearness allowance.'
       }
     ]
   },
@@ -2279,7 +2819,7 @@ export const calculators: Calculator[] = [
     faqs: [
       {
         question: 'What is the difference between EPF and PF?',
-        answer: 'EPF (Employees’ Provident Fund) is the statutory scheme for establishments covered by the EPF Act, with a fixed 12% employee and 12% employer contribution. PF is a broader term that includes Recognised Provident Funds run by private trusts, which may offer different interest rates and contribution structures. This tool lets you configure both.'
+        answer: 'EPF (Employees\' Provident Fund) is the statutory scheme for establishments covered by the EPF Act, with a fixed 12% employee and 12% employer contribution. PF is a broader term that includes Recognised Provident Funds run by private trusts, which may offer different interest rates and contribution structures.'
       },
       {
         question: 'Is the employer contribution always 12%?',
@@ -2288,6 +2828,14 @@ export const calculators: Calculator[] = [
       {
         question: 'How is interest calculated on a PF account?',
         answer: 'Interest is normally calculated on the running balance each month and credited annually. This calculator compounds monthly, which closely matches that convention.'
+      },
+      {
+        question: "Is this the same as the statutory EPF calculation?",
+        answer: 'No. A general PF calculation differs from statutory EPF; recognised and private funds may follow different interest cycles and trust rules.'
+      },
+      {
+        question: 'Does it assume a constant interest rate?',
+        answer: 'Yes. It assumes a constant interest rate and monthly compounding.'
       }
     ]
   },
@@ -2322,11 +2870,19 @@ export const calculators: Calculator[] = [
       },
       {
         question: 'Is gratuity taxable?',
-        answer: 'For non-government employees, the exempt amount is the least of the actual gratuity, ₹20,00,000 and 15 days’ salary × completed years. Any excess is taxable as salary income.'
+        answer: 'For non-government employees, the exempt amount is the least of the actual gratuity, ₹20,00,000 and 15 days\' salary × completed years. Any excess is taxable as salary income.'
       },
       {
         question: 'Is DA included in the gratuity calculation?',
         answer: 'Yes. The Act uses the last drawn basic salary plus dearness allowance. Other allowances such as HRA are generally excluded.'
+      },
+      {
+        question: 'What is the statutory ceiling?',
+        answer: 'The gratuity ceiling under the Payment of Gratuity Act is ₹20,00,000.'
+      },
+      {
+        question: 'Which formula does it use?',
+        answer: 'Gratuity = (Basic + DA) × 15/26 × completed years of service, with a minimum of 5 years of continuous service.'
       }
     ]
   },
@@ -2366,6 +2922,14 @@ export const calculators: Calculator[] = [
       {
         question: 'How is PPF interest calculated?',
         answer: 'Interest is calculated on the lowest balance between the 5th and the last day of each month and is credited annually. This calculator uses a simplified annual compounding model.'
+      },
+      {
+        question: 'What is the PPF lock-in period?',
+        answer: 'PPF has a 15-year lock-in, with partial withdrawal and loan rules that are not modelled in this calculator.'
+      },
+      {
+        question: 'Is the interest rate fixed?',
+        answer: 'No. The government-notified rate can change, so the calculator assumes a constant rate for estimation.'
       }
     ]
   },
@@ -2408,7 +2972,15 @@ export const calculators: Calculator[] = [
       },
       {
         question: 'Can I contribute more than ₹5,000 a month?',
-        answer: 'Yes. There is no upper limit on NPS contributions, though tax deductions are subject to the limits under Sections 80CCD(1B) and 80CCD(2).'
+        answer: 'Yes. There is no upper limit on NPS contributions, though tax deductions are subject to limits under Sections 80CCD(1B) and 80CCD(2).'
+      },
+      {
+        question: 'How is the monthly pension estimated?',
+        answer: 'The annuity portion of the corpus is converted into a monthly pension using your assumed annuity rate over the chosen annuity period.'
+      },
+      {
+        question: 'Is this an official NPS projection?',
+        answer: 'No. It is an estimate based on the figures you enter; actual annuity rates and returns vary by provider.'
       }
     ]
   },
@@ -2453,7 +3025,7 @@ export const calculators: Calculator[] = [
     faqs: [
       {
         question: 'How is the purity of gold jewellery expressed?',
-        answer: 'Gold purity is expressed in carats (K) or as a three-digit fineness number. 24K is 99.9% pure, 22K is 91.6%, 18K is 75% and 14K is 58.5%. The calculator converts the 24K rate using the carat fraction.'
+        answer: 'Gold purity is expressed in carats (K). 24K is 99.9% pure, 22K is 91.6%, 18K is 75% and 14K is 58.5%. The calculator converts the 24K rate using the carat fraction.'
       },
       {
         question: 'Are making charges a fixed amount or a percentage?',
@@ -2462,6 +3034,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Is GST included in the displayed jewellery price?',
         answer: 'GST is added on top of the metal value plus making charges and wastage. Enter your applicable GST rate (3% for gold jewellery in India).'
+      },
+      {
+        question: "Does Calci4U use live gold rates?",
+        answer: 'No. The rate you enter is used exactly as given. Making charges, wastage and GST vary by jeweller and region.'
+      },
+      {
+        question: 'Are hallmarking and stone charges included?',
+        answer: 'No. Hallmarking and additional charges such as stones, packaging or design fees are not included.'
       }
     ]
   },
@@ -2513,6 +3093,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Is GST applicable on silver jewellery?',
         answer: 'Yes, GST applies to silver jewellery in India, generally at 3% on the metal value plus making charges.'
+      },
+      {
+        question: 'Does Calci4U use live silver rates?',
+        answer: 'No. Silver rates are user-entered and not fetched live.'
+      },
+      {
+        question: 'Are making charges included?',
+        answer: 'Yes. Making charges are a percentage of the metal value, and GST is applied to metal value plus making charges.'
       }
     ]
   },
@@ -2565,6 +3153,14 @@ export const calculators: Calculator[] = [
       {
         question: 'What happens if gold prices fall during the loan?',
         answer: 'Lenders may ask for additional collateral or part repayment if the loan-to-value ratio rises above the permitted limit. Check your lender’s margin requirements.'
+      },
+      {
+        question: 'Does the calculator include processing fees?',
+        answer: 'No. It uses a fixed LTV and reducing-balance EMI; processing fees, valuation charges and insurance are excluded.'
+      },
+      {
+        question: 'Is actual eligibility guaranteed?',
+        answer: 'No. Actual eligibility depends on the lender\'s assessment and the purity they verify.'
       }
     ]
   },
@@ -2614,6 +3210,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Does this calculator include making charges?',
         answer: 'No. This tool converts the metal rate only. Use the Gold Calculator to add making charges, wastage and GST.'
+      },
+      {
+        question: "Does Calci4U use live gold rates?",
+        answer: 'No. The rate you enter is used exactly as given, and the result is an indicative value only.'
+      },
+      {
+        question: 'Do actual buyer and seller rates differ?',
+        answer: 'Yes. Actual rates vary by city, GST, and jeweller margins.'
       }
     ]
   },
@@ -2675,6 +3279,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Should I eat below my BMR?',
         answer: 'Regularly eating below your BMR is generally not advised, as it can reduce metabolic rate and lean mass. Use the maintenance and deficit figures as planning guides.'
+      },
+      {
+        question: 'Are these figures medical advice?',
+        answer: 'No. Results are estimates; actual energy needs vary with body composition, health conditions, and metabolism.'
+      },
+      {
+        question: 'How do activity levels change maintenance calories?',
+        answer: 'A higher activity multiplier raises maintenance calories; a desk job needs far fewer than an active or very active lifestyle.'
       }
     ]
   },
@@ -2722,7 +3334,15 @@ export const calculators: Calculator[] = [
       },
       {
         question: 'Does the calculator include the current job?',
-        answer: 'Yes. If your employment status is “currently employed”, the first period runs from its start date to today’s date.'
+        answer: 'Yes. If your employment status is “currently employed”, the first period runs from its start date to today\'s date.'
+      },
+      {
+        question: 'Does it count gaps between jobs?',
+        answer: 'No. Only the periods you enter are added; gaps or notice periods are not counted.'
+      },
+      {
+        question: 'How is experience expressed?',
+        answer: 'Total experience is summed across all merged periods and shown in years, months and days (months are normalized at 30 days).'
       }
     ]
   },
@@ -2762,7 +3382,7 @@ export const calculators: Calculator[] = [
     faqs: [
       {
         question: 'What is the JEE Main marking scheme?',
-        answer: 'In recent years, correct answers carry 4 marks and incorrect MCQ answers lose 1 mark, while numerical-answer questions usually have no negative marking. The total is 300 marks. Always confirm the scheme for your specific year.'
+        answer: 'Correct answers carry 4 marks and incorrect MCQ answers lose 1 mark, while numerical-answer questions usually have no negative marking. The total is 300 marks.'
       },
       {
         question: 'How many questions are there in JEE Main?',
@@ -2771,6 +3391,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Does this calculator predict my rank?',
         answer: 'No. It only estimates raw marks from your responses. Rank depends on the difficulty of the paper and the performance of all candidates.'
+      },
+      {
+        question: 'Can I adjust the marking scheme?',
+        answer: 'Yes. Marks per correct answer, negative marks, and questions per subject are all configurable to match different exam years.'
+      },
+      {
+        question: 'Do numerical-answer questions carry negative marking?',
+        answer: 'Usually no. Configure the negative-mark field to 0 for subjects where numerical questions have no negative marking.'
       }
     ]
   },
@@ -2824,6 +3452,14 @@ export const calculators: Calculator[] = [
       {
         question: 'How many papers are there?',
         answer: 'JEE Advanced is conducted in two papers (Paper 1 and Paper 2), each covering Physics, Chemistry and Mathematics.'
+      },
+      {
+        question: 'Does it predict my rank?',
+        answer: 'No. It estimates a combined score from your responses; rank depends on paper difficulty and candidate performance.'
+      },
+      {
+        question: 'Can I set different marks per correct answer?',
+        answer: 'Yes. Marks per correct answer, negative marks, partial marks and questions per subject are all configurable.'
       }
     ]
   },
@@ -2871,6 +3507,14 @@ export const calculators: Calculator[] = [
       {
         question: 'Does NEET have negative marking?',
         answer: 'Yes. One mark is deducted for every incorrect answer, so guessing without elimination can reduce your score.'
+      },
+      {
+        question: 'Does it predict my NEET rank?',
+        answer: 'No. It estimates total marks only; rank depends on the difficulty of the paper and all candidates\' performance.'
+      },
+      {
+        question: 'Can I change the marks per correct answer?',
+        answer: 'Yes. The marking scheme is configurable if NEET updates its pattern for a given year.'
       }
     ]
   },
@@ -2907,15 +3551,23 @@ export const calculators: Calculator[] = [
     faqs: [
       {
         question: 'What is the UPSC Prelims marking scheme?',
-        answer: 'Both GS Paper I and CSAT Paper II award 2 marks per correct answer and deduct one-third of a mark (about 0.66) for each incorrect answer. GS has 100 questions (200 marks) and CSAT has 80 questions (160 marks).'
+        answer: 'Both GS Paper I and CSAT Paper II award 2 marks per correct answer and deduct one-third of a mark (about 0.66) for each incorrect answer.'
       },
       {
         question: 'Is CSAT qualifying or merit-based?',
-        answer: 'CSAT is qualifying only. You need at least 33% of the CSAT total (about 53 marks out of 160) to have your GS Paper I evaluated. GS Paper I determines the merit list.'
+        answer: 'CSAT is qualifying only. You need at least 33% of the CSAT total to have your GS Paper I evaluated; GS Paper I determines the merit list.'
       },
       {
         question: 'Does this calculator predict the final result?',
-        answer: 'No. It only estimates raw scores. Final qualification depends on the official cutoff, vacancies and UPSC rules.'
+        answer: 'No. It only estimates raw scores. Final qualification depends on the official cutoff, vacancies, and UPSC rules.'
+      },
+      {
+        question: 'Is there a fixed GS Paper I cutoff?',
+        answer: 'No. The GS cutoff varies each year based on difficulty and vacancies, so this calculator does not predict qualification.'
+      },
+      {
+        question: 'How many questions are in each paper?',
+        answer: 'GS Paper I has 100 questions (200 marks) and CSAT Paper II has 80 questions (160 marks).'
       }
     ]
   },
@@ -2985,6 +3637,18 @@ export const calculators: Calculator[] = [
       {
         question: 'Which currencies are supported?',
         answer: 'USD, INR, EUR, GBP, JPY, AED, SGD, CAD, AUD, CHF and CNY, all quoted relative to 1 US Dollar.'
+      },
+      {
+        question: 'How is the conversion calculated?',
+        answer: 'Converted Amount = Amount × (To Currency Rate ÷ From Currency Rate), expressing both currencies relative to 1 US Dollar.'
+      },
+      {
+        question: 'Are these live market rates?',
+        answer: 'No. Rates are indicative and fixed; enter the rate applicable to your transaction. Actual bank rates may include margins and fees.'
+      },
+      {
+        question: 'Can I convert between any two listed currencies?',
+        answer: 'Yes. Pick any source and destination currency from the dropdowns to convert between them.'
       }
     ]
   },
@@ -3012,8 +3676,24 @@ export const calculators: Calculator[] = [
     relatedCalculatorSlugs: ['compound-interest-calculator', 'investment-calculator', 'rule-of-72-calculator'],
     faqs: [
       {
+        question: 'How is CAGR calculated?',
+        answer: 'CAGR = (Ending Value ÷ Beginning Value)^(1 ÷ Years) − 1, expressed as a percentage.'
+      },
+      {
         question: 'How is CAGR different from absolute returns?',
         answer: 'Absolute returns measure total growth over the whole period; CAGR expresses that growth as a smoothed annual rate, making investments of different durations comparable.'
+      },
+      {
+        question: 'Does CAGR reflect year-to-year volatility?',
+        answer: 'No. CAGR smooths the path and does not show the ups and downs in between.'
+      },
+      {
+        question: 'Can I use it for any investment?',
+        answer: 'Yes. It works for mutual funds, stocks, business growth, or any investment with a known beginning and ending value.'
+      },
+      {
+        question: 'What if the ending value is lower than the beginning value?',
+        answer: 'The CAGR will be negative, indicating a decline over the period.'
       }
     ]
   },

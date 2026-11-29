@@ -1,5 +1,6 @@
 ---
 import CalculatorLayout from '../../layouts/CalculatorLayout.astro';
+import CalculatorCard from '../../components/Calculator/CalculatorCard.astro';
 import CgpaCalculatorForm from '../../components/CgpaCalculator/CgpaCalculatorForm.astro';
 import CgpaCalculatorResult from '../../components/CgpaCalculator/CgpaCalculatorResult.astro';
 import { calculators } from '../../data/calculators';
@@ -25,20 +26,24 @@ const initial = computeCgpa(defaultSemesters, defaultScale);
   description="Free CGPA calculator. Combine semester GPAs into a cumulative CGPA, then convert it to an equivalent percentage using CBSE/AICTE 9.5×, 4.0, 7.0, 5.0, or a custom multiplier."
 >
   <div slot="calculator-form" class="h-full">
-    <CgpaCalculatorForm
-      calculatorId={calculator.id}
-      semesters={defaultSemesters}
-      scaleId={defaultScale}
-      singleMode={false}
-    />
+    <CalculatorCard className="h-full">
+      <CgpaCalculatorForm
+        calculatorId={calculator.id}
+        semesters={defaultSemesters}
+        scaleId={defaultScale}
+        singleMode={false}
+      />
+    </CalculatorCard>
   </div>
 
   <div slot="calculator-result" class="h-full">
-    <CgpaCalculatorResult
-      calculatorId={calculator.id}
-      initial={initial}
-      singleMode={false}
-    />
+    <CalculatorCard className="h-full">
+      <CgpaCalculatorResult
+        calculatorId={calculator.id}
+        initial={initial}
+        singleMode={false}
+      />
+    </CalculatorCard>
   </div>
 
   <section slot="extra-content" class="my-8 sm:my-10 space-y-6">
