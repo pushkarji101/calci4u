@@ -98,7 +98,7 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Where EMI is the monthly installment, P is the principal loan amount, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is the total number of monthly payments (tenure in years × 12).',
     example: 'For a loan of 10,00,000 at 8.5% annual interest over 10 years (120 months), the monthly EMI is approximately 12,399, with total interest of 4,87,838 and total repayment of 14,87,838.',
     limitations: 'Calculations assume a fixed interest rate and monthly reducing balance. Processing fees, prepayment penalties, insurance, and floating rate revisions are not factored into the basic EMI formula. Currency selection affects number formatting only — no exchange rate conversion is performed.',
-    relatedCalculatorSlugs: ['loan-calculator', 'mortgage-calculator', 'compound-interest-calculator', 'home-affordability-calculator'],
+    relatedCalculatorSlugs: ['loan-calculator', 'mortgage-calculator', 'compound-interest-calculator', 'home-affordability-calculator', 'income-tax-calculator', 'retirement-calculator'],
     faqs: [
       {
         question: 'What is EMI and how does this calculator help?',
@@ -122,7 +122,7 @@ export const calculators: Calculator[] = [
       }
     ],
     seoTitle: 'EMI Calculator – Calculate Monthly Loan Payments Online | Calci4U',
-    seoDescription: 'Calculate monthly loan EMI, interest, and total repayment instantly with our free EMI Calculator. Supports multiple currencies and loan amounts.',
+    seoDescription: 'Calculate your monthly EMI, total interest, and total repayment for home, car, or personal loans. Supports 30+ currencies. View amortization schedule and compare loan scenarios with our free online EMI calculator.',
     howItWorks: 'The EMI calculator uses the standard reducing balance formula used by banks worldwide. You provide three inputs: the loan amount (principal), the annual interest rate, and the loan tenure in years. The calculator converts the annual rate to a monthly rate, determines the total number of monthly payments, and applies the formula to compute your fixed monthly installment. It also breaks down the total interest and total repayment amount so you can compare different loan scenarios.',
     useCases: [
       'Compare home loan offers from different banks before applying',
@@ -150,13 +150,15 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Standard reducing balance formula calculating periodic amortization of principal and interest accrual.',
     example: 'Borrowing ₹5,00,000 at 9.5% for 5 years yields an EMI of ₹10,501 and a total repayment obligation of ₹6,30,042.',
     limitations: 'Excludes one-time processing charges, document handling fees, and optional credit insurance premiums.',
-    relatedCalculatorSlugs: ['emi-calculator', 'simple-interest-calculator', 'mortgage-calculator'],
+    relatedCalculatorSlugs: ['emi-calculator', 'simple-interest-calculator', 'mortgage-calculator', 'profit-margin-calculator', 'roi-calculator'],
     faqs: [
       {
         question: 'What is the difference between flat interest and reducing balance rate?',
-        answer: 'Flat rate calculates interest on the full original principal for the entire tenure, making it far more expensive. Reducing balance charges interest only on the remaining unpaid loan balance.'
+        answer: 'Flat rate calculates interest on the full original principal for the entire tenure, making it far more expensive. Reducing balance charges interest only on the remaining unpaid unpaid loan balance.'
       }
-    ]
+    ],
+    seoTitle: 'Loan Calculator – Calculate Repayment & Interest Online | Calci4U',
+    seoDescription: 'Compute total repayment costs, overall interest, and amortization schedules for personal, auto, or business loans. Evaluate how interest rate changes affect your bottom line with our free loan calculator.',
   },
   {
     id: 'compound-interest-calculator',
@@ -253,7 +255,9 @@ export const calculators: Calculator[] = [
         question: 'Does the calculator reinvest earned interest?',
         answer: 'No. Simple interest does not reinvest yields, so long-term totals will be lower than a compounding product at the same rate.'
       }
-    ]
+    ],
+    seoTitle: 'Compound Interest Calculator – Forecast Investment Growth | Calci4U',
+    seoDescription: 'Forecast future investment value with compound interest. Calculate maturity returns for fixed deposits, savings accounts, and dividend reinvestment schemes with custom compounding frequencies.',
   },
   {
     id: 'mortgage-calculator',
@@ -296,7 +300,9 @@ export const calculators: Calculator[] = [
         question: 'Can I compare different loan terms?',
         answer: 'Yes. A shorter term raises monthly payments but cuts total interest; a longer term lowers monthly payments but increases total interest over the life of the loan.'
       }
-    ]
+    ],
+    seoTitle: 'Mortgage Calculator – Home Payment & Amortization Schedule | Calci4U',
+    seoDescription: 'Calculate monthly home payments, down payment impact, and total loan amortization. Plan your real estate purchase with clarity and understand affordability with our free online mortgage calculator.',
   },
   {
     id: 'salary-calculator',
@@ -337,7 +343,8 @@ export const calculators: Calculator[] = [
         question: 'Is the result exact?',
         answer: 'No. It is an estimate based on the tax rate you provide. Actual take-home pay depends on your tax slab, exemptions, and local rules.'
       }
-    ]
+    ],
+    seoDescription: 'Convert gross annual CTC or salary into monthly take-home pay after tax and standard deductions. Calculate your actual in-hand salary and plan lifestyle expenses accurately.'
   },
   {
     id: 'investment-calculator',
@@ -379,7 +386,8 @@ export const calculators: Calculator[] = [
         question: 'What does the calculator not include?',
         answer: 'It assumes a constant return and does not account for exit loads, expense ratios, inflation, or taxes on gains.'
       }
-    ]
+    ],
+    seoDescription: 'Calculate expected returns on systematic investments (SIP) and recurring wealth portfolios. Simulate long-term compounding of monthly deposits into index funds and equities.'
   },
 
   // 2. Age & Date
@@ -422,7 +430,8 @@ export const calculators: Calculator[] = [
         question: 'Is my date of birth stored or shared?',
         answer: 'No. The calculation runs in your browser; nothing is uploaded or saved.'
       }
-    ]
+    ],
+    seoDescription: 'Calculate exact chronological age in years, months, days, weeks, and hours from date of birth. View total days lived, elapsed weeks, and countdown to your next birthday milestone.'
   },
   {
     id: 'date-difference-calculator',
@@ -441,7 +450,7 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Calculates absolute chronological elapsed time between start and end date objects.',
     example: 'Between Jan 1, 2025 and Dec 31, 2025 there are exactly 364 days (52 weeks).',
     limitations: 'Calculations are based on standard UTC midnight timestamps.',
-    relatedCalculatorSlugs: ['age-difference-calculator', 'working-days-calculator', 'age-calculator'],
+    relatedCalculatorSlugs: ['age-difference-calculator', 'working-days-calculator', 'age-calculator', 'time-calculator'],
     faqs: [
       {
         question: 'How is the date difference calculated?',
@@ -463,7 +472,9 @@ export const calculators: Calculator[] = [
         question: 'Are time zones a factor?',
         answer: 'Calculations are based on standard UTC midnight timestamps, so local time-of-day is not included.'
       }
-    ]
+    ],
+    seoTitle: 'Date Difference Calculator – Days Between Dates | Calci4U',
+    seoDescription: 'Compute the exact number of days, weeks, and months between any two calendar dates. Measure project milestones, anniversaries, or travel journey durations instantly.',
   },
   {
     id: 'working-days-calculator',
@@ -482,7 +493,7 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Iterates through the chronological range identifying Monday-Friday business days.',
     example: 'In January 2025, there are 23 business working days and 8 weekend days out of 31 calendar days.',
     limitations: 'Regional public holidays vary by nation/state and must be deducted manually from the business day total.',
-    relatedCalculatorSlugs: ['date-difference-calculator', 'age-calculator'],
+    relatedCalculatorSlugs: ['date-difference-calculator', 'age-calculator', 'time-calculator', 'hours-calculator'],
     faqs: [
       {
         question: 'How are working days calculated?',
@@ -504,7 +515,9 @@ export const calculators: Calculator[] = [
         question: 'Is the result inclusive of both dates?',
         answer: 'It counts elapsed business days between the dates; adjust manually if you need both endpoints counted.'
       }
-    ]
+    ],
+    seoTitle: 'Working Days Calculator – Business Days Between Dates | Calci4U',
+    seoDescription: 'Calculate business working days between two dates, automatically excluding Saturdays and Sundays. Plan sprints, project deadlines, and notice periods accurately.',
   },
 
   // 3. Health & Fitness
@@ -548,7 +561,9 @@ export const calculators: Calculator[] = [
         question: 'What units does the calculator use?',
         answer: 'Enter weight in kilograms (kg) and height in centimeters (cm); the calculator converts height to meters for the BMI formula.'
       }
-    ]
+    ],
+    seoTitle: 'BMI Calculator – Body Mass Index & Health Classification | Calci4U',
+    seoDescription: 'Calculate Body Mass Index (BMI) using WHO benchmarks. Check if you are at a healthy weight and view your health classification with our free online BMI calculator.',
   },
   {
     id: 'bmr-calculator',
@@ -600,7 +615,9 @@ export const calculators: Calculator[] = [
         question: 'Are the results clinically exact?',
         answer: 'No. BMR is an estimate; thyroid conditions, muscle mass, and other factors can shift actual metabolic rate.'
       }
-    ]
+    ],
+    seoTitle: 'BMR Calculator – Basal Metabolic Rate & Daily Calories | Calci4U',
+    seoDescription: 'Calculate your Basal Metabolic Rate (BMR) using the Mifflin-St Jeor equation. Determine your daily calorie needs at rest for diet planning with our free online BMR calculator.',
   },
   {
     id: 'calorie-calculator',
@@ -664,7 +681,9 @@ export const calculators: Calculator[] = [
         question: 'Can I use this to gain weight?',
         answer: 'Yes. Eat above your TDEE to create a surplus; combine it with strength training to favor muscle gain over fat.'
       }
-    ]
+    ],
+    seoTitle: 'Calorie Calculator – TDEE & Daily Energy Expenditure | Calci4U',
+    seoDescription: 'Determine your Total Daily Energy Expenditure (TDEE) and caloric targets for weight loss or gain. Tailored to your baseline metabolism and physical activity level with our free online calorie calculator.',
   },
   {
     id: 'ideal-weight-calculator',
@@ -713,7 +732,8 @@ export const calculators: Calculator[] = [
         question: 'Should athletes use this calculator?',
         answer: 'Not reliably. Muscular athletes may exceed the ideal weight while having low body fat, so BMI or body-fat measures may be more useful.'
       }
-    ]
+    ],
+    seoDescription: 'Calculate clinical ideal body weight (IBW) based on height and biological sex using the Devine formula. Estimate healthy target weight windows based on skeletal height proportions.'
   },
   {
     id: 'water-intake-calculator',
@@ -754,7 +774,8 @@ export const calculators: Calculator[] = [
         question: 'Is the result a medical recommendation?',
         answer: 'No. It is a general guideline; individual hydration needs vary with health, diet, and climate.'
       }
-    ]
+    ],
+    seoDescription: 'Determine recommended daily hydration based on body weight and exercise activity. Ensure proper cellular hydration, athletic performance, and cognitive focus with exact daily fluid intake needs.'
   },
 
   // 4. Mathematics
@@ -798,7 +819,9 @@ export const calculators: Calculator[] = [
         question: 'Can I use negative values?',
         answer: 'Yes. The calculator supports negative values, which is useful for tracking losses or declines.'
       }
-    ]
+    ],
+    seoTitle: 'Percentage Calculator – Calculate Percentages, Fractions & Percentage Change | Calci4U',
+    seoDescription: 'Calculate percentages, fractions, percentage differences, and proportional amounts in seconds. A versatile math calculator for "what is X% of Y", "X is what percent of Y", and percentage change.',
   },
   {
     id: 'average-calculator',
@@ -924,7 +947,8 @@ export const calculators: Calculator[] = [
         question: 'Are the results exact?',
         answer: 'Perfect squares give whole-number roots; other numbers return a decimal approximation rounded for display.'
       }
-    ]
+    ],
+    seoDescription: 'Calculate the principal square root and square value of any non-negative number. Find precise roots with decimal precision and view the inverse squared power instantly.'
   },
 
   // 5. Business
@@ -968,7 +992,9 @@ export const calculators: Calculator[] = [
         question: 'What if my selling price is lower than cost?',
         answer: 'You get a negative margin, meaning a loss on that sale rather than a profit.'
       }
-    ]
+    ],
+    seoTitle: 'Profit Margin Calculator – Gross Profit & Markup | Calci4U',
+    seoDescription: 'Calculate gross profit margin percentage and markup on cost for product pricing. Understand the vital difference between margin on sales revenue and markup on cost of goods sold (COGS).',
   },
   {
     id: 'gst-calculator',
@@ -1030,7 +1056,9 @@ export const calculators: Calculator[] = [
         question: 'Can I choose different GST slab rates?',
         answer: 'Yes. The calculator offers standard slabs (5%, 12%, 18%, 28%) to match different goods and services.'
       }
-    ]
+    ],
+    seoTitle: 'GST Calculator – Tax Addition & Extraction | Calci4U',
+    seoDescription: 'Calculate Goods and Services Tax (GST) addition or extraction with standard tax slabs. Easily calculate inclusive or exclusive GST amounts for freelancers and retail invoice generation.',
   },
   {
     id: 'vat-calculator',
@@ -1091,7 +1119,9 @@ export const calculators: Calculator[] = [
         question: 'Do VAT rates vary by region?',
         answer: 'Yes. Rates and applicable categories differ by country and product, so confirm the rate for your region before filing.'
       }
-    ]
+    ],
+    seoTitle: 'VAT Calculator – Value Added Tax Addition & Extraction | Calci4U',
+    seoDescription: 'Calculate Value Added Tax (VAT) addition or extraction with standard tax slabs. Perfect for retail pricing, invoice generation, and tax-exclusive or tax-inclusive price calculations.',
   },
   {
     id: 'roi-calculator',
@@ -1131,7 +1161,8 @@ export const calculators: Calculator[] = [
         question: 'Does it include fees or taxes?',
         answer: 'No. The calculator does not factor in entry/exit loads, brokerage, taxes, or inflation.'
       }
-    ]
+    ],
+    seoDescription: 'Calculate Return on Investment (ROI) percentage and profit multiplier. Measure the financial efficiency and profitability of investments, business acquisitions, or real estate deals.'
   },
   {
     id: 'break-even-calculator',
@@ -1170,10 +1201,11 @@ export const calculators: Calculator[] = [
         answer: 'Yes. It assumes variable cost per unit and selling price stay the same regardless of how many units you sell.'
       },
       {
-        question: 'Can I see break-even revenue too?',
-        answer: 'Yes. Multiply break-even units by the selling price to get the revenue needed to break even.'
+        question: 'Can the discount be more than 100%?',
+        answer: 'No. A discount of 100% means the item is free, so values above 100% are not meaningful.'
       }
-    ]
+    ],
+    seoDescription: 'Determine the exact sales volume needed to cover total business fixed and variable costs. Find your break-even point in units and revenue. Discover when your business starts generating net profit.'
   },
   {
     id: 'discount-calculator',
@@ -1211,10 +1243,11 @@ export const calculators: Calculator[] = [
         answer: 'No. The calculator works out the pre-tax discounted price; local taxes and delivery fees are not included.'
       },
       {
-        question: 'Can the discount be more than 100%?',
-        answer: 'No. A discount of 100% means the item is free, so values above 100% are not meaningful.'
+        question: 'Can I see break-even revenue too?',
+        answer: 'Yes. Multiply break-even units by the selling price to get the revenue needed to break even.'
       }
-    ]
+    ],
+
   },
 
   // 6. Education
@@ -1290,6 +1323,7 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Each semester GPA is multiplied by its credits to get quality points, summed, and divided by total credits to give a cumulative credit-weighted CGPA. The percentage equivalent is then CGPA × 9.5 (CBSE/AICTE) or (CGPA ÷ Scale Max) × 100 for other scales.',
     example: 'Four semesters (7.8, 8.2, 8.6, 8.9 with 20, 20, 22, 22 credits) → (156 + 164 + 189.2 + 195.8) ÷ 84 = 705 ÷ 84 = 8.39 CGPA → 8.39 × 9.5 = 79.71% (First Class with Distinction).',
     limitations: 'Semesters with zero or negative credits are ignored. Some universities use their own conversion formula; verify against your official transcript or academic handbook.',
+    seoTitle: 'CGPA Calculator – Cumulative GPA & Percentage Converter | Calci4U',
     seoDescription: 'Free CGPA calculator. Combine semester GPAs into a cumulative CGPA and convert it to a percentage using CBSE/AICTE 9.5×, 4.0, 7.0, 5.0, or a custom multiplier.',
     relatedCalculatorSlugs: ['gpa-calculator', 'cgpa-to-percentage-calculator', 'marks-percentage-calculator', 'grade-calculator'],
     howItWorks: 'The calculator treats each semester GPA like a weighted component: multiply it by the semester\'s credits, sum the quality points, and divide by total credits for your cumulative CGPA. It then converts that CGPA to a percentage using your selected scale.',
@@ -1385,6 +1419,7 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Each component score (0–100) is multiplied by its weight expressed as a percentage, so a score of 90 at 20% weight contributes 90 × 0.20 = 18 points. Add every component\'s points, then divide by the total weight entered to get the weighted average. For final-grade planning, the average needed on remaining work isolates the unknown remaining score.',
     example: 'Homework 90% at 20%, Midterm 80% at 30%, Project 85% at 40% (90% of weight graded) → 18 + 24 + 34 = 76 points; weighted grade = 76 ÷ 90 × 100 = 84.44% (letter B). With 10% remaining and an 85% target you need (85 − 76) ÷ 10 × 100 = 90% on the remaining work.',
     limitations: 'Letter grades use common US cutoffs (A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F below 60) and may differ by institution. Does not account for curve grading, extra credit, dropped lowest scores, or pass/fail components.',
+    seoTitle: 'Grade Calculator – Weighted Course Grade & Target Planner | Calci4U',
     seoDescription: 'Free weighted grade calculator. Enter assignment and exam scores with their weights to get your course grade, letter grade, and the score needed on remaining work to reach your target.',
     relatedCalculatorSlugs: ['marks-percentage-calculator', 'exam-score-calculator', 'gpa-calculator', 'cgpa-calculator'],
     faqs: [
@@ -1709,7 +1744,8 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Calculates service gratuity and divides total expense equally across attendees.',
     example: 'A ₹1,500 restaurant bill with 15% tip is ₹1,725 total, equaling ₹575 per person split among 3 friends.',
     limitations: 'Calculates equal splits; does not itemize custom individual dining dishes.',
-    relatedCalculatorSlugs: ['split-bill-calculator', 'discount-calculator'],
+    seoTitle: 'Tip Calculator – Restaurant Gratuity & Bill Split | Calci4U',
+    seoDescription: 'Calculate restaurant gratuity tips and split bills evenly between dining friends. Avoid awkward restaurant bill moments with our free online tip calculator.',
     faqs: [
       {
         question: 'How is the tip and total calculated?',
@@ -1748,9 +1784,16 @@ export const calculators: Calculator[] = [
     ],
     formula: 'Share = [Expense × (1 + Tip/100)] / People',
     formulaExplanation: 'Computes total cost inclusive of discretionary bonus and divides by guest count.',
+    seoTitle: 'Split Bill Calculator – Group Expense Split & Tip | Calci4U',
+    seoDescription: 'Quickly split group expenses, dining receipts, and event tabs among guests. Calculate fair shares with custom tips using our free online split bill calculator.',
+    inputs: [
+      { name: 'billAmount', label: 'Total Expense', type: 'number', defaultValue: 2400, min: 1, max: 10000000, step: 50, unit: '₹' },
+      { name: 'numPeople', label: 'Number of Friends', type: 'number', defaultValue: 4, min: 1, max: 100, step: 1 },
+      { name: 'tipPercent', label: 'Extra Gratuity / Tip', type: 'number', defaultValue: 10, min: 0, max: 50, step: 1, unit: '%' }
+    ],
     example: 'A ₹2,400 bill with a 10% tip totals ₹2,640, or ₹660 per person split among 4 people.',
     limitations: 'Equal division assumes all party members enjoyed comparable shares.',
-    relatedCalculatorSlugs: ['tip-calculator', 'fuel-cost-calculator'],
+    relatedCalculatorSlugs: ['tip-calculator', 'fuel-cost-calculator', 'electricity-bill-calculator'],
     faqs: [
       {
         question: 'How is the bill split calculated?',
@@ -1891,6 +1934,8 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Slab rates are applied progressively (each slab taxed only on the amount falling within it). Under the New Regime the standard deduction is ₹75,000 and most deductions are disallowed; under the Old Regime it is ₹50,000 and deductions apply. A rebate under Section 87A brings tax to zero for incomes up to the notified limit. A 4% Health and Education Cess is added on the final tax.',
     example: 'Annual income ₹15,00,000 under FY 2025-26 New Regime: taxable income ₹14,25,000 (after ₹75,000 standard deduction) → slab tax ₹93,750 + 4% cess ₹3,750 = total tax liability ₹97,500 per year (~₹8,125/month), effective rate 6.50%.',
     limitations: 'Excludes surcharge on incomes above ₹50 lakh, state taxes, HRA, and employer-specific allowances. The deductions field applies only to the Old Regime. Figures are estimates — consult a chartered accountant for actual filing.',
+    seoTitle: 'Income Tax Calculator – Indian Tax Liability FY 2024-25 & 2025-26 | Calci4U',
+    seoDescription: 'Calculate Indian income tax liability for FY 2024-25 and FY 2025-26 under Old and New tax regimes. Compare tax regimes, apply standard deduction and additional deductions, and view your effective tax rate.',
     relatedCalculatorSlugs: ['salary-calculator', 'investment-calculator', 'sip-calculator'],
     faqs: [
       {
@@ -2087,6 +2132,8 @@ export const calculators: Calculator[] = [
     example: 'Age 30 retiring at 60 with ₹5,00,000 savings, ₹10,000 monthly contribution, 10% expected return, 6% inflation: corpus needed ≈ ₹3.4 crore; projected corpus ≈ ₹3.7 crore — slightly on track.',
     limitations: 'Assumes constant returns and inflation. Does not account for taxes, medical emergencies, lifestyle changes, currency devaluation, or pension/Social Security income.',
     relatedCalculatorSlugs: ['compound-interest-calculator', 'sip-calculator', 'investment-calculator', 'emi-calculator'],
+    seoTitle: 'Retirement Calculator – Retirement Corpus & Savings Plan | Calci4U',
+    seoDescription: 'Estimate retirement corpus needed and monthly savings required to retire comfortably. Calculate your nest egg goal based on current age, target retirement age, existing savings, and expected returns.',
     faqs: [
       {
         question: 'What is the 4% rule in retirement planning?',
@@ -2343,7 +2390,8 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Each letter grade is converted to grade points on the selected scale, multiplied by the course credits to get quality points. Sum every course\'s quality points and divide by total credits for the GPA. The target planner isolates the average grade point per remaining credit needed to finish with your desired GPA.',
     example: 'Calculus (A, 4 cr), Physics (B+, 4 cr), Chemistry (A−, 3 cr), Elective (B, 3 cr) on the 4.0 +/- scale → (4.0×4 + 3.3×4 + 3.7×3 + 3.0×3) ÷ 14 = 49.3 ÷ 14 = 3.52 GPA.',
     limitations: 'Grade-to-point mappings follow common conventions; some universities use different mappings. The percentage equivalent assumes the GPA is a fraction of the scale maximum and may differ from your institution\'s official conversion.',
-    seoDescription: 'Free GPA calculator. Enter course grades and credits to get your weighted GPA, percentage equivalent, and the average you need on remaining credits to reach a target GPA.',
+    seoTitle: 'GPA Calculator – Weighted Grade Point Average & Target Planner | Calci4U',
+    seoDescription: 'Free GPA calculator. Enter course grades and credits to get your weighted grade point average, percentage equivalent, and exactly what average you need on remaining credits to reach your target GPA.',
     relatedCalculatorSlugs: ['cgpa-calculator', 'grade-calculator', 'marks-percentage-calculator', 'cgpa-to-percentage-calculator'],
     howItWorks: 'The calculator converts each letter grade into grade points using your chosen scale, multiplies by the course\'s credit hours, and sums the quality points across all courses. Dividing that sum by total credits gives your credit-weighted GPA, and dividing by the scale maximum gives a percentage equivalent.',
     useCases: [
