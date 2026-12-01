@@ -882,8 +882,8 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Ratios are simplified by dividing every term by their greatest common divisor. Proportions are solved with cross-multiplication, and percentage shares use each part divided by the sum of all parts. Calculations use exact rational arithmetic so decimals do not drift.',
     example: '24 : 36 simplifies to 2 : 3 (GCD 12). In a proportion, 3 : 4 = 600 : 800. Dividing 10,000 in the ratio 3 : 2 gives 6,000 and 4,000.',
     limitations: 'A zero second term is valid as a ratio but has no decimal value. Percentage shares and divided amounts require non-negative parts with at least one positive part. Negative terms are supported algebraically. Inputs are limited to 26 significant digits and exponents up to 10^18.',
-    seoTitle: 'Ratio Calculator – Simplify & Solve Ratios | Calci4U',
-    seoDescription: 'Free online ratio calculator with steps: simplify ratios, find missing values, generate equivalents, convert to percentages and divide amounts.',
+    seoTitle: 'Free Online Ratio Calculator – Simplify & Solve Ratios | Calci4U',
+    seoDescription: 'Free online ratio calculator with step-by-step working: simplify ratios, find missing values, generate equivalent ratios, compare proportions, convert to percentages, and divide amounts in a ratio.',
     relatedCalculatorSlugs: ['percentage-calculator', 'fraction-calculator', 'lcm-gcd-calculator', 'split-bill-calculator'],
     howItWorks: 'Choose a mode, enter your numbers and the calculator converts each value to an exact rational number. It simplifies with the greatest common divisor, solves proportions with cross-multiplication, and shows every step. Decimals and large numbers stay precise.',
     useCases: ['Reduce classroom, recipe or survey counts to simplest ratios', 'Find a missing value in A:B = C:D', 'Scale a drawing, map or mixture up and down', 'Convert a ratio into percentage shares or fractions', 'Split money, materials or work in a given ratio'],
@@ -1777,13 +1777,6 @@ export const calculators: Calculator[] = [
     fullDescription: 'Divide rent, group dinners, vacation house rentals, and shared utility invoices fairly without awkward mental math.',
     categoryId: 'everyday-life',
     categoryName: 'Everyday Life Calculators',
-    inputs: [
-      { name: 'billAmount', label: 'Total Expense', type: 'number', defaultValue: 2400, min: 1, max: 10000000, step: 50, unit: '₹' },
-      { name: 'numPeople', label: 'Number of Friends', type: 'number', defaultValue: 4, min: 1, max: 100, step: 1 },
-      { name: 'tipPercent', label: 'Extra Gratuity / Tip', type: 'number', defaultValue: 10, min: 0, max: 50, step: 1, unit: '%' }
-    ],
-    formula: 'Share = [Expense × (1 + Tip/100)] / People',
-    formulaExplanation: 'Computes total cost inclusive of discretionary bonus and divides by guest count.',
     seoTitle: 'Split Bill Calculator – Group Expense Split & Tip | Calci4U',
     seoDescription: 'Quickly split group expenses, dining receipts, and event tabs among guests. Calculate fair shares with custom tips using our free online split bill calculator.',
     inputs: [
@@ -1791,7 +1784,7 @@ export const calculators: Calculator[] = [
       { name: 'numPeople', label: 'Number of Friends', type: 'number', defaultValue: 4, min: 1, max: 100, step: 1 },
       { name: 'tipPercent', label: 'Extra Gratuity / Tip', type: 'number', defaultValue: 10, min: 0, max: 50, step: 1, unit: '%' }
     ],
-    example: 'A ₹2,400 bill with a 10% tip totals ₹2,640, or ₹660 per person split among 4 people.',
+    formula: 'Share = [Expense × (1 + Tip/100)] / People',
     limitations: 'Equal division assumes all party members enjoyed comparable shares.',
     relatedCalculatorSlugs: ['tip-calculator', 'fuel-cost-calculator', 'electricity-bill-calculator'],
     faqs: [
@@ -2231,8 +2224,8 @@ export const calculators: Calculator[] = [
     formulaExplanation: 'Example: 1/2 + 1/3 × 3/4 is calculated as 1/2 + (1/3 × 3/4) = 1/2 + 1/4 = 3/4. Addition and subtraction convert fractions to equivalent fractions with the least common denominator before combining numerators. Division multiplies by the reciprocal.',
     example: '1/2 + 1/3 = 5/6 ≈ 0.8333… (83.33…%). Try (1/2 + 1/3) × 3/4 = 5/8 to see parentheses and precedence in action.',
     limitations: 'Denominators cannot be zero, and division by zero is undefined. All arithmetic is exact with arbitrarily large integers; decimal and percentage displays round repeating values and show an ellipsis (…).',
-    seoTitle: 'Fraction Calculator – Add, Subtract, Multiply & Divide Fractions | Calci4U',
-    seoDescription: 'Calculate sums, differences, products and quotients of any number of fractions with exact results. Shows simplified fractions, mixed numbers, decimals, percentages and step-by-step working.',
+    seoTitle: 'Free Fraction Calculator – Add, Subtract, Multiply & Divide Fractions | Calci4U',
+    seoDescription: 'Free fraction calculator for adding, subtracting, multiplying and dividing any number of fractions. Shows exact results as simplified fractions, mixed numbers, decimals and percentages with step-by-step working.',
     relatedCalculatorSlugs: ['percentage-calculator', 'lcm-gcd-calculator', 'average-calculator'],
     howItWorks: 'Enter fraction terms directly as stacked numerators over denominators, choose an operator between each term, and add as many terms as you like. The calculator parses the full expression, respects parentheses and operator precedence, and computes with exact rational arithmetic. Every step — common denominators, reciprocals, simplification by GCD — is shown in the detailed solution.',
     useCases: ['Adding or subtracting multiple fractions with different denominators', 'Multiplying and dividing proper, improper, and mixed fractions', 'Converting between fractions, mixed numbers, decimals, and percentages', 'Checking homework and showing the full mathematical working'],
