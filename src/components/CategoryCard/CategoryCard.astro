@@ -38,11 +38,12 @@ const description = shortDescription ?? category.description;
     </div>
     <p class={`text-[13px] leading-relaxed line-clamp-2 ${hideCta ? '' : 'mb-4'}`} style="color:var(--c4u-text-muted,#616161)">
       {description}
-    </div>
-  {!hideCta && (
-    <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline transition-colors duration-200">
-      <span>Explore {category.shortTitle}</span>
-      <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-    </span>
-  )}
+    </p>
+    {!hideCta && (
+      <span class="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0078d4] dark:text-[#58a6ff] hover:underline transition-colors duration-200">
+        <span>Explore {category.shortTitle}</span>
+        <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+      </span>
+    )}
+  </div>
 </a>

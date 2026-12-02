@@ -34,7 +34,7 @@ calculator.inputs.forEach((input) => {
 const initialResult = executeCalculator(calculator.slug, defaultValues);
 ---
 
-<CalculatorLayout calculator={calculator} initialResult={initialResult}>
+<CalculatorLayout calculator={calculator} initialResult={initialResult} canonicalPath={`/calculators/${calculator.slug}/`}>
   <div slot="calculator-form" class="h-full" data-calculator data-slug={calculator.slug} data-calc-id={calculator.id}>
     <CalculatorCard className="h-full">
       <CalculatorForm calculatorId={calculator.id} inputs={calculator.inputs} categoryId={calculator.categoryId} slug={calculator.slug} />

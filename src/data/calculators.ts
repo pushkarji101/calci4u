@@ -158,7 +158,7 @@ export const calculators: Calculator[] = [
       }
     ],
     seoTitle: 'Loan Calculator – Calculate Repayment & Interest Online | Calci4U',
-    seoDescription: 'Compute total repayment costs, overall interest, and amortization schedules for personal, auto, or business loans. Evaluate how interest rate changes affect your bottom line with our free loan calculator.',
+    seoDescription: 'Compute total repayment costs, overall interest, and amortization schedules for personal, auto, or business loans. Evaluate how interest rate changes affect your bottom line with free loan calculator.',
   },
   {
     id: 'compound-interest-calculator',
@@ -617,7 +617,7 @@ export const calculators: Calculator[] = [
       }
     ],
     seoTitle: 'BMR Calculator – Basal Metabolic Rate & Daily Calories | Calci4U',
-    seoDescription: 'Calculate your Basal Metabolic Rate (BMR) using the Mifflin-St Jeor equation. Determine your daily calorie needs at rest for diet planning with our free online BMR calculator.',
+    seoDescription: 'Calculate your Basal Metabolic Rate (BMR) using Mifflin-St Jeor. Determine your daily calorie needs at rest for diet planning with our free BMR calculator.',
   },
   {
     id: 'calorie-calculator',
@@ -683,7 +683,7 @@ export const calculators: Calculator[] = [
       }
     ],
     seoTitle: 'Calorie Calculator – TDEE & Daily Energy Expenditure | Calci4U',
-    seoDescription: 'Determine your Total Daily Energy Expenditure (TDEE) and caloric targets for weight loss or gain. Tailored to your baseline metabolism and physical activity level with our free online calorie calculator.',
+    seoDescription: 'Determine your Total Daily Energy Expenditure (TDEE) and caloric targets for weight loss or gain. Tailored to your baseline metabolism and physical activity level with free calorie calculator.',
   },
   {
     id: 'ideal-weight-calculator',
@@ -1742,6 +1742,7 @@ export const calculators: Calculator[] = [
     ],
     formula: 'Total = Bill + (Bill × Tip %) | Per Person = Total / People',
     formulaExplanation: 'Calculates service gratuity and divides total expense equally across attendees.',
+    relatedCalculatorSlugs: ['split-bill-calculator', 'fuel-cost-calculator', 'electricity-bill-calculator'],
     example: 'A ₹1,500 restaurant bill with 15% tip is ₹1,725 total, equaling ₹575 per person split among 3 friends.',
     limitations: 'Calculates equal splits; does not itemize custom individual dining dishes.',
     seoTitle: 'Tip Calculator – Restaurant Gratuity & Bill Split | Calci4U',
@@ -1786,6 +1787,8 @@ export const calculators: Calculator[] = [
     ],
     formula: 'Share = [Expense × (1 + Tip/100)] / People',
     limitations: 'Equal division assumes all party members enjoyed comparable shares.',
+    formulaExplanation: 'Divides total expense including tip evenly across the specified number of people.',
+    example: 'Split a ₹2,400 bill among 4 people with 10% tip: each pays ₹660 (₹2,400 × 1.10 ÷ 4).',
     relatedCalculatorSlugs: ['tip-calculator', 'fuel-cost-calculator', 'electricity-bill-calculator'],
     faqs: [
       {

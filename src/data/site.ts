@@ -21,12 +21,10 @@ export const primaryNav: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Calculators', href: '/calculators/' },
   { label: 'Categories', href: '/categories/' },
-  { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/support/contact-us/' },
 ];
 
 export const legalNav: NavItem[] = [
-  { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/support/contact-us/' },
   { label: 'Privacy Policy', href: '/legal/privacy-policy/' },
   { label: 'Terms of Use', href: '/legal/terms-of-use/' },

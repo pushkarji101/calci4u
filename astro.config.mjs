@@ -5,9 +5,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://calci4u.com',
   trailingSlash: 'always',
-  integrations: [
-    sitemap({})
-  ],
+  integrations:
+    [sitemap({})],
   vite: {
     plugins: [tailwindcss()],
   },
@@ -26,6 +25,8 @@ export default defineConfig({
     '/calculators/everyday-life/': '/categories/everyday-life/',
     '/calculators/days-between-dates-calculator/': '/calculators/date-difference-calculator/',
     '/calculators/hours-calculator/': '/hour-calculator/',
+    '/calculators/markup-calculator/': '/calculators/profit-margin-calculator/',
+    '/calculators/tax-calculator/': '/calculators/income-tax-calculator/',
     '/contact/': '/support/contact-us/',
     '/contact-us/': '/support/contact-us/',
     '/privacy/': '/legal/privacy-policy/',

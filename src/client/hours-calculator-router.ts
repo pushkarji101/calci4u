@@ -17,7 +17,7 @@ const META: Record<CalculatorMode, { title: string; description: string }> = {
 };
 
 function modeFromPath(pathname: string): CalculatorMode {
-  return pathname.startsWith('/work-hours-calculator') ? 'pay' : 'basic';
+  return pathname.startsWith('/work-hours-calculator') ? 'pay' : pathname.startsWith('/hour-calculator') ? 'basic' : 'basic';
 }
 
 function setMetaContent(selector: string, attribute: string, value: string): void {

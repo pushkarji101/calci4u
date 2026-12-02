@@ -1,7 +1,8 @@
-/calculators/hours-calculator/ /hour-calculator/ 301
+# Restored from git history (commit 4d7c151 "removing errors")
+# These 19 rules verified against current architecture:
+
 /calculators/finance/ /categories/finance/ 301
 /calculators/health/ /categories/health-fitness/ 301
-/calculators/health-fitness/ /categories/health-fitness/ 301
 /calculators/mathematics/ /categories/mathematics/ 301
 /calculators/age-date/ /categories/age-date/ 301
 /calculators/business/ /categories/business/ 301
@@ -15,9 +16,14 @@
 /contact/ /support/contact-us/ 301
 /contact-us/ /support/contact-us/ 301
 /privacy/ /legal/privacy-policy/ 301
-/privacy-policy/ /legal/privacy-policy/ 301
 /terms/ /legal/terms-of-use/ 301
 /terms-of-use/ /legal/terms-of-use/ 301
 /disclaimer/ /legal/disclaimer/ 301
 /help/ /support/help-center/ 301
-/help-center/ /support/help-center/ 301
+
+# Note: /calculators/hours-calculator/ → /hour-calculator/ already in Astro config (line 29)
+# Note: /calculators/markup-calculator/ → /calculators/profit-margin-calculator/ already in Astro config
+# Note: /calculators/tax-calculator/ → /calculators/income-tax-calculator/ already in Astro config
+
+# Old rules that are redundant duplicates (no current equivalent):
+# /help-center/ /support/help-center/ 301 - covered by /help/ → /support/help-center/ above

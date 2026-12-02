@@ -25,8 +25,10 @@ interface Props {
   showFaq?: boolean;
   /** Set to `false` when the page supplies its own formula, example and how-it-works content. */
   showStandardContent?: boolean;
+  /** Canonical path for the page. If not provided, defaults to /calculators/${calculator.slug}/ */
+  canonicalPath?: string;
 }
-const { calculator, title, description, initialResult, showFaq = true, showStandardContent = true } = Astro.props;
+const { calculator, title, description, initialResult, canonicalPath, showFaq = true, showStandardContent = true } = Astro.props;
 const showPageStandardContent = showStandardContent && calculator.slug !== 'fraction-calculator';
 const category = getCategoryById(calculator.categoryId);
 const ogImage = category?.ogImage || 'https://calci4u.com/og-image.svg';
@@ -86,7 +88,7 @@ const webAppSchema = {
 <MainLayout
   title={title || calculator.seoTitle || `${calculator.title} Online – Calculate Instantly | Calci4U`}
   description={description || calculator.seoDescription || `${calculator.shortDescription} Includes step-by-step formula, concrete example calculation, and frequently asked questions.`}
-  canonicalPath={`/calculators/${calculator.slug}/`}
+  canonicalPath={canonicalPath !== undefined ? canonicalPath : `/calculators/${calculator.slug}/`}
   ogImage={ogImage}
   ogType="website"
 >
